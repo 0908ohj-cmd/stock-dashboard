@@ -16,9 +16,9 @@ _KRX_PREFIX = 'KRX:'
 
 # 파일 안 섹션 순서. 탭은 화면 순서와 무관하게 등록되므로 여기서 한 번 고정해
 # 매번 같은 자리에서 같은 그룹이 나오게 한다.
-# trend_*(추세추종 매수 후보, ui.watchlist.SHOW_CANDIDATES=False)·ema10_*(10EMA 셋업, 2026-11-11 제외)는
-# 지금 늘 빈 목록이다. 각 탭이 렌더 첫머리에서 빈 목록으로 먼저 등록하는 계약과 다시 켤 때의 자리 때문에
-# 키는 남긴다 — 빼면 다시 켰을 때 order_sections가 맨 뒤에 붙인다.
+# trend_* = 추세추종 탭 표 전체(추세추종 WL), lead_*·hot_* = 주도섹터 WL,
+# ema10_* = 어느 그룹에도 없음(10EMA 탭이 비우기만 함, 2026-11-11 제외).
+# ema10_*는 그룹에 없으므로 내보내기 어떤 버튼에도 실리지 않는다 — 키는 순서 자리 때문에 남긴다.
 SECTION_ORDER = (
     'trend_KR_KOSPI',
     'trend_KR_KOSDAQ',
@@ -33,6 +33,14 @@ SECTION_ORDER = (
     'ema10_KR_KOSDAQ',
     'ema10_US',
 )
+
+# 내보내기 그룹 — 버튼 하나가 그룹 하나를 내보낸다. 키 접두사로 섹션을 고른다.
+GROUP_SECTOR = 'sector'
+GROUP_TREND = 'trend'
+EXPORT_GROUPS: dict[str, tuple[str, ...]] = {
+    GROUP_SECTOR: ('lead_', 'hot_'),
+    GROUP_TREND: ('trend_',),
+}
 
 
 def to_tv_symbol(ticker, market: str) -> str | None:
@@ -114,17 +122,20 @@ def build_export(sections: Iterable[tuple[str, Iterable, str]]) -> str:
     return '\n'.join(lines) + '\n'
 
 
-def order_sections(registry: dict) -> list:
-    """등록된 섹션 dict를 `SECTION_ORDER` 순서의 리스트로.
+def order_sections(registry: dict, group: str) -> list:
+    """등록된 섹션 dict 중 `group`에 속한 것만 `SECTION_ORDER` 순서의 리스트로.
 
-    `SECTION_ORDER`에 없는 키는 버리지 않고 뒤에 붙인다 — 탭이 늘었는데 순서
+    `SECTION_ORDER`에 없는 키는 버리지 않고 그 그룹의 뒤에 붙인다 — 탭이 늘었는데 순서
     상수 갱신을 잊었을 때 종목이 조용히 사라지는 쪽이 순서가 어긋나는 것보다 나쁘다.
+    모르는 그룹이면 KeyError.
     """
-    ordered = [registry[key] for key in SECTION_ORDER if key in registry]
-    ordered += [registry[key] for key in registry if key not in SECTION_ORDER]
-    return ordered
+    prefixes = EXPORT_GROUPS[group]
+    keys = [key for key in registry if key.startswith(prefixes)]
+    ordered = [key for key in SECTION_ORDER if key in keys]
+    ordered += [key for key in keys if key not in SECTION_ORDER]
+    return [registry[key] for key in ordered]
 
 
-def export_filename(now: datetime) -> str:
-    """받는 쪽에서 언제 뽑은 목록인지 알 수 있게 분 단위 스탬프를 붙인다."""
-    return f'watchlist_tv_{now:%Y%m%d_%H%M}.txt'
+def export_filename(now: datetime, group: str) -> str:
+    """받는 쪽에서 언제 뽑은 목록인지, 어느 그룹인지 알 수 있게 분 단위 스탬프를 붙인다."""
+    return f'watchlist_tv_{group}_{now:%Y%m%d_%H%M}.txt'

@@ -1,6 +1,11 @@
 from datetime import datetime
 
+import pytest
+
 from strategy.tv_export import (
+    EXPORT_GROUPS,
+    GROUP_SECTOR,
+    GROUP_TREND,
     SECTION_ORDER,
     build_export,
     build_section,
@@ -10,6 +15,15 @@ from strategy.tv_export import (
     summarize_sections,
     to_tv_symbol,
 )
+
+_REG = {
+    'ema10_US':        ('10EMA 나스닥', ['NVDA'], 'US'),
+    'hot_US':          ('🔥 나스닥 급부상', ['PLTR'], 'US'),
+    'trend_US':        ('🇺🇸 나스닥 추세추종', ['AAPL'], 'US'),
+    'lead_KR_KOSDAQ':  ('🎯 코스닥 차기 주도주', ['053800'], 'KR_KOSDAQ'),
+    'trend_KR_KOSPI':  ('🇰🇷 코스피 추세추종', ['005930'], 'KR_KOSPI'),
+    'lead_KR_KOSPI':   ('🎯 코스피 차기 주도주', ['000660'], 'KR_KOSPI'),
+}
 
 
 # ── to_tv_symbol ──────────────────────────────────────────
@@ -141,27 +155,47 @@ def test_sections_come_out_in_fixed_order_not_registration_order():
         'trend_US': ('나스닥 후보', ['AAPL'], 'US'),
         'trend_KR_KOSPI': ('코스피 후보', ['005930'], 'KR_KOSPI'),
     }
-    titles = [title for title, _, _ in order_sections(registry)]
-    assert titles == ['코스피 후보', '나스닥 후보', '10EMA 나스닥']
+    titles = [title for title, _, _ in order_sections(registry, GROUP_TREND)]
+    assert titles == ['코스피 후보', '나스닥 후보']
 
 
 def test_unregistered_sections_are_left_out():
     registry = {'trend_US': ('나스닥 후보', ['AAPL'], 'US')}
-    assert len(order_sections(registry)) == 1
+    assert len(order_sections(registry, GROUP_TREND)) == 1
 
 
 def test_empty_registry_yields_nothing():
-    assert order_sections({}) == []
+    assert order_sections({}, GROUP_SECTOR) == []
 
 
-def test_unknown_keys_are_kept_at_the_end():
-    # 나중에 탭이 늘었는데 SECTION_ORDER 갱신을 잊어도 종목이 사라지진 않게 한다
-    registry = {
-        'mystery_tab': ('새 탭', ['TSLA'], 'US'),
-        'trend_US': ('나스닥 후보', ['AAPL'], 'US'),
-    }
-    titles = [title for title, _, _ in order_sections(registry)]
-    assert titles == ['나스닥 후보', '새 탭']
+def test_sector_group_has_only_lead_and_hot_in_fixed_order():
+    titles = [t for t, _, _ in order_sections(_REG, GROUP_SECTOR)]
+    assert titles == ['🎯 코스피 차기 주도주', '🎯 코스닥 차기 주도주', '🔥 나스닥 급부상']
+
+
+def test_trend_group_has_only_trend_sections_in_market_order():
+    titles = [t for t, _, _ in order_sections(_REG, GROUP_TREND)]
+    assert titles == ['🇰🇷 코스피 추세추종', '🇺🇸 나스닥 추세추종']
+
+
+def test_ema10_belongs_to_no_group():
+    for group in EXPORT_GROUPS:
+        assert all('10EMA' not in t for t, _, _ in order_sections(_REG, group))
+
+
+def test_unknown_key_of_a_group_is_kept_at_the_end_of_that_group():
+    reg = {'trend_NEW': ('새 시장 추세추종', ['X'], 'US'), 'trend_US': ('🇺🇸 나스닥 추세추종', ['AAPL'], 'US')}
+    assert [t for t, _, _ in order_sections(reg, GROUP_TREND)] == ['🇺🇸 나스닥 추세추종', '새 시장 추세추종']
+
+
+def test_key_of_no_group_is_left_out():
+    reg = {'mystery_tab': ('새 탭', ['TSLA'], 'US')}
+    assert order_sections(reg, GROUP_SECTOR) == [] and order_sections(reg, GROUP_TREND) == []
+
+
+def test_unknown_group_raises():
+    with pytest.raises(KeyError):
+        order_sections(_REG, 'ema10')
 
 
 def test_leaderboards_are_not_exported():
@@ -197,8 +231,13 @@ def test_summary_of_nothing_is_empty_string():
 
 # ── export_filename ───────────────────────────────────────
 def test_filename_carries_minute_level_timestamp():
-    assert export_filename(datetime(2026, 8, 15, 10, 30)) == 'watchlist_tv_20260815_1030.txt'
+    assert export_filename(datetime(2026, 8, 15, 10, 30), GROUP_TREND) == 'watchlist_tv_trend_20260815_1030.txt'
 
 
 def test_filename_zero_pads_single_digit_parts():
-    assert export_filename(datetime(2026, 1, 2, 3, 4)) == 'watchlist_tv_20260102_0304.txt'
+    assert export_filename(datetime(2026, 1, 2, 3, 4), GROUP_TREND) == 'watchlist_tv_trend_20260102_0304.txt'
+
+
+def test_filename_names_the_group():
+    assert export_filename(datetime(2026, 11, 29, 9, 5), GROUP_SECTOR) == 'watchlist_tv_sector_20261129_0905.txt'
+    assert export_filename(datetime(2026, 11, 29, 9, 5), GROUP_TREND) == 'watchlist_tv_trend_20261129_0905.txt'
