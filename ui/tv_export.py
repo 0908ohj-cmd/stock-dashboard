@@ -93,7 +93,7 @@ def render_export_button(slot, group: str, key: str, pending: bool = False) -> N
     두 호출이 한 실행 안에 공존하므로 위젯 `key`가 서로 달라야 한다 — 같으면
     Streamlit이 DuplicateWidgetID로 앱을 통째로 죽인다.
     """
-    container = slot.container() if slot is not None else st.container()
+    container = slot.container()
     with container:
         sections = order_sections(st.session_state.get(_REGISTRY_KEY, {}), group)
         body = build_export(sections)
@@ -137,7 +137,7 @@ def render_export_button(slot, group: str, key: str, pending: bool = False) -> N
             if st.button('🔄', use_container_width=True,
                          disabled=pending,
                          key=f'tv_export_refresh_{key}',
-                         help='후보 필터를 바꿨다면 눌러서 내보낼 목록을 맞추세요'):
+                         help='토글·설정을 바꿨다면 눌러서 내보낼 목록을 맞추세요'):
                 st.rerun()
 
 

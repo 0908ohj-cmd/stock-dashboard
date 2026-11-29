@@ -263,7 +263,7 @@ render_leaderboard_section()
 st.divider()
 
 # ── 와치리스트 ────────────────────────────────────────────
-# TradingView 내보내기 버튼은 각 등록 탭 안(첫 줄)에 슬롯으로 잡는다 — 주도섹터 3탭은 주도섹터 WL,
+# TradingView 내보내기 버튼은 각 등록 탭 안에 슬롯으로 잡는다(st.tabs 직후 일괄 생성) — 주도섹터 3탭은 주도섹터 WL,
 # 추세추종 3탭은 추세추종 WL. 10EMA 탭에는 없다.
 st.subheader('와치리스트')
 export_slots = {}
@@ -274,25 +274,34 @@ export_slots = {}
     '🇰🇷 코스피(추세추종)', '🇰🇷 코스닥(추세추종)', '🇺🇸 나스닥(추세추종)',
     '📈 코스피 10EMA(PP)', '📈 코스닥 10EMA(PP)', '📈 나스닥 10EMA(PP)'
 ])
-# 렌더 순서는 탭 위치와 무관 — 추세추종 탭이 lead_scores로 주도섹터 계산(같은 캐시)을 읽는다
+# 내보내기 슬롯 6개를 렌더보다 먼저 전부 만든다 — 슬롯을 각 탭 렌더 첫 줄에서 만들면, 재실행 때 스크립트가
+# 아직 못 간 탭(기본으로 열린 주도섹터 탭 등)의 슬롯이 직전 실행의 활성 버튼(옛 파일)을 든 채 남는다.
+# 먼저 만들면 모든 슬롯이 즉시 잠긴 '⏳'로 바뀐다. 같은 탭을 아래서 다시 열면 슬롯 뒤에 이어 붙어 버튼이 맨 위에 유지된다.
+with tab_sector_kospi:
+    export_slots[('sector', 'KR_KOSPI')] = tv_export.export_slot('sector', 'KR_KOSPI')
+with tab_sector_kosdaq:
+    export_slots[('sector', 'KR_KOSDAQ')] = tv_export.export_slot('sector', 'KR_KOSDAQ')
+with tab_sector_us:
+    export_slots[('sector', 'US')] = tv_export.export_slot('sector', 'US')
 with tab_kospi:
     export_slots[('trend', 'KR_KOSPI')] = tv_export.export_slot('trend', 'KR_KOSPI')
-    render_watchlist_tab(kr_kospi, 'KR_KOSPI', 'KOSPI')
 with tab_kosdaq:
     export_slots[('trend', 'KR_KOSDAQ')] = tv_export.export_slot('trend', 'KR_KOSDAQ')
-    render_watchlist_tab(kr_kosdaq, 'KR_KOSDAQ', 'KOSDAQ')
 with tab_us:
     export_slots[('trend', 'US')] = tv_export.export_slot('trend', 'US')
+# 렌더 순서는 탭 위치와 무관 — 추세추종 탭이 lead_scores로 주도섹터 계산(같은 캐시)을 읽는다
+with tab_kospi:
+    render_watchlist_tab(kr_kospi, 'KR_KOSPI', 'KOSPI')
+with tab_kosdaq:
+    render_watchlist_tab(kr_kosdaq, 'KR_KOSDAQ', 'KOSDAQ')
+with tab_us:
     render_watchlist_tab(us_tickers, 'US', '나스닥')
 # 10EMA 스캔(수 분)보다 앞에 둔다 — 스냅샷 파일만 읽어 즉시 계산된다
 with tab_sector_kospi:
-    export_slots[('sector', 'KR_KOSPI')] = tv_export.export_slot('sector', 'KR_KOSPI')
     render_sector_leadership_tab('KR_KOSPI')
 with tab_sector_kosdaq:
-    export_slots[('sector', 'KR_KOSDAQ')] = tv_export.export_slot('sector', 'KR_KOSDAQ')
     render_sector_leadership_tab('KR_KOSDAQ')
 with tab_sector_us:
-    export_slots[('sector', 'US')] = tv_export.export_slot('sector', 'US')
     render_sector_leadership_tab('US')
 
 # ── TradingView 내보내기 (슬롯 일괄 채움) ──────────────────

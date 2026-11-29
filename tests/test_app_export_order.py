@@ -39,20 +39,46 @@ def test_slots_are_filled_after_registering_tabs_and_before_10ema():
     assert max(registering) < fill[0] < min(ema10)
 
 
-def test_each_registering_tab_opens_with_its_own_slot():
-    """주도섹터 3탭은 sector, 추세추종 3탭은 trend 슬롯을 with 블록 첫 문장으로 — (그룹, 시장) 6쌍이 모두 달라야 위젯 key가 안 겹친다."""
-    group_of = {'render_watchlist_tab': 'trend', 'render_sector_leadership_tab': 'sector'}
+def test_slots_are_created_up_front_before_any_registering_tab_renders():
+    """슬롯 6개를 st.tabs 직후, 어떤 등록 탭 렌더보다 먼저 만든다 — 재실행 때 아직 안 돈 탭이
+    직전 실행의 활성 버튼(옛 파일)을 들고 있지 않게. (그룹, 시장) 6쌍은 모두 달라야 위젯 key가 안 겹친다."""
+    tree = _tree('app.py')
+    slot_calls = _calls(tree, 'export_slot')
+    assert len(slot_calls) == 6
     pairs = []
-    for w in (n for n in ast.walk(_tree('app.py')) if isinstance(n, ast.With)):
-        renders = [c for name in group_of for c in _calls(w, name)]
-        if not renders:
-            continue
-        slot_calls = _calls(w.body[0], 'export_slot')
-        assert slot_calls, f'line {w.lineno}: with 블록 첫 문장이 export_slot이 아니다'
-        group, market = (a.value for a in slot_calls[0].args[:2])   # 상수 인자
-        assert group == group_of[renders[0].func.attr if isinstance(renders[0].func, ast.Attribute) else renders[0].func.id]
-        pairs.append((group, market))
-    assert len(pairs) == 6 and len(set(pairs)) == 6
+    for c in slot_calls:
+        assert len(c.args) == 2 and all(isinstance(a, ast.Constant) and isinstance(a.value, str) for a in c.args)
+        pairs.append((c.args[0].value, c.args[1].value))
+    assert len(set(pairs)) == 6
+    renders = [c.lineno for n in ('render_watchlist_tab', 'render_sector_leadership_tab') for c in _calls(tree, n)]
+    assert max(c.lineno for c in slot_calls) < min(renders)
+
+
+def test_slot_tab_matches_rendered_market_and_group():
+    """슬롯을 만든 `with tab_x:`와 같은 tab_x로 같은 시장·그룹을 렌더해야 버튼이 제 탭 위에 붙는다."""
+    tree = _tree('app.py')
+    withs = [n for n in ast.walk(tree) if isinstance(n, ast.With)]
+
+    def tab_name(w):
+        return getattr(w.items[0].context_expr, 'id', None)
+
+    slot_withs = []
+    for w in withs:
+        for c in _calls(w, 'export_slot'):
+            slot_withs.append((tab_name(w), c.args[0].value, c.args[1].value))
+    assert len(slot_withs) == 6
+    for tab, group, market in slot_withs:
+        found = False
+        for w in withs:
+            if tab_name(w) != tab:
+                continue
+            if group == 'trend':
+                found |= any(isinstance(c.args[1], ast.Constant) and c.args[1].value == market
+                             for c in _calls(w, 'render_watchlist_tab'))
+            else:
+                found |= any(isinstance(c.args[0], ast.Constant) and c.args[0].value == market
+                             for c in _calls(w, 'render_sector_leadership_tab'))
+        assert found, f'{tab}: ({group}, {market}) 슬롯과 같은 탭에서 같은 시장을 렌더하는 블록이 없다'
 
 
 def test_no_export_button_beside_watchlist_title():
