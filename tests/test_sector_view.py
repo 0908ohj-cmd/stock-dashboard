@@ -1,5 +1,7 @@
 """주도섹터 탭 화면 보조 로직 (strategy/sector_view.py) — Streamlit 없이 검증한다."""
-from strategy.sector_view import pin_asof, resolve_asof, theme_toggle_codes
+from strategy.sector_view import (
+    LEAD_EXPORT_TOP_N, lead_export_tickers, lead_row_kept, pin_asof, resolve_asof, theme_toggle_codes,
+)
 
 OPTS_YESTERDAY = ['2026-11-11', '2026-11-10', '2026-11-07']
 OPTS_TODAY = ['2026-11-12', '2026-11-11', '2026-11-10', '2026-11-07']
@@ -52,3 +54,36 @@ def test_toggle_codes_without_side_themes_for_hot_table():
     themes = [_theme('SEMI', True), _theme('BIO_PHARMA', False), _theme('FINANCE', True), _theme('HOLDING_ETC', False)]
     assert theme_toggle_codes(('BIO_PHARMA', 'FINANCE'), themes, non_main=False) == ['FINANCE']
     assert theme_toggle_codes(('BIO_PHARMA', 'FINANCE', 'FINANCE'), themes) == ['BIO_PHARMA', 'FINANCE', 'HOLDING_ETC']
+
+
+# ── 차기 주도주 필터·주도섹터 WL 내보내기 (2026-11-29 사용자 요청) ──
+
+def _pick(ticker, theme='SEMI', score=50.0):
+    return {'ticker': ticker, 'primaryTheme': theme, 'nextScore': score}
+
+
+def test_lead_row_kept_applies_each_screen_toggle():
+    row = _pick('A', 'BIO')
+    base = dict(only_top=False, only_trend=False, in_trend=set(), hidden=set(), top_sectors=set())
+    assert lead_row_kept(row, **base)
+    assert not lead_row_kept(row, **{**base, 'only_trend': True})                    # 추세추종 탭 목록에 없음
+    assert lead_row_kept(row, **{**base, 'only_trend': True, 'in_trend': {'A'}})
+    assert not lead_row_kept(row, **{**base, 'hidden': {'BIO'}})                       # 꺼진 테마
+    assert not lead_row_kept(row, **{**base, 'only_top': True, 'top_sectors': {'SEMI'}})
+    assert lead_row_kept(row, **{**base, 'only_top': True, 'top_sectors': {'BIO'}})
+
+
+def test_lead_export_forces_trend_only_and_keeps_top_30_by_score():
+    # 화면 토글과 무관하게 '추세추종 탭 종목만'을 켠 상태로, 점수 순 상위 30개
+    assert LEAD_EXPORT_TOP_N == 30
+    picks = [_pick(f'T{i:02d}', score=i) for i in range(40)] + [_pick('OUT', score=999)]
+    in_trend = {f'T{i:02d}' for i in range(40)}
+    got = lead_export_tickers(picks, in_trend=in_trend, hidden=set(), only_top=False, top_sectors=set())
+    assert got == [f'T{i:02d}' for i in range(39, 9, -1)]   # OUT은 추세추종 탭 목록 밖이라 빠진다
+
+
+def test_lead_export_follows_screen_theme_and_top3_toggles():
+    picks = [_pick('A', 'BIO', 90), _pick('B', 'SEMI', 80), _pick('C', 'POWER', 70)]
+    in_trend = {'A', 'B', 'C'}
+    assert lead_export_tickers(picks, in_trend=in_trend, hidden={'BIO'}, only_top=False, top_sectors=set()) == ['B', 'C']
+    assert lead_export_tickers(picks, in_trend=in_trend, hidden=set(), only_top=True, top_sectors={'SEMI'}) == ['B']
