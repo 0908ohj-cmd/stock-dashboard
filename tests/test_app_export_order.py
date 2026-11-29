@@ -115,3 +115,14 @@ def test_trend_tab_registers_table_once_after_final_sort():
     assert len(table.args) == 3 or any(k.arg == 'asof' for k in table.keywords)   # 기준일을 넘긴다
     last_sort = max(c.lineno for c in _calls(fn, 'sort'))
     assert table.lineno > last_sort
+
+
+def test_lead_export_uses_trend_only_top30_helper():
+    """주도섹터 WL은 화면 표(상위 20·토글 그대로)가 아니라 '추세추종 탭 종목만'을 늘 켠 상위 30 —
+    등록은 선비움(빈 목록) 말고는 sv.lead_export_tickers 결과 한 곳뿐이어야 한다."""
+    tree = _tree('ui/sector_leadership.py')
+    real = [c for c in _calls(tree, 'register_lead')
+            if not (isinstance(c.args[1], ast.List) and not c.args[1].elts)]
+    assert len(real) == 1
+    inner = real[0].args[1]
+    assert isinstance(inner, ast.Call) and getattr(inner.func, 'attr', None) == 'lead_export_tickers'

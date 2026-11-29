@@ -168,9 +168,11 @@ def test_empty_registry_yields_nothing():
     assert order_sections({}, GROUP_SECTOR) == []
 
 
-def test_sector_group_has_only_lead_and_hot_in_fixed_order():
+def test_sector_group_has_only_lead_in_fixed_order():
+    # 2026-11-29: 주도섹터 WL은 🎯 차기 주도주만 — 🔥 급부상은 화면에만 남고 내보내지 않는다
+    assert EXPORT_GROUPS[GROUP_SECTOR] == ('lead_',)
     titles = [t for t, _, _ in order_sections(_REG, GROUP_SECTOR)]
-    assert titles == ['🎯 코스피 차기 주도주', '🎯 코스닥 차기 주도주', '🔥 나스닥 급부상']
+    assert titles == ['🎯 코스피 차기 주도주', '🎯 코스닥 차기 주도주']
 
 
 def test_trend_group_has_only_trend_sections_in_market_order():

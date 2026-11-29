@@ -60,7 +60,7 @@ _LEAD_TITLE = {
 
 
 def register_lead(market: str, tickers, asof: str | None = None) -> None:
-    """주도섹터 탭 '🎯 차기 주도주' (점수 순, 토글 반영 화면 그대로). 제목 끝에 기준일(MM/DD)을 붙인다."""
+    """주도섹터 WL — 🎯 차기 주도주 '추세추종 탭 종목만' 상위 30(`sector_view.lead_export_tickers`). 제목 끝에 기준일(MM/DD)을 붙인다."""
     _register(f'lead_{market}', dated_title(_LEAD_TITLE.get(market, market), asof), tickers, market)
 
 
@@ -72,7 +72,8 @@ _HOT_TITLE = {
 
 
 def register_hot(market: str, tickers, asof: str | None = None) -> None:
-    """주도섹터 탭 '🔥 급부상 종목' (PP 가능성 점수 순, 토글 반영 화면 그대로). 제목 끝에 기준일(MM/DD)을 붙인다."""
+    """주도섹터 탭 '🔥 급부상 종목' (PP 가능성 점수 순, 화면 그대로). 2026-11-29부터 어느 내보내기 그룹에도 없어
+    파일엔 실리지 않는다 — 선비움 계약과 다시 켤 때를 위해 등록은 유지. 제목 끝에 기준일(MM/DD)을 붙인다."""
     _register(f'hot_{market}', dated_title(_HOT_TITLE.get(market, market), asof), tickers, market)
 
 

@@ -16,9 +16,9 @@ _KRX_PREFIX = 'KRX:'
 
 # 파일 안 섹션 순서. 탭은 화면 순서와 무관하게 등록되므로 여기서 한 번 고정해
 # 매번 같은 자리에서 같은 그룹이 나오게 한다.
-# trend_* = 추세추종 탭 표 전체(추세추종 WL), lead_*·hot_* = 주도섹터 WL,
-# ema10_* = 어느 그룹에도 없음(10EMA 탭이 비우기만 함, 2026-11-11 제외).
-# ema10_*는 그룹에 없으므로 내보내기 어떤 버튼에도 실리지 않는다 — 키는 순서 자리 때문에 남긴다.
+# trend_* = 추세추종 탭 표 상위 30(추세추종 WL), lead_* = 🎯 차기 주도주('추세추종 탭 종목만' 상위 30, 주도섹터 WL).
+# hot_*(🔥 급부상, 2026-11-29 제외)·ema10_*(10EMA, 2026-11-11 제외)는 어느 그룹에도 없어 어떤 버튼에도 실리지 않는다 —
+# 탭은 계속 등록하고(선비움 계약), 키는 다시 켤 때의 순서 자리 때문에 남긴다.
 SECTION_ORDER = (
     'trend_KR_KOSPI',
     'trend_KR_KOSDAQ',
@@ -38,7 +38,7 @@ SECTION_ORDER = (
 GROUP_SECTOR = 'sector'
 GROUP_TREND = 'trend'
 EXPORT_GROUPS: dict[str, tuple[str, ...]] = {
-    GROUP_SECTOR: ('lead_', 'hot_'),
+    GROUP_SECTOR: ('lead_',),
     GROUP_TREND: ('trend_',),
 }
 
@@ -80,7 +80,7 @@ def _symbols(tickers: Iterable, market: str) -> list:
 def dated_title(title: str, asof: str | None) -> str:
     """섹션 제목 끝에 기준일 `MM/DD`. 기준일이 없으면 제목 그대로.
 
-    주도섹터 탭 섹션(🎯 차기 주도주·🔥 급부상)은 그 탭 기준일의 결과다. 파일명은 내려받은
+    주도섹터 탭 섹션(🎯 차기 주도주)은 그 탭 기준일의 결과다. 파일명은 내려받은
     시각이라, 제목에 기준일이 없으면 오늘 파일에 전날 기준 목록이 실려도 알 수 없다(#42 M10).
     """
     if not asof:

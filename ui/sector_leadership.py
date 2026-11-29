@@ -812,12 +812,13 @@ def _lead_stocks(m: Market, res: dict, labels: dict, names: dict, peak: str = ''
     only_trend = bar.toggle('추세추종 탭 종목만', key=f'{m.key}_only_trend', width='content')
     hidden = _theme_toggles(m, bar, labels, {r['primaryTheme'] for r in picks}, key_prefix=f'{m.key}_show')
     def keep(r, top3):
-        return ((not only_top or r['primaryTheme'] in top3)
-                and (not only_trend or r['ticker'] in in_trend)
-                and r['primaryTheme'] not in hidden)
+        return sv.lead_row_kept(r, only_top=only_top, only_trend=only_trend, in_trend=in_trend,
+                                hidden=hidden, top_sectors=top3)
 
     rows = sorted((r for r in picks if keep(r, top_sectors)), key=lambda r: -r['nextScore'])[:20]
-    tv_export.register_lead(m.key, [r['ticker'] for r in rows], res['asof'])  # 화면 표 그대로(토글 반영, 상위 20), 제목에 기준일
+    # 주도섹터 WL — 화면 표(상위 20)가 아니라 '추세추종 탭 종목만'을 늘 켠 상위 30. 나머지 토글은 화면 그대로, 제목에 기준일
+    tv_export.register_lead(m.key, sv.lead_export_tickers(picks, in_trend=in_trend, hidden=hidden, only_top=only_top,
+                                                          top_sectors=top_sectors), res['asof'])
     prev_rank, rebound_now = _prev_ranks(m, res, peak, jjin, keep)
     # NEW — 찐반등 기간에만: 어제 상위 20에 없던 종목
     prev_top = ({t for t, k in prev_rank.items() if k <= 20} if prev_rank is not None and rebound_now else None)
