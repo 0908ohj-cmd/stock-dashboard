@@ -23,7 +23,7 @@ from ui import sector_leadership
 from data import classification
 from ui.watchlist_logic import (
     chart_position, chart_step, nav_button_keys, space_nav_script,
-    lead_gap_reasons,
+    lead_gap_reasons, trend_export_tickers,
     INTRADAY_CACHE_TTL, intraday_empty_reason,
 )
 
@@ -650,6 +650,9 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
     if not swing_dates_str:     # 스윙 등급을 쓸 땐 등급 순서 유지
         rows.sort(key=lambda r: (r['주도주점수'] is None, -(r['주도주점수'] or 0)))
     rows.sort(key=lambda r: bool(r.get('ADR미달')))     # ADR 미달은 늘 맨 아래 (안정 정렬 — 위 순서 유지)
+    # 추세추종 WL — 화면 표 전체(ADR 미달 제외, 표 순서). 기준일은 지수 마지막 거래일
+    tv_export.register_trend(market, trend_export_tickers(rows),
+                             str(latest.date()) if latest is not None else None)
 
     state = status['state']
     if correction_start_str:
@@ -774,13 +777,12 @@ function(valueA, valueB) {
 
     # 매수 후보 섹션 — 2026-11-10부터 후보 목록을 여기서 보여주지 않고 주도섹터 탭 '차기 주도주'로 일원화.
     # (5년 검증으로 재료·배점을 정리한 쪽이 주도섹터 탭이라 두 곳에 다른 후보가 뜨면 혼란스럽다)
-    # TradingView 내보내기의 추세추종 섹션도 비운다 — 화면에 없는 목록을 내보내지 않는다.
+    # 추세추종 WL은 위 표 전체를 내보낸다 — 여기서 따로 등록하지 않는다(빈 등록이 표 등록을 지운다).
     # 다시 보이게 하려면 SHOW_CANDIDATES = True — 후보는 위 '주도주 점수'(주도섹터 탭과 같은 계산) 상위 종목이다.
     _SECTOR_TAB = {'KR_KOSPI': '🧭 코스피 주도섹터', 'KR_KOSDAQ': '🧭 코스닥 주도섹터', 'US': '🧭 나스닥 주도섹터'}
     with st.expander('📋 매수 후보', expanded=True):
         if SHOW_CANDIDATES:
             cands = [r for r in rows if r['주도주점수'] is not None][:CANDIDATE_TOP_N]
-            tv_export.register_trend(market, [r['Ticker'] for r in cands])
             st.caption(f'주도주 점수 상위 {len(cands)}개 — 점수·배점은 {_SECTOR_TAB.get(market, "주도섹터")} 탭 차기 주도주와 동일')
             cols = st.columns(3)
             for i, r in enumerate(cands):
@@ -788,7 +790,6 @@ function(valueA, valueB) {
                     st.markdown(f"**{r['Ticker']}** {r['종목명']} · **{r['주도주점수']:.0f}점** ({r['주도주순위']}위)")
                     st.caption(f"🏷 {r['섹터']} | {r['테마']} | ADR {r['ADR']:.1f}% | 52주 고점 {r['고점대비%']:.0f}%")
         else:
-            tv_export.register_trend(market, [])
             st.info(f"매수 후보는 **{_SECTOR_TAB.get(market, '주도섹터')}** 탭의 **🎯 차기 주도주**를 참고하세요. "
                     "'추세추종 탭 종목만'을 켜면 이 와치리스트 종목만 볼 수 있어요. "
                     "위 표의 **주도주 점수·순위**도 같은 계산입니다.")

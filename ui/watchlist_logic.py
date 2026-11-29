@@ -166,3 +166,11 @@ def intraday_empty_reason(jjin_date, today, stock_empty: bool, index_empty: bool
     if stock_empty:
         return f'{ticker} 5분봉 없음 — 야후가 빈 응답을 줬습니다 (거래정지·상장 전·일시 제한 등, {retry}).'
     return f'{index_name} 지수 5분봉 없음 — 야후가 빈 응답을 줬습니다 (일시 제한일 수 있어요, {retry}).'
+
+
+def trend_export_tickers(rows: list[dict]) -> list:
+    """추세추종 WL로 내보낼 종목 — 화면 표 순서 그대로, ADR 미달 행은 제외.
+
+    값은 r['Ticker'] 그대로 둔다(None/NaN 거르기는 strategy.tv_export가 한다).
+    """
+    return [r['Ticker'] for r in rows if not r.get('ADR미달')]

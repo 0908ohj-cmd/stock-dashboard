@@ -179,3 +179,13 @@ def test_lead_gap_reasons_ADR_미달은_수치와_함께():
     gap = lead_gap_reasons(['A', 'B', 'C'], {'A'}, {'A', 'B', 'C'}, {'A': 'X', 'B': 'X', 'C': 'X'},
                            {'B': 3.86}, 4.0)
     assert gap == {'B': 'ADR 미달 (3.86%<4%)', 'C': '데이터 부족'}
+
+
+def test_trend_export_keeps_table_order_and_drops_low_adr():
+    rows = [{'Ticker': 'A', 'ADR미달': False}, {'Ticker': 'B', 'ADR미달': True},
+            {'Ticker': 'C'}, {'Ticker': 'D', 'ADR미달': True}]
+    assert wlg.trend_export_tickers(rows) == ['A', 'C']
+
+
+def test_trend_export_all_low_adr_is_empty():
+    assert wlg.trend_export_tickers([{'Ticker': 'A', 'ADR미달': True}]) == []

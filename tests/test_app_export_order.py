@@ -59,3 +59,21 @@ def test_10ema_tab_registers_only_empty_export_section():
     for c in calls:
         tickers = c.args[1]
         assert isinstance(tickers, ast.List) and not tickers.elts
+
+
+def test_trend_tab_registers_table_once_after_final_sort():
+    """추세추종 탭 등록은 정확히 두 번 — 첫머리 빈 목록 선비움, 그리고 마지막 rows.sort 뒤 표 전체.
+    표 아래(매수 후보 블록)에 빈 등록이 남으면 표 전체 등록을 지운다."""
+    fn = next(n for n in ast.walk(_tree('ui/watchlist.py'))
+              if isinstance(n, ast.FunctionDef) and n.name == 'render_watchlist_tab')
+    calls = sorted(_calls(fn, 'register_trend'), key=lambda c: c.lineno)
+    assert len(calls) == 2
+    first, table = calls
+    assert isinstance(first.args[1], ast.List) and not first.args[1].elts
+    body = [s for s in fn.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))]
+    assert first.lineno == body[0].lineno                           # 선비움이 함수 첫 문장
+    inner = table.args[1]
+    assert isinstance(inner, ast.Call) and getattr(inner.func, 'id', None) == 'trend_export_tickers'
+    assert len(table.args) == 3 or any(k.arg == 'asof' for k in table.keywords)   # 기준일을 넘긴다
+    last_sort = max(c.lineno for c in _calls(fn, 'sort'))
+    assert table.lineno > last_sort
