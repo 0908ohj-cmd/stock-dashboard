@@ -650,7 +650,7 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
     if not swing_dates_str:     # 스윙 등급을 쓸 땐 등급 순서 유지
         rows.sort(key=lambda r: (r['주도주점수'] is None, -(r['주도주점수'] or 0)))
     rows.sort(key=lambda r: bool(r.get('ADR미달')))     # ADR 미달은 늘 맨 아래 (안정 정렬 — 위 순서 유지)
-    # 추세추종 WL — 화면 표 전체(ADR 미달 제외, 표 순서). 기준일은 지수 마지막 거래일
+    # 추세추종 WL — 화면 표 상위 30개(ADR 미달 제외, 표 순서). 기준일은 지수 마지막 거래일
     tv_export.register_trend(market, trend_export_tickers(rows),
                              str(latest.date()) if latest is not None else None)
 

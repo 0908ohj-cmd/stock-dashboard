@@ -189,3 +189,16 @@ def test_trend_export_keeps_table_order_and_drops_low_adr():
 
 def test_trend_export_all_low_adr_is_empty():
     assert wlg.trend_export_tickers([{'Ticker': 'A', 'ADR미달': True}]) == []
+
+
+def test_trend_export_keeps_only_top_30_in_table_order():
+    # 2026-11-29 사용자 요청: 추세추종 WL은 시장별 표 상위 30개만 (표 전체는 수백 종목이라 TV에서 못 본다)
+    assert wlg.TREND_EXPORT_TOP_N == 30
+    rows = [{'Ticker': f'T{i:03d}'} for i in range(40)]
+    assert wlg.trend_export_tickers(rows) == [f'T{i:03d}' for i in range(30)]
+
+
+def test_trend_export_top_30_counts_after_dropping_low_adr():
+    # ADR 미달은 먼저 빼고 남은 순서에서 30개를 센다 — 미달 행이 상위 자리를 차지하지 않게
+    rows = [{'Ticker': 'LOW', 'ADR미달': True}] + [{'Ticker': f'T{i:03d}'} for i in range(35)]
+    assert wlg.trend_export_tickers(rows) == [f'T{i:03d}' for i in range(30)]

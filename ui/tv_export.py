@@ -44,7 +44,7 @@ def _register(key: str, title: str, tickers, market: str) -> None:
 
 
 def register_trend(market: str, tickers, asof: str | None = None) -> None:
-    """추세추종 탭 표 전체(ADR 미달 제외, 표 순서) — 추세추종 WL. 제목 끝에 기준일(MM/DD)을 붙인다.
+    """추세추종 탭 표 상위 30개(ADR 미달 제외, 표 순서 — `watchlist_logic.trend_export_tickers`) — 추세추종 WL. 제목 끝에 기준일(MM/DD)을 붙인다.
 
     빈 목록도 반드시 등록해야 한다 — 등록을 건너뛰면 직전 실행에서 남은 목록이
     세션에 그대로 살아남아 이미 사라진 종목이 파일에 실린다.

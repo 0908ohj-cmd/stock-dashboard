@@ -168,9 +168,14 @@ def intraday_empty_reason(jjin_date, today, stock_empty: bool, index_empty: bool
     return f'{index_name} 지수 5분봉 없음 — 야후가 빈 응답을 줬습니다 (일시 제한일 수 있어요, {retry}).'
 
 
-def trend_export_tickers(rows: list[dict]) -> list:
-    """추세추종 WL로 내보낼 종목 — 화면 표 순서 그대로, ADR 미달 행은 제외.
+# 추세추종 WL은 시장별 표 상위 N개만 — 표 전체(코스피 83·코스닥 130·나스닥 248, 2026-11-27)는
+# TradingView에서 훑어보기에 너무 많다 (2026-11-29 사용자 요청)
+TREND_EXPORT_TOP_N = 30
 
-    값은 r['Ticker'] 그대로 둔다(None/NaN 거르기는 strategy.tv_export가 한다).
+
+def trend_export_tickers(rows: list[dict]) -> list:
+    """추세추종 WL로 내보낼 종목 — 화면 표 순서(주도주 점수 순) 상위 `TREND_EXPORT_TOP_N`개, ADR 미달 행은 제외.
+
+    ADR 미달을 먼저 빼고 남은 순서에서 센다. 값은 r['Ticker'] 그대로 둔다(None/NaN 거르기는 strategy.tv_export가 한다).
     """
-    return [r['Ticker'] for r in rows if not r.get('ADR미달')]
+    return [r['Ticker'] for r in rows if not r.get('ADR미달')][:TREND_EXPORT_TOP_N]
