@@ -263,17 +263,10 @@ render_leaderboard_section()
 st.divider()
 
 # ── 와치리스트 ────────────────────────────────────────────
-# 제목 바로 오른쪽에 TradingView 내보내기 버튼을 붙인다. 마지막 컬럼은 순전히 여백 —
-# 이게 없으면 버튼이 화면 폭 전체로 늘어나 제목에서 멀찍이 떨어진다.
-_title_col, _tv_export_col, _ = st.columns([2, 3, 9], vertical_alignment='bottom')
-with _title_col:
-    st.subheader('와치리스트')
-_tv_export_slot = _tv_export_col.empty()
-
-# 1차 렌더 — 아래 탭들의 분석은 캐시가 비면 시간이 걸린다. 탭 뒤에서만 그리면 그동안
-# 이 자리가 비어 버튼이 아예 없는 것처럼 보이므로, 잠긴 로딩 버튼으로 먼저 자리를
-# 채워 둔다. 주도섹터 탭 뒤(10EMA 탭 앞)의 2차 렌더가 최신 목록으로 덮어쓴다.
-tv_export.render_export_button(_tv_export_slot, key='early', pending=True)
+# TradingView 내보내기 버튼은 각 등록 탭 안(첫 줄)에 슬롯으로 잡는다 — 주도섹터 3탭은 주도섹터 WL,
+# 추세추종 3탭은 추세추종 WL. 10EMA 탭에는 없다.
+st.subheader('와치리스트')
+export_slots = {}
 (tab_sector_kospi, tab_sector_kosdaq, tab_sector_us,
  tab_kospi, tab_kosdaq, tab_us,
  tab_10ema_kospi, tab_10ema_kosdaq, tab_10ema_us) = st.tabs([
@@ -283,26 +276,32 @@ tv_export.render_export_button(_tv_export_slot, key='early', pending=True)
 ])
 # 렌더 순서는 탭 위치와 무관 — 추세추종 탭이 lead_scores로 주도섹터 계산(같은 캐시)을 읽는다
 with tab_kospi:
+    export_slots[('trend', 'KR_KOSPI')] = tv_export.export_slot('trend', 'KR_KOSPI')
     render_watchlist_tab(kr_kospi, 'KR_KOSPI', 'KOSPI')
 with tab_kosdaq:
+    export_slots[('trend', 'KR_KOSDAQ')] = tv_export.export_slot('trend', 'KR_KOSDAQ')
     render_watchlist_tab(kr_kosdaq, 'KR_KOSDAQ', 'KOSDAQ')
 with tab_us:
+    export_slots[('trend', 'US')] = tv_export.export_slot('trend', 'US')
     render_watchlist_tab(us_tickers, 'US', '나스닥')
 # 10EMA 스캔(수 분)보다 앞에 둔다 — 스냅샷 파일만 읽어 즉시 계산된다
 with tab_sector_kospi:
+    export_slots[('sector', 'KR_KOSPI')] = tv_export.export_slot('sector', 'KR_KOSPI')
     render_sector_leadership_tab('KR_KOSPI')
 with tab_sector_kosdaq:
+    export_slots[('sector', 'KR_KOSDAQ')] = tv_export.export_slot('sector', 'KR_KOSDAQ')
     render_sector_leadership_tab('KR_KOSDAQ')
 with tab_sector_us:
+    export_slots[('sector', 'US')] = tv_export.export_slot('sector', 'US')
     render_sector_leadership_tab('US')
 
-# ── TradingView 내보내기 (2차 렌더) ───────────────────────
-# 후보를 등록하는 탭(추세추종·주도섹터)이 모두 돈 뒤, 10EMA 탭 앞에서 위 슬롯을 최신
+# ── TradingView 내보내기 (슬롯 일괄 채움) ──────────────────
+# 후보를 등록하는 탭(추세추종·주도섹터)이 모두 돈 뒤, 10EMA 탭 앞에서 각 탭의 슬롯을 최신
 # 후보로 덮어쓴다. 이 호출을 그 탭들 앞으로 옮기면 후보가 등록되기 전이라 목록이 비고,
-# 지우면 1차 렌더의 직전 실행 목록에 머문다. 10EMA 섹션은 내보내기에서 빠졌으므로
+# 지우면 탭 첫머리의 잠긴 '⏳' 버튼에 머문다. 10EMA 섹션은 내보내기에서 빠졌으므로
 # 10EMA 스캔(캐시가 비면 수 분)을 기다리며 버튼을 잠가 둘 이유가 없다 (#43 L17).
 # 10EMA 셋업을 다시 내보내려면 이 호출을 10EMA 탭 뒤로 되돌릴 것.
-tv_export.render_export_button(_tv_export_slot, key='final')
+tv_export.fill_export_slots(export_slots)
 
 with tab_10ema_kospi:
     render_10ema_tab('KR_KOSPI', '10EMA 코스피')

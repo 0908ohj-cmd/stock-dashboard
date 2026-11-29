@@ -78,13 +78,13 @@ yfinance가 1차 소스지만 한국 데이터 품질 문제(마지막 행 NaN, 
 
 ### TradingView 내보내기 (`strategy/tv_export.py` + `ui/tv_export.py`)
 
-`와치리스트` 제목 오른쪽의 `📤 TradingView 내보내기` 버튼 하나로 각 탭의 후보를 TradingView 워치리스트 import용 txt로 내보낸다. 포맷은 **한 줄 = 한 섹션**, 줄 맨 앞 `###제목` 뒤에 심볼을 콤마로 잇는다 (KR은 `KRX:` 접두, US는 무접두).
+탭 안의 두 버튼 — 주도섹터 3탭 `📤 주도섹터 WL 내보내기`, 추세추종 3탭 `📤 추세추종 WL 내보내기`(10EMA 탭엔 없음)로 각 탭의 후보를 TradingView 워치리스트 import용 txt로 내보낸다. 포맷은 **한 줄 = 한 섹션**, 줄 맨 앞 `###제목` 뒤에 심볼을 콤마로 잇는다 (KR은 `KRX:` 접두, US는 무접두).
 
-- 담기는 것: 주도섹터 탭의 🎯 차기 주도주·🔥 급부상. 순서는 `SECTION_ORDER`가 고정. 추세추종 3탭의 매수 후보 섹션은 2026-11-10 차기 주도주로 일원화하며 비웠다(`watchlist.SHOW_CANDIDATES = False` → `register_trend(market, [])`). 10EMA 섹션은 2026-11-11 사용자 요청으로 뺐다 — 10EMA 탭은 `register_ema10(market, [])`로 비우기만 한다. 두 섹션의 `SECTION_ORDER` 키는 다시 켤 때의 자리 때문에 남겨 둔다
+- 그룹 = 섹션 키 접두사(`strategy.tv_export.EXPORT_GROUPS`, `order_sections(registry, group)`로 거른다). 주도섹터 WL = 🎯 차기 주도주·🔥 급부상 6섹션, 추세추종 WL = 추세추종 탭 표 전체(ADR 미달 제외, 표 순서, 제목 끝 기준일) 3섹션. 파일명은 그룹별(`export_filename(now, group)`). 순서는 `SECTION_ORDER`가 고정. 추세추종 섹션은 2026-11-29부터 매수 후보가 아니라 표 전체다. 10EMA 섹션은 2026-11-11 사용자 요청으로 뺐다 — 10EMA 탭은 `register_ema10(market, [])`로 비우기만 한다. 두 섹션의 `SECTION_ORDER` 키는 다시 켤 때의 자리 때문에 남겨 둔다
 - 주도섹터 탭 섹션(🎯 차기 주도주·🔥 급부상)은 제목 끝에 그 탭의 **기준일 `MM/DD`**를 붙인다(`tv_export.dated_title`, 예: `###🎯 코스피 차기 주도주 11/12,...`) — 파일명은 내려받은 시각이라 기준일을 따로 보여야 한다
 - 각 탭은 렌더 첫머리에서 `register_*(market, [])`로 자기 섹션을 **먼저 비운다** — 조기 return 경로에서 직전 실행의 후보가 세션에 남아 파일에 실리는 것을 막는 장치라 제거하지 말 것
-- 버튼은 탭보다 위에 있으므로 `app.py`가 제목 옆 컬럼에 `st.empty()` 슬롯만 잡아두고, **후보를 등록하는 탭(추세추종·주도섹터) 뒤, 10EMA 탭 앞**에서 `render_export_button(slot)`으로 채운다. 등록 탭보다 앞에 두면 버튼이 빈 목록으로 그려지고, 10EMA 탭 뒤에 두면 10EMA 스캔(캐시가 비면 수 분)이 끝날 때까지 버튼이 '⏳'로 잠긴다(#43 L17). 10EMA 섹션을 다시 내보내려면 이 호출을 10EMA 탭 뒤로 되돌리고 `tests/test_app_export_order.py`도 고칠 것
-- 담긴 섹션·종목 수는 버튼 툴팁(`summarize_sections`)으로 보여준다 — 제목 옆 좁은 자리라 목록을 펼치면 화면을 밀어낸다
+- 슬롯은 6개(그룹 2 × 시장 3): `app.py`가 각 등록 탭 `with` 블록 **첫 줄**에서 `export_slot(group, market)`으로 `st.empty()` 슬롯을 잡아 잠긴 '⏳' 버튼을 먼저 그리고, **후보를 등록하는 탭(추세추종·주도섹터) 뒤, 10EMA 탭 앞**에서 `fill_export_slots(slots)`로 한꺼번에 채운다. 위젯 key는 `{group}_{market}_early/_final`. 등록 탭보다 앞에 두면 버튼이 빈 목록으로 그려지고, 10EMA 탭 뒤에 두면 10EMA 스캔(캐시가 비면 수 분)이 끝날 때까지 버튼이 '⏳'로 잠긴다(#43 L17). 10EMA 섹션을 다시 내보내려면 이 일괄 채움을 10EMA 탭 뒤로 되돌리고 `tests/test_app_export_order.py`도 고칠 것
+- 담긴 섹션·종목 수는 버튼 툴팁(`summarize_sections`)으로 보여준다 — 탭 안 좁은 자리라 목록을 펼치면 화면을 밀어낸다
 - 옆의 `🔄` 버튼은 전체 재실행만 건다. 예전엔 후보 필터가 `@st.fragment` 안이라 필터만 바꾸면 버튼이 한 박자 늦어 필요했지만, fragment는 추세추종 매수 후보 목록과 함께 빠져(e13da8d) 지금은 토글을 바꾸면 전체가 다시 돌아 버튼도 바로 맞는다
 
 ### 배치 데이터 신선도

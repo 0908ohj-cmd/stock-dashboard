@@ -30,27 +30,39 @@ def _kw(call: ast.Call, arg: str):
     return None
 
 
-def test_final_export_render_runs_before_10ema_scans():
-    """최종 내보내기 렌더는 후보를 등록하는 탭(추세추종·주도섹터) 뒤, 10EMA 탭 앞에 있어야 한다.
-
-    10EMA 섹션은 내보내기에서 빠졌는데 최종 렌더가 10EMA 3탭 뒤에 있으면, 캐시가 빈
-    첫 로드에 스캔(수 분)이 끝날 때까지 버튼이 '⏳'로 잠기고 10EMA 탭이 예외로 죽으면
-    끝까지 잠긴다.
-    """
+def test_slots_are_filled_after_registering_tabs_and_before_10ema():
     tree = _tree('app.py')
-    final = [c.lineno for c in _calls(tree, 'render_export_button') if _kw(c, 'key') == 'final']
-    registering = [c.lineno for name in ('render_watchlist_tab', 'render_sector_leadership_tab')
-                   for c in _calls(tree, name)]
+    fill = [c.lineno for c in _calls(tree, 'fill_export_slots')]
+    registering = [c.lineno for n in ('render_watchlist_tab', 'render_sector_leadership_tab') for c in _calls(tree, n)]
     ema10 = [c.lineno for c in _calls(tree, 'render_10ema_tab')]
-    assert len(final) == 1 and registering and ema10              # 전제: 세 종류 호출이 모두 있다
+    assert len(fill) == 1 and len(registering) == 6 and len(ema10) == 3
+    assert max(registering) < fill[0] < min(ema10)
 
-    assert max(registering) < final[0] < min(ema10)
+
+def test_each_registering_tab_opens_with_its_own_slot():
+    """주도섹터 3탭은 sector, 추세추종 3탭은 trend 슬롯을 with 블록 첫 문장으로 — (그룹, 시장) 6쌍이 모두 달라야 위젯 key가 안 겹친다."""
+    group_of = {'render_watchlist_tab': 'trend', 'render_sector_leadership_tab': 'sector'}
+    pairs = []
+    for w in (n for n in ast.walk(_tree('app.py')) if isinstance(n, ast.With)):
+        renders = [c for name in group_of for c in _calls(w, name)]
+        if not renders:
+            continue
+        slot_calls = _calls(w.body[0], 'export_slot')
+        assert slot_calls, f'line {w.lineno}: with 블록 첫 문장이 export_slot이 아니다'
+        group, market = (a.value for a in slot_calls[0].args[:2])   # 상수 인자
+        assert group == group_of[renders[0].func.attr if isinstance(renders[0].func, ast.Attribute) else renders[0].func.id]
+        pairs.append((group, market))
+    assert len(pairs) == 6 and len(set(pairs)) == 6
+
+
+def test_no_export_button_beside_watchlist_title():
+    assert not _calls(_tree('app.py'), 'render_export_button')   # app.py는 export_slot/fill_export_slots만 쓴다
 
 
 def test_10ema_tab_registers_only_empty_export_section():
     """최종 렌더를 10EMA 탭 앞에 둘 수 있는 전제 — 10EMA 탭은 빈 목록으로 비우기만 한다.
 
-    10EMA 셋업을 다시 내보내려면 이 테스트를 바꾸고 app.py의 최종 렌더를 10EMA 탭 뒤로
+    10EMA 셋업을 다시 내보내려면 이 테스트를 바꾸고 app.py의 일괄 채움을 10EMA 탭 뒤로
     되돌려야 한다. 안 그러면 버튼이 직전 실행의 10EMA 목록을 싣는다.
     """
     calls = _calls(_tree('ui/watchlist_10ema.py'), 'register_ema10')

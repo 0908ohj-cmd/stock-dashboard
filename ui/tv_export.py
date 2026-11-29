@@ -1,8 +1,9 @@
 """📤 TradingView 내보내기 — 각 탭이 등록한 후보 목록을 txt 한 장으로 묶는다.
 
-탭이 자기 후보를 `register_*`로 세션에 등록하고, 와치리스트 제목 옆 버튼이 그것을
-모은다. 버튼이 탭보다 위에 있는 구조라(app.py 위→아래 실행) `st.empty()` 슬롯에
-자리만 잡아두고, 후보를 등록하는 탭이 다 돌아간 뒤(10EMA 탭 앞) 그 자리에 채워 넣는다.
+탭이 자기 후보를 `register_*`로 세션에 등록하고, 탭 안 버튼 두 종류(주도섹터 WL·추세추종 WL)가
+그것을 그룹별로 모은다. 슬롯 6개(그룹 2 × 시장 3)를 각 탭 첫머리에 `st.empty()`로 잡아 잠긴
+버튼을 그려 두고(`export_slot`), 후보를 등록하는 탭이 다 돌아간 뒤(10EMA 탭 앞) 한꺼번에
+활성 버튼으로 덮어쓴다(`fill_export_slots`). 10EMA 탭에는 버튼이 없다.
 
 문자열 조립 자체는 `strategy/tv_export.py`(Streamlit 무의존)에 있다.
 """
@@ -12,6 +13,7 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 
 from strategy.tv_export import (
+    GROUP_SECTOR, GROUP_TREND,
     build_export, dated_title, export_filename, order_sections, summarize_sections,
 )
 
@@ -19,6 +21,11 @@ from strategy.tv_export import (
 KST = ZoneInfo('Asia/Seoul')
 
 _REGISTRY_KEY = '_tv_export_sections'
+
+_BUTTON_LABEL = {
+    GROUP_SECTOR: '📤 주도섹터 WL 내보내기',
+    GROUP_TREND:  '📤 추세추종 WL 내보내기',
+}
 
 _TREND_TITLE = {
     'KR_KOSPI':  '🇰🇷 코스피 추세추종',
@@ -74,10 +81,10 @@ def register_ema10(market: str, tickers) -> None:
     _register(f'ema10_{market}', _EMA10_TITLE.get(market, market), tickers, market)
 
 
-def render_export_button(slot=None, key: str = 'final', pending: bool = False) -> None:
-    """모아둔 섹션을 다운로드 버튼으로. `slot`은 와치리스트 제목 옆에 잡아둔 st.empty().
+def render_export_button(slot, group: str, key: str, pending: bool = False) -> None:
+    """`group`(주도섹터·추세추종)의 섹션을 다운로드 버튼으로. `slot`은 탭 안에 잡아둔 st.empty().
 
-    **두 번 불린다.** Streamlit은 스크립트를 위에서 아래로 실행하는데, 탭 분석은 캐시가
+    **슬롯마다 두 번 불린다.** Streamlit은 스크립트를 위에서 아래로 실행하는데, 탭 분석은 캐시가
     비면 시간이 걸린다 — 탭 뒤에서만 그리면 그동안 이 자리가 통째로 비어 버린다(버튼이
     아예 없는 것처럼 보인다). 그래서 탭보다 먼저 `pending=True`로 비활성 로딩 버튼을
     그려 자리를 채우고, 후보를 등록하는 탭이 다 돌아간 뒤 같은 슬롯을 활성 버튼으로
@@ -88,10 +95,10 @@ def render_export_button(slot=None, key: str = 'final', pending: bool = False) -
     """
     container = slot.container() if slot is not None else st.container()
     with container:
-        sections = order_sections(st.session_state.get(_REGISTRY_KEY, {}))
+        sections = order_sections(st.session_state.get(_REGISTRY_KEY, {}), group)
         body = build_export(sections)
 
-        # 담긴 내역은 툴팁으로 — 제목 옆 좁은 자리라 목록을 펼치면 화면을 밀어낸다
+        # 담긴 내역은 툴팁으로 — 탭 안 좁은 자리라 목록을 펼치면 화면을 밀어낸다
         summary = summarize_sections(sections)
 
         # 내보내기 · 갱신 두 버튼을 한 줄에. 갱신은 아이콘만이라 폭이 훨씬 작다
@@ -108,15 +115,15 @@ def render_export_button(slot=None, key: str = 'final', pending: bool = False) -
                           key=f'tv_export_dl_{key}',
                           help='탭 분석이 끝나면 내보내기가 활성화됩니다')
             elif not body:
-                st.button('📤 TradingView 내보내기', disabled=True,
+                st.button(_BUTTON_LABEL[group], disabled=True,
                           use_container_width=True,
                           key=f'tv_export_dl_{key}',
                           help='내보낼 종목이 없습니다')
             else:
                 st.download_button(
-                    '📤 TradingView 내보내기',
+                    _BUTTON_LABEL[group],
                     data=body,
-                    file_name=export_filename(datetime.now(KST)),
+                    file_name=export_filename(datetime.now(KST), group),
                     mime='text/plain',
                     use_container_width=True,
                     key=f'tv_export_dl_{key}',
@@ -132,3 +139,20 @@ def render_export_button(slot=None, key: str = 'final', pending: bool = False) -
                          key=f'tv_export_refresh_{key}',
                          help='후보 필터를 바꿨다면 눌러서 내보낼 목록을 맞추세요'):
                 st.rerun()
+
+
+def export_slot(group: str, market: str):
+    """탭 첫머리에서 부른다 — 좁은 컬럼에 슬롯을 잡고 잠긴 로딩 버튼을 먼저 그린 뒤 슬롯을 돌려준다.
+
+    (그룹, 시장) 쌍마다 한 번씩만 불러야 위젯 key(`{group}_{market}_early`)가 안 겹친다.
+    """
+    col, _ = st.columns([3, 9])
+    slot = col.empty()
+    render_export_button(slot, group, key=f'{group}_{market}_early', pending=True)
+    return slot
+
+
+def fill_export_slots(slots: dict) -> None:
+    """`{(group, market): slot}` 전부를 최신 등록 목록의 활성 버튼으로 덮어쓴다 — 등록 탭 뒤, 10EMA 탭 앞."""
+    for (group, market), slot in slots.items():
+        render_export_button(slot, group, key=f'{group}_{market}_final')
