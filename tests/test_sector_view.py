@@ -73,13 +73,13 @@ def test_lead_row_kept_applies_each_screen_toggle():
     assert lead_row_kept(row, **{**base, 'only_top': True, 'top_sectors': {'BIO'}})
 
 
-def test_lead_export_forces_trend_only_and_keeps_top_30_by_score():
-    # 화면 토글과 무관하게 '추세추종 탭 종목만'을 켠 상태로, 점수 순 상위 30개
-    assert LEAD_EXPORT_TOP_N == 30
+def test_lead_export_forces_trend_only_and_keeps_top_20_by_score():
+    # 화면 토글과 무관하게 '추세추종 탭 종목만'을 켠 상태로, 점수 순 상위 20개 — 화면 표(상위 20)와 같은 수 (2026-11-30 사용자 요청)
+    assert LEAD_EXPORT_TOP_N == 20
     picks = [_pick(f'T{i:02d}', score=i) for i in range(40)] + [_pick('OUT', score=999)]
     in_trend = {f'T{i:02d}' for i in range(40)}
     got = lead_export_tickers(picks, in_trend=in_trend, hidden=set(), only_top=False, top_sectors=set())
-    assert got == [f'T{i:02d}' for i in range(39, 9, -1)]   # OUT은 추세추종 탭 목록 밖이라 빠진다
+    assert got == [f'T{i:02d}' for i in range(39, 19, -1)]   # OUT은 추세추종 탭 목록 밖이라 빠진다
 
 
 def test_lead_export_follows_screen_theme_and_top3_toggles():

@@ -816,7 +816,7 @@ def _lead_stocks(m: Market, res: dict, labels: dict, names: dict, peak: str = ''
                                 hidden=hidden, top_sectors=top3)
 
     rows = sorted((r for r in picks if keep(r, top_sectors)), key=lambda r: -r['nextScore'])[:20]
-    # 주도섹터 WL — 화면 표(상위 20)가 아니라 '추세추종 탭 종목만'을 늘 켠 상위 30. 나머지 토글은 화면 그대로, 제목에 기준일
+    # 주도섹터 WL — 화면 표가 아니라 '추세추종 탭 종목만'을 늘 켠 상위 20(화면 표와 같은 수). 나머지 토글은 화면 그대로, 제목에 기준일
     tv_export.register_lead(m.key, sv.lead_export_tickers(picks, in_trend=in_trend, hidden=hidden, only_top=only_top,
                                                           top_sectors=top_sectors), res['asof'])
     prev_rank, rebound_now = _prev_ranks(m, res, peak, jjin, keep)
