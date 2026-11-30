@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-11-25T17:35:22+09:00",
+ "updatedAt": "2026-11-30T17:35:26+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -279,6 +279,27 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:02:05+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "002320": {
+   "companyName": "한진",
+   "primaryTheme": "INDUSTRIAL_MACHINERY",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "택배·물류 운송",
+   "businessSummary": "택배, 물류, 글로벌(해외 물류), 에너지(주유소 등) 사업을 영위하는 물류 기업이다. 2026년 2분기 매출 비중은 택배 39%, 물류 27%, 글로벌 27%, 에너지 7%로 집계된다.",
+   "confidence": "medium",
+   "why": "택배·물류·글로벌 물류가 매출의 약 93%를 차지해 해운·항공·물류 테마에 해당한다. 근거는 금융 포털의 사업부문 비중 집계이며, DART 사업보고서 원문은 열어 확인하지 않았다.",
+   "evidenceUrls": [
+    "https://markets.hankyung.com/stock/002320",
+    "https://kr.investing.com/equities/hanjin-trans"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:34:47+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -1575,6 +1596,30 @@
    "overrideReason": "",
    "history": []
   },
+  "018260": {
+   "companyName": "삼성에스디에스",
+   "primaryTheme": "INDUSTRIAL_MACHINERY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_PLATFORM"
+   ],
+   "detail": "물류·IT서비스·클라우드",
+   "businessSummary": "삼성그룹 계열 IT 서비스 회사로, 글로벌 물류(삼성 그룹사 물류 전담)와 클라우드·SI 등 IT 서비스를 주력으로 한다. 2025년 연결 매출 약 13.9조원 중 물류가 매출의 절반 안팎(약 53%)을 차지하고, 영업이익은 IT 서비스 비중이 더 크다.",
+   "confidence": "medium",
+   "why": "물류 부문이 누적 매출의 약 53%(2025년 3분기 누적, 2024년 연간 물류 매출 7.43조원 ÷ 연결 매출 약 13.8조원도 약 54%로 같은 수준)를 차지해 매출 기준 주력은 물류다. IT 서비스(클라우드 포함)는 매출 약 47%이지만 영업이익률이 높아 이익 기여가 크고 회사의 성장 전략 중심이므로 보조 테마로 둔다. 사업보고서 원문(DART)은 직접 확인하지 못해 언론·회사 발표 수치로 판단했다.",
+   "evidenceUrls": [
+    "https://www.newstomato.com/ReadNews.aspx?no=1289407",
+    "https://www.samsungsds.com/en/news/financial-260126.html",
+    "https://stockanalysis.com/quote/krx/018260/company"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:34:49+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "018470": {
    "companyName": "조일알미늄",
    "primaryTheme": "CONSTRUCTION_MATERIALS",
@@ -2159,6 +2204,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:59:09+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "036710": {
+   "companyName": "심텍홀딩스",
+   "primaryTheme": "SEMI_SUBSTRATE_PCB",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "메모리모듈 PCB·패키지기판",
+   "businessSummary": "지주회사로, 핵심 자회사 심텍이 메모리 모듈용 PCB와 FC-CSP·SiP 등 패키지 기판을 제조한다. 매출은 종속사를 통한 PCB 사업에서 대부분 발생한다.",
+   "confidence": "medium",
+   "why": "지주회사 원칙에 따라 핵심 자회사 심텍의 PCB 사업이 매출 대부분이므로 기판·PCB로 분류했다. 메모리 모듈 PCB와 FC-CSP·SiP 패키지 기판을 함께 공급한다. 사업보고서 부문별 수치는 확인하지 못해 confidence를 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://alphasquare.co.kr/home/stock-summary?code=036710",
+    "https://www.butler.works/ko/companies/00152127",
+    "https://alphadistill.com/report/1672"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:35:07+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -2841,6 +2908,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T20:14:05+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "060720": {
+   "companyName": "KH바텍",
+   "primaryTheme": "ELECTRONIC_COMPONENTS",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "AUTO_MOBILITY",
+    "ROBOTICS"
+   ],
+   "detail": "폴더블 힌지 부품",
+   "businessSummary": "폴더블 스마트폰 힌지(금속분말 사출성형 MIM 기술)를 주력으로 생산하며, 전장·통신부품, ATM 조립, 메탈케이스, 로봇 외장 부품 등을 함께 한다. 2025년 매출은 폴더블 힌지 비중이 가장 크다(증권사 추정 약 57%).",
+   "confidence": "medium",
+   "why": "회사 IR과 기업 소개에서 폴더블 힌지가 주력 제품으로 확인되고, SK증권 추정 기준 2025년 매출 비중도 힌지 약 57%로 가장 크다. 힌지는 스마트폰 기구 부품이라 전자부품으로 분류했다. 자동차부품(약 6%)과 로봇 부품은 보조 태그로 둔다. 다만 비중 수치는 증권사 추정이며 DART 사업보고서 확정치는 이번에 열어 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://file.alphasquare.co.kr/media/pdfs/company-ir/20251119KH%EB%B0%94%ED%85%8D_2025%EB%85%84_3%EB%B6%84%EA%B8%B0_%EC%8B%A4%EC%A0%81_%EB%B0%8F_%EA%B2%BD%EC%98%81%ED%98%84%ED%99%A9_%EC%84%A4%EB%AA%85.pdf",
+    "https://thevc.kr/khvatec?source=ranking",
+    "https://stock.pstatic.net/stock-research/company/15/20260519_company_482100000.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:35:15+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -5993,6 +6085,27 @@
    "overrideReason": "",
    "history": []
   },
+  "272450": {
+   "companyName": "진에어",
+   "primaryTheme": "INDUSTRIAL_MACHINERY",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "항공 운송 LCC",
+   "businessSummary": "국내외 여객 항공운송을 주력으로 하는 저비용항공사(LCC)로, 화물 운송도 함께 한다. 2025년 매출 1조3,811억원 중 여객 사업이 대부분이다.",
+   "confidence": "high",
+   "why": "여객 운송이 주력이며 해운·항공·물류는 기계·운송 테마에 속한다. 종목 사업 설명(stockanalysis)과 2025년 실적 기사(시대)에서 여객 중심 구조를 확인했다. DART 사업보고서의 부문별 매출 표는 직접 열지 못해 여객 비중 수치는 2차 자료(분기 기준 여객 93%)만 있다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/quote/krx/272450/company",
+    "https://www.sidae.com/article/2026011916303994852"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:34:55+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "274090": {
    "companyName": "켄코아에어로스페이스",
    "primaryTheme": "SPACE_AEROSPACE",
@@ -6060,6 +6173,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:55:48+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "281820": {
+   "companyName": "케이씨텍",
+   "primaryTheme": "SEMI_EQUIPMENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SEMI_MATERIALS_PARTS",
+    "DISPLAY"
+   ],
+   "detail": "CMP 장비·슬러리",
+   "businessSummary": "반도체 전공정용 CMP(화학적 기계연마) 장비와 웨트 클리닝 장비를 주력으로 만들고, 장비 설치 후 소모품인 CMP 슬러리를 함께 공급한다. 디스플레이용 웨트 스테이션과 플라즈마 클리너도 생산한다.",
+   "confidence": "medium",
+   "why": "회사 IR 소개와 기업 개요 자료 모두 반도체·디스플레이 제조 장비(CMP 시스템, 웨트 클리닝)를 주력 제품으로 든다. 반도체가 매출의 약 80%라는 수치는 날짜가 불분명한 한국어 프로필 기사에서 나온 근사치라 사업보고서로 재확인이 필요하다. 슬러리 소모품은 보조 사업으로 보고 SEMI_MATERIALS_PARTS를 보조 테마로 뒀다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/281820",
+    "https://stockanalysis.com/quote/krx/281820/company",
+    "https://www.theworldfolio.com/news/kctech-boosts-global-cmp-solutions/5239/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:34:45+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -6565,6 +6703,32 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:54:53+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "345290": {
+   "companyName": "영광와이케이엠씨",
+   "primaryTheme": "SEMI_MATERIALS_PARTS",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DISPLAY"
+   ],
+   "detail": "반도체 장비 정밀부품",
+   "businessSummary": "반도체·디스플레이 제조장비에 들어가는 챔버 및 정밀부품을 정밀가공·표면처리·세정까지 일괄 생산한다. 주요 고객은 ASML, 어플라이드 머티어리얼즈, 램리서치 등 글로벌 장비사로 언급된다.",
+   "confidence": "medium",
+   "why": "장비를 직접 만들기보다 노광·증착·식각 장비용 챔버와 정밀부품을 공급하는 구조다. 2026.9말 수주잔고 약 536억 원 중 반도체 부문이 402억 원으로 가장 크다. 공식 공시 원문은 확인하지 못해 뉴스 기사 기준이다.",
+   "evidenceUrls": [
+    "https://kr.investing.com/equities/ykmcinc",
+    "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611021401420450193",
+    "https://marketin.edaily.co.kr/News/ReadE?newsId=02102486645612264",
+    "https://www.ibtomato.com/ExternalView.aspx?type=1&no=19777",
+    "https://www.newsis.com/view/NISX20261012_0003821550"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-11-30T17:35:26+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
