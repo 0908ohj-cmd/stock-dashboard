@@ -36,8 +36,9 @@ def theme_toggle_codes(fixed, themes: list, non_main: bool = True) -> list:
     return list(dict.fromkeys(side))
 
 
-# 주도섹터 WL(TradingView 내보내기)에 담는 🎯 차기 주도주 수 — 화면 표(상위 20)보다 넉넉히 (2026-11-29 사용자 요청)
-LEAD_EXPORT_TOP_N = 30
+# 주도섹터 WL(TradingView 내보내기)에 담는 🎯 차기 주도주 수 — 화면 표(상위 20)와 같은 수
+# (2026-11-29 30개로 시작 → 2026-11-30 사용자 요청으로 화면과 맞춰 20개)
+LEAD_EXPORT_TOP_N = 20
 
 
 def lead_row_kept(row: dict, *, only_top: bool, only_trend: bool, in_trend: set, hidden: set,

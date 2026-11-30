@@ -60,7 +60,7 @@ _LEAD_TITLE = {
 
 
 def register_lead(market: str, tickers, asof: str | None = None) -> None:
-    """주도섹터 WL — 🎯 차기 주도주 '추세추종 탭 종목만' 상위 30(`sector_view.lead_export_tickers`). 제목 끝에 기준일(MM/DD)을 붙인다."""
+    """주도섹터 WL — 🎯 차기 주도주 '추세추종 탭 종목만' 상위 20(`sector_view.lead_export_tickers`). 제목 끝에 기준일(MM/DD)을 붙인다."""
     _register(f'lead_{market}', dated_title(_LEAD_TITLE.get(market, market), asof), tickers, market)
 
 
