@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-11-26T08:19:01+09:00",
+ "updatedAt": "2026-12-01T08:15:14+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -1705,6 +1705,30 @@
    "overrideReason": "",
    "history": []
   },
+  "BZ": {
+   "companyName": "Kanzhun Limited (BOSS直聘)",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "온라인 채용 플랫폼",
+   "businessSummary": "중국 최대 온라인 채용 플랫폼 BOSS직해를 운영한다. 구직자와 기업을 연결하고, 기업에 온라인 채용 서비스를 유료로 제공하는 인터넷 플랫폼 사업이다.",
+   "confidence": "medium",
+   "why": "BZ 티커가 Kanzhun Limited(BOSS直聘)로 거래되는 것은 IR 사이트와 SEC 조회 결과로 확인했다. 사업은 기업 대상 온라인 채용 서비스 중심의 인터넷 플랫폼이라 인터넷 플랫폼 항목에 맞춰 SOFTWARE_AI_DATA로 두었다. 다만 20-F 세그먼트 매출 비중은 열어 보지 못했고, 검색 결과 중 한 곳은 거래소를 NYSE로 적었지만 IR 자료와 다른 시세 사이트는 Nasdaq로 본다. confidence를 medium으로 둔 이유다.",
+   "evidenceUrls": [
+    "https://ir.zhipin.com/investor-resources/investor-faqs",
+    "https://stockanalysis.com/stocks/bz/company/",
+    "https://wikipedia.com/wiki/BOSS_Zhipin",
+    "https://last10k.com/sec-filings/bz/0001104659-26-045097.htm",
+    "https://www.stocktitan.net/news/BZ/kanzhun-limited-files-its-annual-report-on-form-20-g1a3mrqnqxxv.html"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:15:01+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "CAI": {
    "companyName": "Caris Life Sciences, Inc.",
    "primaryTheme": "BIOTECH_HEALTHCARE",
@@ -1842,6 +1866,29 @@
    "overrideReason": "",
    "history": []
   },
+  "CDW": {
+   "companyName": "CDW Corporation",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "IT 솔루션 유통·서비스",
+   "businessSummary": "미국 일리노이주 Vernon Hills에 본사를 둔 IT 솔루션 통합 공급사로, 노트북·데스크톱·소프트웨어·서비스 등을 기업·공공·교육 고객에게 판매한다. 2025년 순매출은 224억 달러다.",
+   "confidence": "medium",
+   "why": "10-K 설명상 주력은 제3자 IT 제품(노트북·소프트웨어·서비스)의 기업·공공 대상 판매 및 통합 서비스이며, AI 서버 자체 설계나 GPU 클라우드 운영은 확인되지 않아 해당 테마로 보지 않았다. 적합한 IT 유통 테마가 목록에 없어 기타로 분류했고, 제품 카테고리별 매출 비중은 검색에서 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1402057/000140205715000003/cdw-20141231x10k.htm",
+    "https://s205.q4cdn.com/557255526/files/doc_downloads/2026/02/CDW-2025-12-31-10K.pdf",
+    "https://www.businesswire.com/news/home/20260204268884/en/CDW-Reports-Fourth-Quarter-and-Full-Year-2025-Earnings",
+    "https://finance.yahoo.com/quote/CDW/profile/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:56+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "CEG": {
    "companyName": "Constellation Energy Corporation",
    "primaryTheme": "POWER_AI_INFRA",
@@ -1881,6 +1928,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:52:05+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "CELH": {
+   "companyName": "Celsius Holdings, Inc.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "에너지드링크·기능성음료",
+   "businessSummary": "기능성 에너지드링크 회사로 CELSIUS, Alani Nu, Rockstar 브랜드를 판매한다. 2025년 매출은 약 25.2억 달러이며 미국 에너지드링크 시장에서 약 20%의 달러 점유율을 기록했다.",
+   "confidence": "high",
+   "why": "FY2025 매출 대부분이 음료 브랜드 판매에서 나오며, Alani Nu와 Rockstar 인수 후에도 주력은 소비재 음료다. 현재 NASDAQ의 CELH가 이 회사이고 티커 재사용 이슈는 확인되지 않았다.",
+   "evidenceUrls": [
+    "https://www.businesswire.com/news/home/20260226726066/en/Celsius-Holdings-Reports-Full-Year-2025-and-Fourth-Quarter-Financial-Results",
+    "https://ir.celsiusholdingsinc.com/news/news-details/2026/Celsius-Holdings-Reports-Full-Year-2025-and-Fourth-Quarter-Financial-Results/default.aspx",
+    "https://stockanalysis.com/stocks/celh/company/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:22+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -3665,6 +3734,28 @@
    "overrideReason": "",
    "history": []
   },
+  "FUTU": {
+   "companyName": "Futu Holdings Limited",
+   "primaryTheme": "DIGITAL_ASSETS_FINTECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "온라인 증권 플랫폼",
+   "businessSummary": "홍콩 기반 온라인 증권사로, Futubull·moomoo 플랫폼에서 증권·파생상품 위탁매매, 마진 대출, 펀드 판매, 자산관리·금융정보 서비스를 제공한다. 매출은 위탁수수료와 마진 대출 이자수익이 대부분을 차지한다.",
+   "confidence": "medium",
+   "why": "매출의 대부분이 위탁매매 수수료와 마진 대출 이자수익에서 나오는 온라인 증권·핀테크 사업이다. 한 출처의 최근 분기 기준으로 수수료가 약 47%, 이자수익이 약 43%이며 기타 수익은 약 10%다. 연간 매출 수치는 출처마다 통화와 기간이 달라 공식 공시로 재확인이 필요하다. 회사 공식 사이트나 20-F는 직접 열어 보지 못했다.",
+   "evidenceUrls": [
+    "https://www.moomooapp.com/stock/FUTU-US/financial/income-statement",
+    "https://stockanalysis.com/stocks/futu/revenue/",
+    "https://kalkine.com.au/company/nasdaq-futu/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:59+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "GDS": {
    "companyName": "GDS Holdings Limited",
    "primaryTheme": "AI_NEOCLOUD",
@@ -4912,6 +5003,30 @@
    "overrideReason": "",
    "history": []
   },
+  "LFTO": {
+   "companyName": "Liftoff Mobile, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DIGITAL_ASSETS_FINTECH"
+   ],
+   "detail": "모바일 앱 광고 AI 플랫폼",
+   "businessSummary": "모바일 앱 성장·수익화 플랫폼으로, AI 기반으로 앱 광고 구매(수요측)와 광고 인벤토리 판매(공급측)를 중개한다. 수익은 광고비 중 회사가 취하는 부분이며, 2025년 매출의 대부분이 Core Advertising에서 나온다.",
+   "confidence": "medium",
+   "why": "매출의 거의 전부가 AI 기반 모바일 광고 기술(Core Advertising)에서 나오고, 주력 테마 목록의 'AI 광고기술'에 해당한다. 공식 10-K 원문은 열지 못하고 검색 결과의 IPO 설명과 요약 자료로 확인해 medium으로 둔다. 핀테크 태그는 거래 중개 구조를 감안한 보조 표시일 뿐이며 근거가 약하다.",
+   "evidenceUrls": [
+    "https://liftoff.gcs-web.com/node/6881/html",
+    "https://stockanalysis.com/stocks/lfto/company/",
+    "https://quartr.com/events/liftoff-mobile-inc-lfto-registration-filing_FRQxii0a"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:29+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "LGN": {
    "companyName": "Legence Corp.",
    "primaryTheme": "POWER_AI_INFRA",
@@ -4979,6 +5094,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:42:26+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "LIND": {
+   "companyName": "Lindblad Expeditions Holdings, Inc.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "탐험 크루즈 여행",
+   "businessSummary": "뉴욕 기반 탐험 여행사로, 소형 탐험선으로 극지·오지를 항해하는 익스피디션 크루즈가 핵심 사업이다. 자회사 Natural Habitat·DuVine 등 여행 상품(Land Experiences) 부문도 함께 운영한다.",
+   "confidence": "medium",
+   "why": "매출의 대부분이 고객 대상 크루즈·여행 상품에서 나온다(Lindblad 세그먼트 + Land Experiences 세그먼트). 10-K 세그먼트 구성상 소비·여행 서비스이며 다른 테마에 해당하지 않는다. 다만 10-K 본문은 열지 않고 검색 결과 요약으로 확인해 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1512499/000143774925005544/0001437749-25-005544-index.html",
+    "https://sec.gov/Archives/edgar/data/1512499/000143774924006838/lindb20231231_10k.htm",
+    "https://stockanalysis.com/stocks/LIND",
+    "https://simplywall.st/stocks/us/consumer-services/nasdaq-lind/lindblad-expeditions-holdings/information"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:26+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -5141,6 +5279,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:33:00+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "LYFT": {
+   "companyName": "Lyft, Inc.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "승차공유 플랫폼",
+   "businessSummary": "미국·캐나다 중심의 승차공유(라이드헤일링) 플랫폼을 운영하며, 자전거·킥보드 등 라이트 비히클과 운전자 차량 렌트(Express Drive)를 함께 제공한다. 2025년 매출은 약 63억 달러, 총예약액(Gross Bookings)은 약 185억 달러다.",
+   "confidence": "medium",
+   "why": "주력 사업이 승차공유 마켓플레이스(라이드 건수 9억 4,550만 건, 총예약액 중심)로 확인되지만, 세그먼트 공시(10-K 세그먼트 주석)는 열어 보지 못해 매출 비중을 수치로 검증하지는 못했다. 자율주행 파트너십은 검색 결과에 없어 보조 태그로 넣지 않았다.",
+   "evidenceUrls": [
+    "https://www.lyft.com/blog/posts/lyft-reports-record-q4-and-full-year-2025-results",
+    "https://www.financialcontent.com/article/bizwire-2026-2-10-lyft-reports-record-q4-and-full-year-2025-results",
+    "https://stockanalysis.com/stocks/lyft/company/",
+    "https://d1io3yog0oux5.cloudfront.net/_2027c2069873875dd570b95b37295382/lyft/db/3723/35179/annual_report/Lyft+Annual+Report+2025.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:43+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -6558,6 +6719,27 @@
    "overrideReason": "",
    "history": []
   },
+  "PODD": {
+   "companyName": "Insulet Corporation",
+   "primaryTheme": "BIOTECH_HEALTHCARE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "인슐린 펌프·당뇨 의료기기",
+   "businessSummary": "당뇨병 환자를 위한 Omnipod 연속 인슐린 주입 시스템(Omnipod 5 등 패치형 펌프)을 개발·제조·판매한다. 미국·유럽·캐나다·중동·호주에서 판매하며, 약제 전달 부문에서 Amgen의 Neulasta Onpro 키트용 pod 매출도 있다.",
+   "confidence": "high",
+   "why": "매출의 대부분이 Omnipod 인슐린 주입 시스템 판매이며, 의료기기로서 헬스케어 테마에 해당한다. 약제 전달 부문(Amgen 공급)은 의약품 전달 플랫폼 공급이라 보조 정보로만 본다. 현재 PODD 티커가 Insulet Corporation(나스닥)으로 거래되는 것을 검색 결과로 확인했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+    "https://www.fool.com/quote/nasdaq/insulet-corporation/podd/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:15:14+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "POET": {
    "companyName": "POET Technologies Inc.",
    "primaryTheme": "OPTICAL_INTERCONNECT",
@@ -7111,6 +7293,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:53:05+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "RELY": {
+   "companyName": "Remitly Global, Inc.",
+   "primaryTheme": "DIGITAL_ASSETS_FINTECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "국경간 송금 핀테크",
+   "businessSummary": "개인 고객이 해외 가족에게 돈을 보내는 디지털 국경간 송금·결제 플랫폼을 운영한다. 175개 이상 국가와 5,300개 이상 송금 경로를 제공하며, 2025년 송금액은 749억 달러다.",
+   "confidence": "high",
+   "why": "FY2025 10-K 요약과 IR 자료 모두 이민자·해외 거주자의 디지털 송금·결제가 본업이며 송금 볼륨 749억 달러, 매출 16억 달러 규모임을 확인했다. 온라인 결제 핀테크 항목에 해당한다. 세그먼트별 매출 비중은 본문을 열어 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1782170/000162828026009038/rely-20251231.htm",
+    "https://ir.remitly.com/node/11051/pdf",
+    "https://remitly.gcs-web.com/news-releases/news-release-details/remitly-reports-record-second-quarter-results-and-raises-full"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:46+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -7734,6 +7938,28 @@
    "overrideReason": "",
    "history": []
   },
+  "SHOO": {
+   "companyName": "Steven Madden, Ltd.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "신발·패션 브랜드",
+   "businessSummary": "패션 신발·액세서리·의류를 디자인, 소싱, 마케팅, 판매하는 회사로 Steve Madden, Dolce Vita, Betsey Johnson, GREATS, Anne Klein 등 브랜드를 보유하고 있다. 본사는 뉴욕 롱아일랜드시티에 있다.",
+   "confidence": "medium",
+   "why": "매출의 중심이 신발과 패션 액세서리 브랜드 사업이라 소비재로 분류했다. 2017년 10-K 설명과 stockanalysis 기업 정보가 사업을 확인해 주며, 최신 10-K 전문은 열어 보지 않아 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/913241/000162828018002589/shoo-20171231x10k.htm",
+    "https://stockanalysis.com/stocks/shoo/company/",
+    "https://stockanalysis.com/stocks/shoo/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:15:12+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "SHOP": {
    "companyName": "Shopify Inc.",
    "primaryTheme": "SOFTWARE_AI_DATA",
@@ -8166,6 +8392,28 @@
    "overrideReason": "",
    "history": []
   },
+  "SSRM": {
+   "companyName": "SSR Mining Inc.",
+   "primaryTheme": "PRECIOUS_METALS_MATERIALS",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "금·은 광산",
+   "businessSummary": "미국 나스닥 상장 귀금속 광산 회사로, 금과 은을 생산한다. 미국 네바다·캐나다 브리티시컬럼비아, 아르헨티나 등에 광산을 운영하며 Çöpler(튀르키예) 가동은 중단 상태다.",
+   "confidence": "high",
+   "why": "주력 사업은 금·은 채굴이다. 2024년 금환산 생산량 399,267온스와 Puna의 은 1,050만 온스 기록, 2025년 가이던스가 Marigold·CC&V·Seabee·Puna 등 금·은 광산 기준으로 제시됐다. 다른 사업 라인은 확인되지 않았다.",
+   "evidenceUrls": [
+    "https://s22.q4cdn.com/546540291/files/doc_earnings/2025/q4/filing/2025-Q4-10-k.pdf",
+    "https://www.nasdaq.com/press-release/ssr-mining-provides-2025-operating-guidance-2025-03-31",
+    "https://minedocs.com/28/SSR-Mining-F-10K-2024.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:15:02+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "STEP": {
    "companyName": "StepStone Group Inc.",
    "primaryTheme": "CONSUMER_OTHER",
@@ -8367,6 +8615,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:54:14+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "SYRE": {
+   "companyName": "Spyre Therapeutics, Inc.",
+   "primaryTheme": "BIOTECH_HEALTHCARE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "염증성장질환 신약",
+   "businessSummary": "매사추세츠 워털링에 본사를 둔 임상 단계 바이오텍으로, 염증성 장질환(IBD) 치료제를 개발한다. 2023년 11월 Aeglea BioTherapeutics에서 사명을 바꿨고 현재 Nasdaq Global Select Market에서 SYRE로 거래된다.",
+   "confidence": "high",
+   "why": "매출이 아닌 임상 파이프라인 기업이며 주력 사업은 IBD 치료제 개발이다. SYRE 티커의 현재 회사명이 Spyre Therapeutics임을 검색 결과로 확인했고, 사업 설명도 같은 방향이다. 10-K 사업 본문은 직접 열어 보지 못했다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/syre/company",
+    "https://www.sec.gov/Archives/edgar/data/1636282/000163628225000020/0001636282-25-000020-index.html",
+    "https://www.sec.gov/Archives/edgar/data/1636282/0001628280-26-024906.txt"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:25+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -8916,6 +9186,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:49:16+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "TXN": {
+   "companyName": "Texas Instruments Incorporated",
+   "primaryTheme": "SEMI_CHIPS_MEMORY",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "아날로그·임베디드 반도체",
+   "businessSummary": "아날로그 반도체(전원관리, 신호체인 등)와 임베디드 프로세서(마이크로컨트롤러, DSP, 애플리케이션 프로세서)를 설계·제조해 산업·자동차·개인전자기기 등에 공급하는 반도체 회사다. 보고 부문은 Analog와 Embedded Processing 두 가지다.",
+   "confidence": "high",
+   "why": "회사 IR 사이트가 보고 부문을 Analog와 Embedded Processing 두 개로 밝히고 있고, 두 부문 모두 아날로그 전력·신호체인 제품과 MCU·DSP 등 반도체 칩이다. 테마 목록의 '아날로그·전력 반도체'에 해당한다. 부문별 정확한 연간 매출 금액은 10-K 세그먼트 주석에서 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.ti.com/en-us/about-ti",
+    "https://stockanalysis.com:443/stocks/txn/company/",
+    "https://www.fool.com/earnings/call-transcripts/2026/01/27/texas-instruments-txn-earnings-transcript/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-01T08:14:40+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
