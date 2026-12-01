@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-11-30T17:35:26+09:00",
+ "updatedAt": "2026-12-01T17:34:29+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -2135,6 +2135,28 @@
      "overrideReason": ""
     }
    ]
+  },
+  "034230": {
+   "companyName": "파라다이스",
+   "primaryTheme": "ENTERTAINMENT_CONTENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "카지노·복합리조트",
+   "businessSummary": "카지노, 복합리조트(파라다이스시티), 호텔(워커힐·부산 파라다이스 등)을 운영하는 리조트·카지노 사업자다. 2025년 매출은 복합리조트 약 52%, 호텔 약 36.5%, 카지노 약 10% 구성으로 보고됐다.",
+   "confidence": "medium",
+   "why": "매출의 대부분이 카지노·복합리조트·호텔 등 레저·엔터테인먼트 시설 운영에서 나온다. taxonomy에 카지노·호텔 테마가 없어 엔터테인먼트로 골랐다. 세그먼트 비중은 2차 요약 자료 기준이며 DART 사업보고서 원문은 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://agbrief.com/intel/11/02/2026/paradise-co-sees-record-high-annual-revenue-in-fy25-boosted-by-paradise-city/",
+    "https://quartr.com/events/paradise-co-ltd-034230-q4-2025_Ftqp2511",
+    "https://newstomato.com/ReadNews.aspx?no=1195010"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-01T17:34:29+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "035900": {
    "companyName": "JYP Entertainment Corporation",
@@ -7552,6 +7574,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:05:31+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "439960": {
+   "companyName": "코스모로보틱스",
+   "primaryTheme": "MEDICAL_DEVICE",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ROBOTICS"
+   ],
+   "detail": "의료용 재활로봇",
+   "businessSummary": "착용형 외골격 재활로봇을 개발·제조하는 회사로, 성인용 보행 재활로봇 EA2 시리즈와 소아·청소년용 밤비니(BAM) 시리즈가 주력이며 병원 등 의료기관에 공급한다. 산업용 착용 수트는 부수 사업이다.",
+   "confidence": "medium",
+   "why": "매출 대부분이 의료 재활용 외골격 로봇(EA2 성인용, BAM 소아용)에서 나오고, 두 제품이 의료기기 인허가를 받은 의료기기다. 로봇 기술 기반이지만 매출 성격상 의료기기로 분류했고, 산업용 수트 비중은 작아 ROBOTICS는 보조 테마로 둔다. 매출 비중 수치는 리서치 기관 추정치이고 사업보고서로 교차 확인하지 못해 confidence는 medium이다.",
+   "evidenceUrls": [
+    "https://www.venturesquare.net/1111931/",
+    "https://alphadistill.com/report/1515",
+    "https://v.daum.net/v/1v5sh1V7Au",
+    "https://stockanalysis.com/quote/kosdaq/439960/company/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-01T17:34:29+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
