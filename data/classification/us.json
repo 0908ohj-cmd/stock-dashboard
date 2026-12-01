@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-01T08:15:14+09:00",
+ "updatedAt": "2026-12-02T08:13:58+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -3949,6 +3949,29 @@
    "overrideReason": "",
    "history": []
   },
+  "GO": {
+   "companyName": "Grocery Outlet Holding Corp.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "할인 식료품 체인",
+   "businessSummary": "미국 캘리포니아 에머리빌에 본사를 둔 할인 식료품 체인으로, 네임브랜드 소비재와 신선식품을 주로 독립 운영 점포(IO)를 통해 판매한다. 2025 회계연도에는 순손실을 기록했다.",
+   "confidence": "high",
+   "why": "식료품 소매가 사업의 전부이며 기술·산업 테마 사업은 확인되지 않는다. 회사는 단일 보고 부문이고 매출의 대부분이 소비재 판매에서 나온다. 2026-12-02 기준 NASDAQ GO 티커의 현재 회사명도 Grocery Outlet으로 확인했다.",
+   "evidenceUrls": [
+    "https://finance.yahoo.com/quote/GO/profile/",
+    "https://www.home.saxo/en-gb/markets/stocks/go-xnas",
+    "https://groceryoutletinc.gcs-web.com/news-releases/news-release-details/grocery-outlet-holding-corp-announces-fourth-quarter-and-11",
+    "https://www.sec.gov/Archives/edgar/data/1771515/000177151525000017/Financial_Report.xlsx"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-02T08:13:51+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "GPN": {
    "companyName": "Global Payments Inc.",
    "primaryTheme": "DIGITAL_ASSETS_FINTECH",
@@ -6478,6 +6501,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:43:38+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "PARA": {
+   "companyName": "Paramount Skydance Corporation (구 Paramount Global)",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "미디어 스트리밍 방송",
+   "businessSummary": "TV 미디어(방송·케이블 네트워크·광고·재송신), 스트리밍(Paramount+·Showtime), 스튜디오(영화·TV 제작·배급)를 운영하는 미디어 conglomerate이다. 2025년 8월 Skydance와 합병해 현재 명칭이 되었다.",
+   "confidence": "medium",
+   "why": "2025 Q4 기준 TV Media 매출 약 47억 달러(전년 대비 -5%)가 가장 크고, Streaming은 매출 약 22억 달러(+10%)로 성장 중이다. 두 사업 모두 콘텐츠·광고 기반 미디어라 제시된 테마 중 정확히 맞는 항목이 없어 소비·기타로 두었다. 티커는 IR 보도자료상 Class B가 PSKY로 바뀌었다고 나오지만, 집계 사이트들은 여전히 PARA로 표기하고 일부는 다른 회사 이름을 가리켜 혼선이 있어 확신도는 medium이다. 수동 검증 필요.",
+   "evidenceUrls": [
+    "https://ir.paramount.com/news-releases/news-release-details/skydance-media-and-paramount-global-complete-merger-creating",
+    "https://ir.paramount.com/news-releases/news-release-details/paramount-reports-fourth-quarter-and-full-year-2025-financial/",
+    "https://www.thewrap.com/industry-news/business/paramount-earnings-q4-2025/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-02T08:13:58+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
