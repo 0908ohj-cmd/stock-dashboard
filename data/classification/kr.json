@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-01T17:34:29+09:00",
+ "updatedAt": "2026-12-02T17:34:54+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -7928,6 +7928,30 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:03:28+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "471800": {
+   "companyName": "주식회사 에이엘로봇",
+   "primaryTheme": "ROBOTICS",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ELECTRONIC_COMPONENTS"
+   ],
+   "detail": "협동로봇 힘토크센서",
+   "businessSummary": "협동로봇·산업용 로봇의 관절에 들어가는 힘·토크센서와 로봇 움직임을 제어하는 융합 제어장치를 개발·생산한다. 휴머노이드 액추에이터용 토크센서도 개발 중이다.",
+   "confidence": "medium",
+   "why": "2019년부터 국내 주요 협동로봇 제조사에 관절형 토크센서를 독점 공급해 왔고 사업 정체성이 로봇 부품이다. 다만 2025년 매출 약 150억 원 중 힘·토크센서는 약 9억 원에 그쳐 매출 비중 근거는 약하고, 나머지 매출 구성은 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://thevc.kr/alrobot/products",
+    "https://v.daum.net/v/BfDC9Hd8O6",
+    "https://etfshopping.com/stock/471800"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-02T17:34:54+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
