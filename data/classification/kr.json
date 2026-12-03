@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-02T17:34:54+09:00",
+ "updatedAt": "2026-12-03T17:34:42+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -5131,6 +5131,30 @@
    "overrideReason": "",
    "history": []
   },
+  "141080": {
+   "companyName": "리가켐바이오",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "MEDICAL_DEVICE"
+   ],
+   "detail": "ADC 신약·기술이전",
+   "businessSummary": "자체 ADC 플랫폼 ConjuALL과 LBG 링커 기술로 항체약물접합체(ADC) 신약 후보를 개발해 글로벌 제약사에 기술이전하는 것이 핵심 사업이다. 임플란트·수술용 의료기기·소모품 판매(의약사업)를 병행한다.",
+   "confidence": "medium",
+   "why": "2025년 매출의 약 91%가 기술이전 수익, 의료소모품 5%·의료기기 4%로 집계됐다(잡코리아 집계, 사업보고서 원문 미대조). Ono(LCB97)·Iksuda·Sotio 등 ADC 기술이전이 주력이고, 의약사업은 매출 비중이 작아 보조 테마로만 둔다.",
+   "evidenceUrls": [
+    "https://www.jobkorea.co.kr/company/16152072",
+    "https://www.fiercebiotech.com/biotech/ono-links-ligachem-bag-preclinical-adc-700m-biobuck-deal",
+    "https://www.asiae.co.kr/en/article/2025070715515400589"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-03T17:34:42+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "144960": {
    "companyName": "뉴파워프라즈마",
    "primaryTheme": "SEMI_MATERIALS_PARTS",
@@ -8200,6 +8224,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:04:19+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "950260": {
+   "companyName": "인제니아테라퓨틱스",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "바이오 신약 개발",
+   "businessSummary": "미세혈관 재생 및 난치성 안과·혈관 질환 치료를 목표로 하는 혁신 신약 개발 바이오 기업이다. 2026년 8월 코스닥 상장 자료가 확인된다.",
+   "confidence": "medium",
+   "why": "종목 950260이 인제니아테라퓨틱스로 여러 사이트에서 일치한다. 사업 내용은 검색 결과 요약에 나온 신약 개발 기업이라는 설명에 근거했으며, 사업보고서나 매출 세그먼트는 열어 보지 못했다. 2026년 3분기 매출 134억원·영업손실 82억원이 있어 확인된 매출은 제약·바이오 사업으로 보인다. 다만 hankyung 페이지 이름에 '(Reg.S)'가 붙어 있어 상장 증권과 동일 종목인지는 DART로 한 번 더 확인이 필요하다.",
+   "evidenceUrls": [
+    "https://markets.hankyung.com/stock/950260",
+    "https://www.chickstockfi.com/stocks/950260/reports/2026-q3",
+    "https://gongmonow.com/list"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-03T17:34:34+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
