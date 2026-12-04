@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-03T17:34:42+09:00",
+ "updatedAt": "2026-12-04T17:35:32+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -1069,6 +1069,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:56:08+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "009420": {
+   "companyName": "한올바이오파마 주식회사",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "내분비 제약 판매",
+   "businessSummary": "내분비계 등 자체 개발·도입 의약품을 판매하는 제약사로, 바이오탑·노르믹스·엘리가드 등 처방의약품 판매가 주 매출원이다. 자가면역 치료제 후보 파이프라인도 보유하고 있다.",
+   "confidence": "medium",
+   "why": "종목 정보 페이지가 주요 매출을 내분비계 의약 제품 판매에서 발생한다고 설명하고, 뉴스1·한국경제 기사도 주력 의약품 판매 증가로 실적이 났다고 보도한다. 사업보고서 제품별 매출 표는 확인하지 못해 신뢰도는 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.news1.kr/amp/bio/pharmaceutical-bio/6243102",
+    "https://www.hankyung.com/article/202610281300P",
+    "https://www.butler.works/ko/companies/00162586",
+    "https://alphasquare.co.kr/home/stock-summary?code=009420"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:34:55+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -3806,6 +3829,30 @@
    "overrideReason": "",
    "history": []
   },
+  "084670": {
+   "companyName": "동양고속",
+   "primaryTheme": "INDUSTRIAL_MACHINERY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "HOLDING_OTHER"
+   ],
+   "detail": "고속버스 운송",
+   "businessSummary": "전국 고속버스 여객 운송을 주력으로 하며, 고속버스 터미널 운영과 보유 건물 임대, 화물 운송을 부수 사업으로 한다.",
+   "confidence": "medium",
+   "why": "운송수입이 전체 매출의 96% 이상이고(2023년 주석 기준), 터미널·건물 임대와 화물 등 기타수입은 약 4% 이하로 확인됐다. 여객 운송은 제시된 목록에 직접 맞는 테마가 없어 운송 범주인 INDUSTRIAL_MACHINERY로 분류했다. 2025년 사업보고서의 부문별 매출표는 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/084670/%EB%8F%99%EC%96%91%EA%B3%A0%EC%86%8D-%EA%B8%B0%EC%97%85%EC%A0%95%EB%B3%B4",
+    "https://www.butler.works/ko/companies/00540641",
+    "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%96%91%EA%B3%A0%EC%86%8D"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:35:08+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "085620": {
    "companyName": "미래에셋생명",
    "primaryTheme": "FINANCE",
@@ -5201,6 +5248,32 @@
    "overrideReason": "",
    "history": []
   },
+  "150900": {
+   "companyName": "파수AI",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "데이터보안·DRM AI",
+   "businessSummary": "문서·데이터 보안 솔루션 기업으로, 주력은 DRM(디지털 저작권 관리) 기반 데이터 보안이다. 2026년 3월 '파수'에서 '파수AI'로 사명을 바꾸고 기업용 AI 플랫폼·AI 거버넌스로 사업을 넓히는 중이다.",
+   "confidence": "medium",
+   "why": "검색 결과 스니펫 기준 2025년 매출은 데이터 보안 44%, 애플리케이션 보안 18%, 정보보호 컨설팅 3%, 유지보수 35%로, 보안 소프트웨어 매출이 대부분이다. 보안·AI 소프트웨어는 SOFTWARE_AI_PLATFORM에 해당한다. 공식 사업보고서(DART) 원문과 공식 사이트는 열람하지 못해 신뢰도를 medium으로 둔다. 2025년 매출 구성은 검색 스니펫에서 확인한 수치라 원문 대조가 필요하다.",
+   "evidenceUrls": [
+    "https://thevc.kr/fasooai",
+    "https://thevc.kr/fasoo",
+    "https://markets.hankyung.com/stock/150900",
+    "https://stock.pstatic.net/stock-research/company/74/20260415_company_478149000.pdf",
+    "https://m.boannews.com/html/detail.html?idx=142904",
+    "https://byline.network/2026/03/30-510/",
+    "https://www.mt.co.kr/tech/2026/09/13/2026091222574987568"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:35:04+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "158430": {
    "companyName": "아톤",
    "primaryTheme": "SOFTWARE_AI_PLATFORM",
@@ -5910,6 +5983,30 @@
    "overrideReason": "",
    "history": []
   },
+  "253450": {
+   "companyName": "스튜디오드래곤 주식회사",
+   "primaryTheme": "ENTERTAINMENT_CONTENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "드라마 제작·유통",
+   "businessSummary": "드라마를 기획·제작하고 국내외 방송사·OTT에 판매·유통하는 드라마 제작사다. 〈도깨비〉, 〈미스터 션샤인〉, 〈사랑의 불시착〉 등을 제작했다.",
+   "confidence": "high",
+   "why": "회사 소개(드라마 기획·제작·유통, 글로벌 확장)와 대표작이 여러 출처에서 일관되게 확인된다. 드라마 제작이 주력 사업이며 콘텐츠 엔터테인먼트 테마에 해당한다. 다만 부문별 매출 비중은 DART 사업보고서로 직접 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://welcon.kocca.kr/en/directory/company/studio-dragon--4205",
+    "https://financialreports.eu/companies/studio-dragon-corporation/?page=10",
+    "https://en.wikipedia.org/wiki/Studio_Dragon",
+    "https://news.mtn.co.kr/news-detail/2026091509172234232",
+    "https://stockanalysis.com/quote/kosdaq/253450/company"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:35:22+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "253590": {
    "companyName": "네오셈",
    "primaryTheme": "SEMI_EQUIPMENT",
@@ -6103,6 +6200,27 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-10T17:34:46+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "271160": {
+   "companyName": "하나에어로",
+   "primaryTheme": "SPACE_AEROSPACE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "항공기 부품·조립",
+   "businessSummary": "항공기 치공구·항공기 조립·항공기 부품을 만드는 항공기·우주선 부품 제조사로, 2026년 11월 20일 코스닥에 상장했다. 매출 비중은 확인하지 못했다.",
+   "confidence": "medium",
+   "why": "한국거래소 KIND 상장법인목록의 업종은 '항공기,우주선 및 부품 제조업'이고 주요 제품은 항공기 치공구·조립·부품이다. 매출 세그먼트나 고객 비중은 확인하지 못해 medium으로 두었고, 방산 비중은 확인되지 않아 보조 테마에 넣지 않았다.",
+   "evidenceUrls": [
+    "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13",
+    "https://www.ibtomato.com/ExternalView.aspx?type=1&no=20323"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:35:00+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -7602,6 +7720,29 @@
    "overrideReason": "",
    "history": []
   },
+  "439090": {
+   "companyName": "마녀공장",
+   "primaryTheme": "COSMETICS_CONSUMER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "스킨케어·클렌징 화장품",
+   "businessSummary": "자연주의 기능성 화장품 브랜드 '마녀공장'을 운영하며, 자체 공장 없이 외부 ODM 업체에 생산을 맡기는 구조다. 클렌징을 중심으로 앰플·세럼, 스킨케어 제품을 판매하고 일본·북미 등 해외 매출 비중도 크다.",
+   "confidence": "high",
+   "why": "매출의 대부분이 화장품 제품(클렌징 약 50~65%, 앰플·세럼·스킨케어 추가)에서 나온다. 회사 IR 페이지 업종·주요제품도 '자연주의 기능성 화장품'이다. 자체 제조가 아니라 ODM 생산 구조이므로 화장품·소비재 테마에 해당한다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/439090/%EB%A7%88%EB%85%80%EA%B3%B5%EC%9E%A5-IR-PAGE",
+    "https://dealsite.co.kr/articles/166547",
+    "https://alphadistill.com/report/845",
+    "https://ibtomato.com/View.aspx?no=15975&type=1"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:35:32+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "439960": {
    "companyName": "코스모로보틱스",
    "primaryTheme": "MEDICAL_DEVICE",
@@ -8224,6 +8365,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:04:19+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "950160": {
+   "companyName": "코오롱티슈진 주식회사",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "세포유전자치료제 신약",
+   "businessSummary": "무릎 골관절염 세포유전자치료제 TG-C(옛 인보사)를 개발하는 바이오 기업이다. 현재 미국 3상 임상을 진행 중이며 척추 디스크·고관절 등으로 적응증 확대를 준비한다.",
+   "confidence": "high",
+   "why": "회사 소개 자료에 따르면 TG-C가 핵심 제품이고 퇴행성 관절·척추 질환용 세포유전자치료제를 개발하는 회사다. 현재 매출 구조는 신약 임상과 제품 사업화 준비 중심이며, 제약·바이오 신약 개발로 분류한다.",
+   "evidenceUrls": [
+    "https://www.asiae.co.kr/en/article/2025061906513532574",
+    "https://www.mt.co.kr/thebio/2026/03/29/2026032715454924577",
+    "https://www.mt.co.kr/article/2026082116510767077"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-04T17:35:13+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
