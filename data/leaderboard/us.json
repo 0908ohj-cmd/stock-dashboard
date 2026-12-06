@@ -1,7 +1,7 @@
 {
   "market": "US",
-  "synced_at": "2026-12-06T07:02:14",
-  "source_updated_at": "2026-12-06T07:02:12",
+  "synced_at": "2026-12-07T08:31:17",
+  "source_updated_at": "2026-12-07T08:31:15",
   "count": 20,
   "items": [
     {
@@ -42,7 +42,7 @@
       "perf_6m": 99.9,
       "perf_12m": 88.0,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 366989104,
+      "avg_dollar_vol": 366991753,
       "theme": "자율 AI 보안",
       "sector": "소프트웨어"
     },
@@ -63,7 +63,7 @@
       "perf_6m": 283.1,
       "perf_12m": 101.4,
       "dist_from_52w_high": -0.3,
-      "avg_dollar_vol": 280919372,
+      "avg_dollar_vol": 280919562,
       "theme": "클라우드 보안 플랫폼",
       "sector": "소프트웨어"
     },
@@ -84,7 +84,7 @@
       "perf_6m": 71.5,
       "perf_12m": 141.0,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 3291682366,
+      "avg_dollar_vol": 3291696939,
       "theme": "AI 기반 위협 탐지",
       "sector": "소프트웨어"
     },
@@ -105,7 +105,7 @@
       "perf_6m": 127.1,
       "perf_12m": 21.9,
       "dist_from_52w_high": -1.9,
-      "avg_dollar_vol": 983403442,
+      "avg_dollar_vol": 983404159,
       "theme": "AI 보안 위협 탐지",
       "sector": "소프트웨어"
     },
@@ -126,7 +126,7 @@
       "perf_6m": 92.4,
       "perf_12m": 164.5,
       "dist_from_52w_high": -1.6,
-      "avg_dollar_vol": 981218891,
+      "avg_dollar_vol": 981220052,
       "theme": "AI 에이전트 신원 보안",
       "sector": "소프트웨어"
     },
@@ -147,7 +147,7 @@
       "perf_6m": 101.5,
       "perf_12m": 109.3,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 223208741,
+      "avg_dollar_vol": 223209275,
       "theme": "AI 기반 보안 플랫폼",
       "sector": "소프트웨어"
     },
@@ -168,7 +168,7 @@
       "perf_6m": 144.5,
       "perf_12m": 84.9,
       "dist_from_52w_high": -3.8,
-      "avg_dollar_vol": 237693548,
+      "avg_dollar_vol": 237693677,
       "theme": "글로벌 럭셔리 의류",
       "sector": "의류·신발 유통"
     },
@@ -252,7 +252,7 @@
       "perf_6m": 53.5,
       "perf_12m": 87.9,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 1428751305,
+      "avg_dollar_vol": 1428754447,
       "theme": "AI 에이전트 클라우드",
       "sector": "IT 서비스"
     },
@@ -294,7 +294,7 @@
       "perf_6m": 43.0,
       "perf_12m": 91.9,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 241157258,
+      "avg_dollar_vol": 241157268,
       "theme": "AI 에이전트 배포",
       "sector": "소프트웨어"
     },
@@ -336,33 +336,12 @@
       "perf_6m": 59.3,
       "perf_12m": 104.0,
       "dist_from_52w_high": -4.1,
-      "avg_dollar_vol": 2934709626,
+      "avg_dollar_vol": 2934720869,
       "theme": "에이전트형 AI 보안",
       "sector": "소프트웨어"
     },
     {
       "rank": 17,
-      "ticker": "FTNT",
-      "name": "",
-      "market": "US",
-      "sources": [
-        "leaders"
-      ],
-      "added_at": "2026-12-05",
-      "close": 178.25,
-      "rs_rating": 95,
-      "adr": 4.8,
-      "perf_1m": 37.8,
-      "perf_3m": 14.1,
-      "perf_6m": 23.2,
-      "perf_12m": 115.4,
-      "dist_from_52w_high": -8.5,
-      "avg_dollar_vol": 918235840,
-      "theme": "AI 보안 운영 플랫폼",
-      "sector": "IT 서비스"
-    },
-    {
-      "rank": 18,
       "ticker": "CHYM",
       "name": "",
       "market": "US",
@@ -383,7 +362,7 @@
       "sector": "소프트웨어"
     },
     {
-      "rank": 19,
+      "rank": 18,
       "ticker": "BOX",
       "name": "",
       "market": "US",
@@ -399,12 +378,12 @@
       "perf_6m": 87.9,
       "perf_12m": 55.8,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 138586545,
+      "avg_dollar_vol": 138586719,
       "theme": "AI 콘텐츠 관리",
       "sector": "IT 서비스"
     },
     {
-      "rank": 20,
+      "rank": 19,
       "ticker": "RBRK",
       "name": "",
       "market": "US",
@@ -420,9 +399,31 @@
       "perf_6m": 67.1,
       "perf_12m": 71.8,
       "dist_from_52w_high": -9.8,
-      "avg_dollar_vol": 425584935,
+      "avg_dollar_vol": 425585397,
       "theme": "사이버 복원력",
       "sector": "IT 서비스"
+    },
+    {
+      "rank": 20,
+      "ticker": "ZETA",
+      "name": "",
+      "market": "US",
+      "sources": [
+        "leaders",
+        "leader_ride"
+      ],
+      "added_at": "2026-12-07",
+      "close": 35.54,
+      "rs_rating": 94,
+      "adr": 6.8,
+      "perf_1m": 11.8,
+      "perf_3m": 13.4,
+      "perf_6m": 61.4,
+      "perf_12m": 93.2,
+      "dist_from_52w_high": -5.8,
+      "avg_dollar_vol": 197570757,
+      "theme": "AI 마케팅 에이전트",
+      "sector": "소프트웨어"
     }
   ]
 }
