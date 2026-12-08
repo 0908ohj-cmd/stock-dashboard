@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-07T17:35:28+09:00",
+ "updatedAt": "2026-12-08T17:34:50+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -4874,6 +4874,27 @@
      "overrideReason": ""
     }
    ]
+  },
+  "123690": {
+   "companyName": "한국화장품",
+   "primaryTheme": "COSMETICS_CONSUMER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "화장품 브랜드 판매",
+   "businessSummary": "기초·색조 화장품 약 700여 종을 자체 브랜드 중심으로 판매하는 화장품 기업이다. 유통은 시판사업부(인터넷·홈쇼핑·총판)와 H&B사업부(방문판매)로 나뉜다.",
+   "confidence": "medium",
+   "why": "검색 결과 두 건 모두 기초·색조 화장품 약 700여 종 판매, 자체 브랜드 '오어스' 주력, 시판·H&B(방문판매) 유통 구조를 설명한다. 제조(ODM)는 계열사 한국화장품제조(003350)가 맡으므로 이 종목은 제조 테마가 아니다. 사업부별 매출 비중은 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://comp.wisereport.co.kr/company/c1010001.aspx?cmp_cd=123690",
+    "https://thevc.kr/hankookcosmetics"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-08T17:34:50+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "124500": {
    "companyName": "아이티센글로벌",
