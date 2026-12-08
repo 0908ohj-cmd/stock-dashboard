@@ -582,6 +582,7 @@ _CARD_CSS = """<style>
 .nl-phase.rebound{background:rgba(245,158,11,.10);border-left:4px solid #f59e0b}
 .nl-phase.rebound.late{background:rgba(37,99,235,.08);border-left:4px solid #2563eb}
 .nl-phase.uptrend{background:rgba(22,163,74,.08);border-left:4px solid #16a34a}
+.nl-phase.unconfirmed{background:rgba(128,128,128,.10);border-left:4px solid #4b5563}
 .nl-view{font-size:.8rem;opacity:.8;margin:-6px 0 14px;padding:8px 12px;border-radius:8px;
   background:rgba(128,128,128,.08)}
 .nl-score-bar{display:inline-block;vertical-align:middle;height:6px;border-radius:3px;background:#16a34a;margin-left:6px}
@@ -594,6 +595,12 @@ _STAR = '★'
 def _rebound_ball(label: str) -> str:
     """찐반등 국면 공 색 — 추세추종 탭과 같게: DAY2 🟡, DAY3~7 🔵."""
     return '🟡' if label == 'DAY2' else '🔵'
+
+
+def _unconfirmed(ph: dict) -> bool:
+    """정상(21EMA 위)인데 마지막 조정에 찐반등이 없었던 경우 — 지수 현황 패널의 ⚫ '정상 (찐반등 미확인)'과 같은 판정.
+    점수는 찐반등이 없으니 조정 공식('버틴 힘', 기산점부터)으로 계산된다."""
+    return ph['mode'] == 'uptrend' and ph.get('jjinDate') is None and ph.get('peakDate') is not None
 
 
 def _md(d) -> str:
@@ -619,13 +626,21 @@ def _phase_banner(m: Market, res: dict):
         body = (f"<b>{_rebound_ball(ph['label'])} 찐반등 {ph['label']}{manual}</b> — 기산점 {_md(ph['peakDate'])} · 찐반등일 {_md(ph['jjinDate'])} 이후 {idx} <b>{_pct1(sj)}</b>.<br>"
                 "조정 중 버틴 종목 가운데 <b>찐반등 이후 지수보다 먼저 치고 나가는</b> 종목이 진짜 주도주입니다. "
                 "회복 속도에 가장 큰 비중을 둡니다.")
+    elif _unconfirmed(ph):
+        cs = ph.get('correctionStart')
+        since = f"{_md(cs)} EMA21 이탈 뒤 " if cs is not None else ''
+        body = (f"<b>⚫ 정상 (찐반등 미확인){manual}</b> — {since}찐반등 없이 회복했습니다.<br>"
+                "추세추종 매수 근거(찐반등)가 없는 구간이라, 차기 주도주는 "
+                f"<b>기산점 {_md(ph['peakDate'])}부터 '버틴 힘'</b> 기준으로 계산합니다. "
+                "갑자기 돈이 몰리는 섹터는 아래 <b>'🔥 급부상 섹터'</b>에서 봅니다.")
     else:
         last = (f" — 마지막 찐반등 {ph['jjinDate']:%m/%d} 이후 {idx} <b>{ph['indexSinceJjin']:+.1f}%</b>"
                 if ph.get('jjinDate') is not None and ph.get('indexSinceJjin') is not None else '')
         body = (f"<b>🟢 상승 추세</b>{last}.<br>차기 주도섹터·주도주는 다음 조정(21EMA 이탈) 전까지 마지막 기산점·찐반등 기준을 "
                 "그대로 이어 갑니다. 갑자기 돈이 몰리는 섹터는 아래 <b>'🔥 급부상 섹터'</b>에서 봅니다.")
     late = ' late' if ph['mode'] == 'rebound' and _rebound_ball(ph['label']) == '🔵' else ''
-    st.markdown(_CARD_CSS + f'<div class="nl-phase {ph["mode"]}{late}">{body}</div>', unsafe_allow_html=True)
+    kind = 'unconfirmed' if _unconfirmed(ph) else ph['mode']
+    st.markdown(_CARD_CSS + f'<div class="nl-phase {kind}{late}">{body}</div>', unsafe_allow_html=True)
     if ph.get('warning'):       # 수동 기산점·찐반등일을 무시·조정한 경우 (detect_phase가 이유를 넘긴다)
         st.warning(f"**RS 구간 설정** — {ph['warning']}", icon='⚠️')
 
@@ -634,7 +649,8 @@ def _phase_title(m: Market, ph: dict | None) -> str:
     """지수 현황 접기 제목 — 접어 둬도 국면이 보이게."""
     if ph is None:
         return '**📊 지수 현황**'
-    tag = {'correction': f"🔴 조정 중 ({ph['label']})", 'rebound': f"{_rebound_ball(ph['label'])} 찐반등 {ph['label']}"}.get(ph['mode'], '🟢 상승 추세')
+    tag = {'correction': f"🔴 조정 중 ({ph['label']})", 'rebound': f"{_rebound_ball(ph['label'])} 찐반등 {ph['label']}"}.get(
+        ph['mode'], '⚫ 정상 (찐반등 미확인)' if _unconfirmed(ph) else '🟢 상승 추세')
     return f"**📊 지수 현황 · {m.phase_index} {tag}{' · 수동 설정' if ph.get('manual') else ''}**"
 
 
