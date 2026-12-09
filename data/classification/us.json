@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-09T08:13:35+09:00",
+ "updatedAt": "2026-12-10T08:14:26+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -957,6 +957,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:43:00+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ARXS": {
+   "companyName": "Arxis, Inc.",
+   "primaryTheme": "DEFENSE_UNMANNED",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SPACE_LAUNCH_SATELLITES"
+   ],
+   "detail": "방산·우주 부품",
+   "businessSummary": "미국 코네티컷주 블룸필드에 본사를 둔 항공우주·방산용 전자·기계 부품 제조사로, 극한 환경용 커넥터·RF/마이크로파 부품과 베어링·씰 등을 만든다. 매출의 약 46%는 방산·우주 프로그램, 약 23%는 상업 항공에서 나온다.",
+   "confidence": "medium",
+   "why": "SEC 424B3 투자설명서에 따르면 전자 부품 약 43%, 기계 부품 약 57%이고 방산·우주 프로그램이 매출의 약 46%로 가장 큰 수요처다. 방산 전자(커넥터·RF 부품)가 주력 테마 DEFENSE_UNMANNED에 가장 가깝다고 보았다. 다만 기계 부품(베어링·씰) 비중이 더 크고 택소노미에 일반 항공·방산 부품 테마가 없어 매핑은 판단이 섞인 결과다. 우주 부품은 보조 태그로 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/0002093536/000119312526428993/omnetics_424b3.htm",
+    "https://stockanalysis.com/stocks/arxs/company/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-10T08:14:26+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -4223,6 +4246,28 @@
    "overrideReason": "",
    "history": []
   },
+  "HUBG": {
+   "companyName": "Hub Group, Inc.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "물류·운송 서비스",
+   "businessSummary": "미국 인터모달(철도+트럭) 운송과 비자산 기반 물류 서비스를 제공하는 공급망 솔루션 회사다. 인터모달·전용트럭 부문(ITS)과 중개·창고·풀필먼트 등을 맡는 Logistics 부문 두 축으로 운영한다.",
+   "confidence": "high",
+   "why": "10-K 기준 두 부문(ITS: 인터모달·전용트럭, Logistics: 중개·창고·풀필먼트)이 모두 운송·물류 서비스이고 고정 테마 중 여기에 맞는 사업이 없어 CONSUMER_OTHER로 두었다. 로봇·자율주행 등 다른 테마로 볼 근거는 없다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/940942/000095017025026866/hubg-20241231.htm",
+    "https://www.sec.gov/Archives/edgar/data/940942/000095017024021432/hubg-20231231.htm",
+    "https://investors.hubgroup.com/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-10T08:14:04+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "HUT": {
    "companyName": "Hut 8 Corp.",
    "primaryTheme": "AI_NEOCLOUD",
@@ -6806,6 +6851,30 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:35:48+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "PLAB": {
+   "companyName": "Photronics, Inc.",
+   "primaryTheme": "SEMI_EQUIPMENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "포토마스크·반도체 소재",
+   "businessSummary": "반도체(IC)와 평판디스플레이(FPD)용 포토마스크를 제조해 공급하는 회사. FY2025 매출 8억 4,930만 달러 중 IC 6억 1,510만 달러, FPD 2억 3,420만 달러이며, 28nm 이하 IC와 G10.5+·AMOLED·LTPS 등 고급(high-end) 마스크 비중이 늘고 있다.",
+   "confidence": "medium",
+   "why": "매출의 대부분이 반도체 노광 공정의 핵심 소모 부품인 포토마스크에서 나온다. 고정 목록에 반도체 소재 테마가 없어 가장 가까운 반도체 장비·핵심 부품 테마로 골랐고, 팹리스·파운드리(SEMI_CHIPS_MEMORY)가 아니다. 다만 포토마스크 제조는 공정 장비가 아니므로 테마 적합성은 중간 수준이다. 세그먼트 매출은 IC/FPD 구분이며 최종 응용처별 비중은 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/810136/000114036123059254/ef20012464_10k.htm",
+    "https://seekingalpha.com/pr/20334722",
+    "https://finviz.com/news/250427/photronics-reports-full-year-and-fourth-quarter-fiscal-2025-results",
+    "https://www.sec.gov/Archives/edgar/data/810136/000114036125045083/ef20060918_ex99-1.htm",
+    "https://photronicsinc.gcs-web.com/node/18911"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-10T08:14:11+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -10172,6 +10241,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-17T08:14:16+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ZM": {
+   "companyName": "Zoom Communications, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "클라우드 화상회의 SaaS",
+   "businessSummary": "AI 중심 클라우드 협업 플랫폼 Zoom Workplace(화상회의·채팅·전화·컨택센터·이벤트)를 기업과 개인에게 구독형으로 제공한다. 2026년 2월 제출된 FY2026 10-K 기준 Enterprise 사업부가 전체 매출의 약 60%를 차지한다.",
+   "confidence": "high",
+   "why": "FY2026(2026.1 종료) 매출은 Enterprise 2,934.1백만달러, Online 1,934.7백만달러로 Enterprise가 약 60%다. 핵심 제품은 SaaS형 협업·커뮤니케이션 플랫폼이며 AI Companion은 그 위에 얹힌 기능이라 주력은 소프트웨어·AI로 분류했다.",
+   "evidenceUrls": [
+    "https://investors.zoom.us/sec-filings/sec-filing/10-k/0001585521-26-000030",
+    "https://investors.zoom.us/news-releases/news-release-details/zoom-communications-reports-fourth-quarter-and-fiscal-year-2025",
+    "https://www.sec.gov/Archives/edgar/data/1585521/000158552125000138/zm-20250731ex991.htm"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-10T08:14:05+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
