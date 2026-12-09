@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-08T17:34:50+09:00",
+ "updatedAt": "2026-12-09T17:34:26+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -528,6 +528,30 @@
      "overrideReason": ""
     }
    ]
+  },
+  "0039P0": {
+   "companyName": "매드업(MADUP)",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 마케팅 솔루션",
+   "businessSummary": "국내 B2B 광고주를 대상으로 퍼포먼스 마케팅·브랜딩·크리에이티브 등 디지털 마케팅 대행을 하며, 광고 운영·리포팅 자동화 플랫폼 LEVER와 AI 마케팅 에이전트 LEVER Xpert를 개발·확장 중인 AI 마케팅 솔루션 기업이다.",
+   "confidence": "medium",
+   "why": "회사 소개와 보도 모두 AI 마케팅 솔루션·플랫폼(LEVER Xpert) 중심으로 서술하며 광고 대행은 주력 업무다. 다만 사업보고서의 매출 부문별 비중은 확인하지 못했고 분류 목록에 광고 테마가 없어 SOFTWARE_AI_PLATFORM에 넣었다. DART 사업보고서 확인 전까지 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.newstomato.com/ReadNews.aspx?no=1298013",
+    "https://www.asiae.co.kr/en/article/2026040613071738719",
+    "https://martechedge.com/news/madup-bets-big-on-ai-as-lever-xpert-fuels-global-push-ahead-of-2026-ipo",
+    "https://thevc.kr/madup",
+    "https://kr.investing.com/equities/madup-inc"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-09T17:34:26+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "004710": {
    "companyName": "한솔테크닉스(주)",
@@ -3193,6 +3217,30 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:00:35+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "067920": {
+   "companyName": "이글루코퍼레이션",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 보안관제 플랫폼",
+   "businessSummary": "통합보안관제솔루션(SIEM)과 보안관제서비스(MSS)를 핵심으로 하는 정보보안 기업으로, AI 기반 보안 운영·분석 플랫폼(AiR, SPiDER ExD, SPiDER SOAR)을 제공한다.",
+   "confidence": "medium",
+   "why": "사업 대부분이 보안관제 서비스와 SIEM·SOAR 같은 보안 소프트웨어 플랫폼이라 SOFTWARE_AI_PLATFORM(보안 항목)에 해당한다. 관제서비스 약 68%·보안관리솔루션 약 32%(2026년 2분기 기준, 버틀러 정리) 수치는 있으나 DART 사업보고서의 사업부문별 매출 비중은 이번에 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.igloo.co.kr/company/overview/",
+    "https://news.mtn.co.kr/news-detail/2024062615414324842",
+    "https://mobile.newsis.com/view/NISX20260504_0003615551",
+    "https://stock.pstatic.net/stock-research/company/74/20260409_company_255575000.pdf",
+    "https://www.butler.works/ko/companies/00364847"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-09T17:34:15+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -7641,6 +7689,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:59:15+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "411080": {
+   "companyName": "샌즈랩",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "사이버 위협 인텔리전스",
+   "businessSummary": "사이버 위협 인텔리전스(CTI) 전문기업으로, 악성코드·공격 주체 분석 플랫폼 CTX와 AI 기반 네트워크 위협 탐지·대응(NDR) 솔루션 MNX를 주력으로 한다. 2025년 연결 매출 116억원 중 SI 사업 비중이 커지는 구조로 보도됐다.",
+   "confidence": "medium",
+   "why": "주력 제품이 CTI 플랫폼 CTX와 NDR 솔루션 MNX로 소프트웨어·보안 사업이다. 보안 소프트웨어는 SOFTWARE_AI_PLATFORM의 '보안' 범주에 해당한다. SI 부문의 세부 내용과 매출 비중은 DART 사업보고서로 확인하지 못해 medium으로 두었다(SI 61%·CTX 39%는 2026년 2분기 증권사 집계이며 2차 자료).",
+   "evidenceUrls": [
+    "https://byline.network/2023/10/1031_003/",
+    "https://byline.network/2025/10/1-1364/",
+    "https://newsis.com/view/NISX20260709_0003703030",
+    "https://www.etnews.com/20240919000011?m=1",
+    "https://news.mtn.co.kr/news-detail/2026012711371448265",
+    "https://kr.investing.com/equities/sands-lab"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-09T17:34:24+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
