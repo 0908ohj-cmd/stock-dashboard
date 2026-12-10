@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-10T08:14:26+09:00",
+ "updatedAt": "2026-12-11T08:18:38+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -790,6 +790,27 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-19T08:15:20+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ANT": {
+   "companyName": "Anthropic, PBC",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 모델·Claude",
+   "businessSummary": "AI 안전·연구 회사로 대규모 언어모델 Claude를 개발해 자사 앱과 API, AWS·Google Cloud·Microsoft Azure 등 클라우드 플랫폼, 타사 소프트웨어를 통해 제공한다. 2026년 11월 나스닥(Nasdaq Global Select)에 'ANT' 티커로 상장.",
+   "confidence": "medium",
+   "why": "주력은 Claude 대규모 언어모델을 API·앱·클라우드 경로로 판매하는 AI 소프트웨어 사업으로 SOFTWARE_AI_DATA에 해당한다. 사업 설명과 나스닥 'ANT' 티커는 검색 결과의 집계 사이트와 HSBC 제출 문서 기재로 확인했고, 회사 공식 사이트나 10-K 세그먼트 매출 비중은 열어보지 않아 신뢰도를 medium으로 뒀다.",
+   "evidenceUrls": [
+    "https://grafa.com/en/company/anthropic-ai/us/ant",
+    "https://www.sec.gov/Archives/edgar/data/0000083246/000110465926134167/tm2630992d72_424b2.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-11T08:18:38+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
