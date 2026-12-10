@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-09T17:34:26+09:00",
+ "updatedAt": "2026-12-10T17:34:44+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -549,6 +549,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-12-09T17:34:26+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "004310": {
+   "companyName": "현대약품",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "COSMETICS_CONSUMER"
+   ],
+   "detail": "제네릭·전문의약품",
+   "businessSummary": "제네릭·전문의약품을 제조·판매하는 제약사로, 병·의원·약국 채널과 해외 수출을 운영한다. 건강기능식품과 음료도 함께 다루며 의약품이 매출의 대부분을 차지한다.",
+   "confidence": "medium",
+   "why": "의약품이 2026년 2분기 매출의 약 83%, 식품이 약 12%, 기타가 약 4%로 집계된다(검색으로 확인한 2차 자료, DART 사업보고서 직접 대조는 못 함). 주력은 제약이고, 건강기능식품·음료는 보조 태그인 COSMETICS_CONSUMER(음식료)로 둔다.",
+   "evidenceUrls": [
+    "https://www.jobkorea.co.kr/company/1512168"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-10T17:34:44+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -2411,6 +2433,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:07:25+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "042000": {
+   "companyName": "카페24",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "COSMETICS_CONSUMER"
+   ],
+   "detail": "이커머스 솔루션 플랫폼",
+   "businessSummary": "온라인 판매자를 위한 전자상거래 플랫폼 기업으로, 쇼핑몰 구축 SaaS(EC 솔루션)를 중심으로 결제, 운영 대행, 풀필먼트, 마케팅·광고 솔루션을 제공한다.",
+   "confidence": "medium",
+   "why": "매출의 중심이 쇼핑몰 호스팅·스토어 솔루션과 결제·비즈니스 솔루션 등 인터넷 플랫폼·IT 서비스이며, 상품 판매(유통) 자체가 주력이 아니다. 공식 사업보고서 원문은 열지 못했고 검색 요약의 2019·2024 사업 구분표와 2025년 GMV 자료로 확인했으며, 최신 부문별 매출 비중은 확인되지 않았다.",
+   "evidenceUrls": [
+    "https://file.alphasquare.co.kr/media/pdfs/company-report/_15065318-042000.pdf",
+    "https://m.etnews.com/20210402000035?SNS=00002",
+    "https://stockanalysis.com/quote/kosdaq/042000/company",
+    "https://www.google.com/finance/quote/042000:KOSDAQ?hl=ko"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-10T17:34:42+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -8396,6 +8443,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:07:46+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "476830": {
+   "companyName": "알지노믹스(주)",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "RNA 유전자치료제",
+   "businessSummary": "DNA가 아닌 RNA를 교정하는 트랜스스플라이싱 리보자임 기술로 RNA 기반 유전자치료제(주력 후보 RZ-001, 간암·뇌종양 등)를 개발한다. 상업화 제품은 없고 매출은 일라이 릴리와의 기술이전·연구용역에서 발생한다.",
+   "confidence": "medium",
+   "why": "주력 사업이 신약 개발(RZ-001 임상 1b상, 뇌종양 희귀의약품 지정 검토)이며 상업 제품 매출이 없다. 매출은 릴리 기술이전 연구용역·계약금 인식이 대부분으로 보도된다. 다만 사업보고서 원문의 제품·매출 비중표는 확인하지 못해 confidence는 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/476830/알지노믹스-IR-PAGE",
+    "https://kr.investing.com/equities/rznomics-inc",
+    "https://dailypharm.com/user/news/334999",
+    "https://news.bizwatch.co.kr/article/healthcare/2026/08/14/0018"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-10T17:34:43+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
