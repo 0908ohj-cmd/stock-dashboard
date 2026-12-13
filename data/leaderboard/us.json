@@ -1,7 +1,7 @@
 {
   "market": "US",
-  "synced_at": "2026-12-13T07:02:04",
-  "source_updated_at": "2026-12-13T07:01:55",
+  "synced_at": "2026-12-14T07:01:53",
+  "source_updated_at": "2026-12-14T07:01:38",
   "count": 20,
   "items": [
     {
@@ -302,7 +302,7 @@
       "perf_12m": 46.2,
       "dist_from_52w_high": -8.2,
       "avg_dollar_vol": 156499892,
-      "theme": "소셜 커머스 뷰티",
+      "theme": "프리미엄 뷰티 확장",
       "sector": "생활·개인용품"
     },
     {
