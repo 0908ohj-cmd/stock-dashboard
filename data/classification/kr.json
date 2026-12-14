@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-11T17:35:04+09:00",
+ "updatedAt": "2026-12-14T17:35:51+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -1595,6 +1595,30 @@
     }
    ]
   },
+  "012860": {
+   "companyName": "모베이스전자",
+   "primaryTheme": "AUTO_MOBILITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ROBOTICS"
+   ],
+   "detail": "자동차 전장부품",
+   "businessSummary": "자동차 전장부품(스마트키, 이모빌라이저, 도어락, 바디컨트롤 모듈, 운전대·계기판 주변 조작 스위치, 차량용 무선충전기) 제조가 주력이다. 스티어링 휠과 시트 프레임 등 기타 자동차 부품도 함께 만든다.",
+   "confidence": "medium",
+   "why": "2020년 3분기 누적 세그먼트 기준 HMI(운전대·대시보드 조작장치) 47.5%, 전자제어·센서 26.4%, 보안시스템 16.4%로 차량 부품이 약 90%를 차지한다. 최근 사업보고서의 연도별 세그먼트 비중은 DART에서 확인하지 못해 medium으로 둔다. 로보틱스 확대는 최근 기사에만 나와 보조 테마로만 뒀다.",
+   "evidenceUrls": [
+    "https://thevc.kr/mobaseelectronics",
+    "https://www.komachine.com/companies/mobase",
+    "https://file.alphasquare.co.kr/media/pdfs/company-report/IBK20210203모베이스전자.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:35:07+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "016360": {
    "companyName": "삼성증권",
    "primaryTheme": "FINANCE",
@@ -2486,6 +2510,28 @@
    "overrideReason": "",
    "history": []
   },
+  "041460": {
+   "companyName": "한국전자인증주식회사",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "공동인증·전자서명 보안",
+   "businessSummary": "1999년 설립된 국내 최초 공인인증기관으로, 공동인증(공인인증서) 전자서명 서비스가 주력이다. 글로벌 인증서비스와 인증솔루션(보안 인증 솔루션)도 운영한다.",
+   "confidence": "medium",
+   "why": "딜사이트 보도(2026년 5월)의 지난해 사업별 매출 기준으로 공동인증서비스가 62.7%(230억원)로 가장 크고, 글로벌인증서비스 16.9%, 인증솔루션 10.4%다. 전자서명·보안 인증 서비스이므로 보안·IT 서비스 분류인 SOFTWARE_AI_PLATFORM에 넣었다. DART 사업보고서 원문은 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://dealsite.co.kr/articles/161428",
+    "https://www.butler.works/ko/companies/00361169",
+    "https://stockanalysis.com/quote/kosdaq/041460/company"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:34:46+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "042000": {
    "companyName": "카페24",
    "primaryTheme": "SOFTWARE_AI_PLATFORM",
@@ -3240,6 +3286,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:02:55+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "065350": {
+   "companyName": "신성델타테크",
+   "primaryTheme": "COSMETICS_CONSUMER",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SECONDARY_BATTERY",
+    "INDUSTRIAL_MACHINERY"
+   ],
+   "detail": "생활가전 부품 OEM",
+   "businessSummary": "생활가전(드럼세탁기 등) 부품을 LG전자 등에 OEM/ODM으로 공급하는 것이 가장 큰 사업이며, 2차전지 셀 카트리지·배터리팩 부품과 물류서비스(SVC)를 함께 운영한다. 2026년 2분기 기준 매출은 HA 44%, SVC 29%, BA 27%로 보고된다.",
+   "confidence": "medium",
+   "why": "가전(HA) 부문이 여러 자료에서 매출의 38~44%로 가장 크다. 목록에 가전부품 전용 테마가 없어 생활소비재에 매핑했다. DART 사업보고서 원문은 확인하지 못했고 집계 사이트 기준이라 비중이 자료마다 다르다(2차전지 28~31%, 물류 25~32%).",
+   "evidenceUrls": [
+    "https://alphasquare.co.kr/home/stock-summary?code=065350",
+    "https://www.catch.co.kr/Comp/AnalysisCompView?ID=4142",
+    "https://bongstocks.com/s/065350"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:35:23+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -4918,6 +4989,28 @@
    "overrideReason": "",
    "history": []
   },
+  "115180": {
+   "companyName": "주식회사 큐리언트",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "면역항암 신약 개발",
+   "businessSummary": "면역항암제(Q702), CDK 저해 항암제(Q901), 다제내성 결핵 치료제(Q203) 등 혁신신약을 개발하는 바이오텍이다. 상업화 제품이 없는 임상 단계 기업이며, 외부 기관을 활용하는 네트워크 R&D 모델을 쓴다.",
+   "confidence": "medium",
+   "why": "신약 파이프라인 개발이 사업의 전부이고 상업화 제품이 없어 바이오·제약으로 분류했다. 분기 매출은 약 19억원 규모로 매우 작으며 그 구성은 확인하지 못했다. 공식 IR·DART 사업보고서 원문은 열지 못하고 2차 자료로 확인해 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://stock.pstatic.net/stock-research/company/72/20241220_company_668195000.pdf",
+    "https://etfshopping.com/stock/115180/company",
+    "https://alphasquare.co.kr/home/stock-summary?code=115180"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:34:47+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "115500": {
    "companyName": "케이씨에스",
    "primaryTheme": "SOFTWARE_AI_PLATFORM",
@@ -5260,6 +5353,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:04:42+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "136540": {
+   "companyName": "윈스테크넷",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "정보보안·보안관제",
+   "businessSummary": "정보보안 솔루션 회사로, 침입방지시스템(IPS)·DDoS 대응 장비와 보안관제·유지관리 서비스를 공급한다. 2026년 2분기 매출은 유지관리·보안관제 컨설팅 47%, IPS·Anti-DDoS 등 솔루션 34%, 클라우드 관련 서비스 15%다.",
+   "confidence": "medium",
+   "why": "주력 매출이 보안관제·유지관리 서비스(47%)와 IPS·DDoS 보안 솔루션(34%)이며, 둘 다 보안 소프트웨어·IT 서비스 범주다. 통신장비 제조가 아니므로 TELECOM_NETWORK이 아니다. 매출 비중은 2차 집계 사이트(butler.works) 수치이고, 공식 사이트와 DART 사업보고서는 열지 못해 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.butler.works/ko/companies/00868705",
+    "https://morningstar.com.au/investments/security/XKRX/136540",
+    "https://stockanalysis.com/quote/kosdaq/136540/company",
+    "https://etoday.co.kr/news/view/2643582"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:35:04+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -6390,6 +6506,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:03:20+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "264850": {
+   "companyName": "이랜시스",
+   "primaryTheme": "COSMETICS_CONSUMER",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ELECTRONIC_COMPONENTS"
+   ],
+   "detail": "생활가전 기계부품",
+   "businessSummary": "비데·정수기·청소기 등 생활가전에 들어가는 댐퍼, 노즐, 펌프, 모터 같은 기계부품을 설계·제조해 가전 업체에 납품한다. 도어락용 보안 부품도 생산한다.",
+   "confidence": "medium",
+   "why": "IR 페이지(업종 전자부품 제조업, 주요제품 댐퍼·노즐·센서·펌프·모터)로 제품 구성은 확인했다. 생활·청정가전 약 62%, 보안솔루션 약 37%(2026년 2분기)는 검색 결과 요약으로만 확인했고 사업보고서 원문은 열지 못했다. 고정 목록에 생활가전 항목이 없어 가장 가까운 생활소비재로 분류했다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/264850/%EC%9D%B4%EB%9E%9C%EC%8B%9C%EC%8A%A4-%EA%B8%B0%EC%97%85%EC%A0%95%EB%B3%B4",
+    "https://file.alphasquare.co.kr/media/pdfs/company-report/IBK20220621이랜시스.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:35:51+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -8595,6 +8734,33 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T20:16:24+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "488280": {
+   "companyName": "에스투더블유(S2W Inc.)",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DEFENSE"
+   ],
+   "detail": "AI 보안 데이터 인텔리전스",
+   "businessSummary": "다크웹·텔레그램 등 비정형 데이터를 AI 지식그래프로 분석하는 데이터 인텔리전스 기업이다. 공공·정부용 안보 AI 플랫폼(XARVIS), 기업용 보안 AI 솔루션(QUAXAR), 온톨로지 기반 의사결정 플랫폼(SAIP)을 주력으로 하며 SaaS 매출 비중이 높다.",
+   "confidence": "medium",
+   "why": "NH투자증권은 2025년 3분기 기준 SaaS 매출 비중을 전체의 80%로 봤고, 제품은 AI 데이터 분석·보안 플랫폼(XARVIS·QUAXAR·SAIP)이다. 방산 시장 공략은 확장 방향으로 보도됐을 뿐 매출 근거는 아니라 보조 태그로만 뒀다. DART 사업보고서의 매출 구성과 공공·민간 비중은 확인하지 못해 신뢰도를 medium으로 낮췄다.",
+   "evidenceUrls": [
+    "https://kr.investing.com/equities/s2w",
+    "https://byline.network/2026/09/15-633-2/",
+    "https://www.mt.co.kr/tech/2026/09/30/2026093009191879737",
+    "https://kpmg.com/kr/ko/media/newsletter/202611/client-plus.html",
+    "https://v.daum.net/v/HrBPtYEoDA?f=p",
+    "https://www.hankyung.com/article/2026051719791"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-14T17:35:01+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
