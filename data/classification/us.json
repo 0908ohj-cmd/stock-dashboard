@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-12T08:14:20+09:00",
+ "updatedAt": "2026-12-15T08:14:19+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -1582,6 +1582,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:44:19+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "BNAI": {
+   "companyName": "Brand Engagement Network Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "엔터프라이즈 AI 에이전트",
+   "businessSummary": "기업용 대화형 AI 에이전트(자체 Engagement Language Model 기반)를 제공하며, 고객 시스템·워크플로와 연동해 업무를 수행한다. 헬스케어, 호스피탈리티, 보험, 자동차, 광고·미디어 등에 판매한다.",
+   "confidence": "medium",
+   "why": "사업 설명(AI 에이전트 소프트웨어 판매)이 여러 출처에서 일치한다. 2025년 매출은 아직 미미하고 하드웨어·데이터센터·클라우드 임대 사업은 확인되지 않았다. 10-K 원문 전체는 열어 보지 못하고 검색 요약으로만 확인했다. 과거 사명은 Blockchain Exchange Network였으나 현재 BNAI 티커는 이 회사로 확인된다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/bnai/company/",
+    "https://www.sec.gov/Archives/edgar/data/1838163/000183816325000005/0001838163-25-000005-index.html",
+    "https://finviz.com/news/345026/brand-engagement-network-files-2025-form-10-k-highlights-strong-balance-sheet-and-operational-progress",
+    "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=BNAI"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-15T08:14:13+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -3434,6 +3457,27 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:49:04+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "FCHL": {
+   "companyName": "Fitness Champs Holdings Ltd",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "싱가포르 수영 교육",
+   "businessSummary": "싱가포르에서 사립·공립학교를 대상으로 수영 교육을 제공하는 회사이며, 상품 판매를 두 번째 사업 부문으로 둔다.",
+   "confidence": "medium",
+   "why": "검색 결과 요약에서 수영 교육이 주력 사업으로 나온다. 주력 사업이 교육 서비스라 해당 테마가 없고, 소비·기타로 분류했다. 다만 10-K·20-F 등 공식 사업보고서 원문은 열어 확인하지 못했고 매출 비중도 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://finance.yahoo.com/quote/FCHL",
+    "https://app.edgar.tools/companies/FCHL"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-15T08:14:10+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -9819,6 +9863,27 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:47:56+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "VOR": {
+   "companyName": "Vor Biopharma Inc.",
+   "primaryTheme": "BIOTECH_HEALTHCARE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "자가면역 신약",
+   "businessSummary": "텔리타사셉트(BAFF/APRIL 이중 억제 융합단백질)를 개발하는 임상 단계 바이오텍으로, 전신 중증근무력증(gMG)과 원발성 쇼그렌증후군(SjD)에서 글로벌 3상을 진행 중이다. 매출 기반 상업 사업은 없다.",
+   "confidence": "high",
+   "why": "회사 공식 IR 보도자료(2026-03-30)가 자신을 'clinical-stage biotechnology company'로 밝히고, 주력 파이프라인이 텔리타사셉트 3상(UPSTREAM MG·UPSTREAM SjD)이다. 매출 세그먼트가 없는 임상 단계 제약사라 바이오·헬스케어로 분류한다. 법인명은 보도자료에 정식 명칭이 없어 finviz 페이지 표기를 따랐다.",
+   "evidenceUrls": [
+    "https://finviz.com/news/340797/vor-bio-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-corporate-update",
+    "https://stockanalysis.com/stocks/vor/company"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-15T08:14:19+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
