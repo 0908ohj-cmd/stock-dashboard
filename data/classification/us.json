@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-15T08:14:19+09:00",
+ "updatedAt": "2026-12-16T08:14:25+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -3478,6 +3478,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-12-15T08:14:10+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "FFIV": {
+   "companyName": "F5, Inc.",
+   "primaryTheme": "CYBERSECURITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_DATA"
+   ],
+   "detail": "앱 보안·애플리케이션 전달",
+   "businessSummary": "애플리케이션 전달(로드밸런싱·ADC)과 애플리케이션 보안(WAF·DDoS·API 보안)을 하나로 묶은 플랫폼을 하이브리드 멀티클라우드 기업에 판매한다. 회사 IR은 '통합 애플리케이션 전달 및 보안 플랫폼'을 핵심으로 소개한다.",
+   "confidence": "medium",
+   "why": "F5 IR은 회사를 '통합 애플리케이션 전달·보안 플랫폼'으로 설명하고 AI 시대 위협 대응을 핵심으로 내세운다. FY26 매출은 34.17억 달러로 제품 매출이 19% 늘었고 제품 매출 중 소프트웨어가 8.7억 달러다. 다만 10-K에서 ADC 네트워킹과 보안 제품의 매출 비중을 분리해 확인하지 못해 신뢰도는 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://investors.f5.com/",
+    "https://www.f5.com/company/news/press-releases/earnings-q4-fy26"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-16T08:14:25+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
