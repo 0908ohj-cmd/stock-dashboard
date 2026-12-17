@@ -2,7 +2,10 @@ import numpy as np
 import pandas as pd
 from strategy.indicators import calc_ema
 
-CONFIRM_WINDOW = 5      # 찐반등 확인창 = DAY3~7 (찐반등 후 5거래일)
+# 찐반등 확인창 = 매수 유효기간 = DAY3~5 (찐반등 후 3거래일, 2026-12-17 사용자 결정으로 5 → 3).
+# 실패 판정·DAY 라벨·화면 안내문이 모두 이 값을 읽는다 — 기간을 바꿀 땐 여기만 고칠 것.
+CONFIRM_WINDOW = 3
+LAST_DAY = CONFIRM_WINDOW + 2      # 마지막 매수 유효일의 DAY 번호 (찐반등 당일 = DAY2)
 
 
 def _ema21(index_df: pd.DataFrame) -> pd.Series:
@@ -53,7 +56,7 @@ def detect_jjin_bounce(index_df: pd.DataFrame,
     # 탐색 범위 = 조정 시작일 ~ 첫 EMA21 회복일(그날 돌파형 찐반등 포함).
     # - 시작: 조정 구간 최저 Low가 아니라 조정 시작일. 최저 Low 기준이면 찐반등 뒤 장중 꼬리
     #   하나가 찐반등을 범위 밖으로 밀어낸다(#25). 바닥 전의 반등은 _resolve_jjin의 실패 규칙
-    #   (저점 아래 종가 · 5거래일 내 EMA21 미회복)이 걸러낸다
+    #   (저점 아래 종가 · 확인창 내 EMA21 미회복)이 걸러낸다
     # - 끝: 회복 이후 상승 추세 중 21EMA 터치 반등은 찐반등이 아니다(#27)
     recovered = (~below).iloc[last_start_loc:].to_numpy().nonzero()[0]
     end_loc   = last_start_loc + int(recovered[0]) if len(recovered) else len(index_df) - 1
@@ -120,11 +123,11 @@ def detect_jjin_bounce(index_df: pd.DataFrame,
 
 
 def _jjin_failure_date(index_df: pd.DataFrame, jjin_date: pd.Timestamp,
-                       ema21: pd.Series, window: int = 5) -> pd.Timestamp | None:
+                       ema21: pd.Series, window: int = CONFIRM_WINDOW) -> pd.Timestamp | None:
     """찐반등 실패가 확정된 날짜 반환. 실패 아니거나 아직 대기 중이면 None.
     - 종가 < 찐반등 저가: 그날 즉시 실패 (기간 무관)
     - window 거래일 내 EMA21 위 종가 없음: window+1번째 거래일에 확정
-      (window일 당일(DAY7)에는 아직 실패 판정 안 함)"""
+      (window일 당일(DAY5)에는 아직 실패 판정 안 함)"""
     if jjin_date not in index_df.index:
         return None
 
@@ -147,7 +150,7 @@ def _resolve_jjin(index_df: pd.DataFrame, ema21: pd.Series,
     """실패한 찐반등을 건너뛰며 현재 유효한 후보를 찾는다 → (찐반등 | None, 마지막 실패일 | None).
 
     실패 확정일이 아니라 실패 후보의 '다음 거래일'부터 재탐색한다 — 실패 후보의 확인
-    대기창(DAY3~7) 안에서 나온 새 찐반등도 놓치지 않기 위함.
+    대기창(DAY3~5) 안에서 나온 새 찐반등도 놓치지 않기 위함.
     """
     search_start = None
     last_failed  = None
@@ -155,7 +158,7 @@ def _resolve_jjin(index_df: pd.DataFrame, ema21: pd.Series,
         jjin = detect_jjin_bounce(index_df, start=search_start, corr_start=last_start)
         if jjin is None or jjin['date'] < last_start:
             return None, last_failed
-        if _jjin_failure_date(index_df, jjin['date'], ema21, window=5) is None:
+        if _jjin_failure_date(index_df, jjin['date'], ema21) is None:
             return jjin, last_failed
         last_failed = jjin['date']
         nxt = int(index_df.index.searchsorted(jjin['date'], side='right'))
@@ -169,13 +172,13 @@ def _effective_start(index_df: pd.DataFrame, ema21: pd.Series, below: pd.Series
                      ) -> tuple[pd.Timestamp | None, pd.Timestamp | None, pd.Timestamp | None]:
     """현재 조정의 실효 이탈일 → (이탈일 | None, 이월 실패 찐반등일 | None, 재이탈일 | None).
 
-    확인창 우선(#28): 찐반등이 실패 규칙을 통과하는 동안 확인창(DAY3~7) 안에서 종가가 EMA21
+    확인창 우선(#28): 찐반등이 실패 규칙을 통과하는 동안 확인창(DAY3~5) 안에서 종가가 EMA21
     아래로 다시 내려가도 새 조정으로 보지 않는다 — 찐반등·DAY·RS 기산점(원래 조정)을 유지한다.
     - 확인창 안에서 찐반등 저점 아래 종가 → 즉시 실패, 그 재이탈이 새 조정의 이탈일
-    - DAY7 다음 거래일에도 EMA21 아래 → 지금 이어지는 EMA21 아래 구간의 시작일(실제로 종가가
+    - DAY5 다음 거래일에도 EMA21 아래 → 지금 이어지는 EMA21 아래 구간의 시작일(실제로 종가가
       내려간 날 — 확인창 안에서 재회복 뒤 다시 내려갔다면 마지막으로 내려간 날)이 새 조정의 이탈일.
       확인창 안의 화면(재이탈 주의)은 그대로이고, 그날부터 찐반등 탐색·RS 기산점을 다시 잡는다
-    - DAY7 다음 거래일에 EMA21 위라도 확인창 내내 미회복(규칙 ① 실패) → 그 재이탈이 새 조정의 이탈일
+    - DAY5 다음 거래일에 EMA21 위라도 확인창 내내 미회복(규칙 ① 실패) → 그 재이탈이 새 조정의 이탈일
     실패한 찐반등일은 이월 실패일로 넘긴다 — 새 조정의 탐색 범위 밖이라 _resolve_jjin이 못 본다.
     재이탈일은 지금 보호 중인 재이탈 구간(현재 EMA21 아래)일 때만 돌려준다.
     """
@@ -193,7 +196,7 @@ def _effective_start(index_df: pd.DataFrame, ema21: pd.Series, below: pd.Series
         if len(later) == 0:
             break
         nxt = int(later[0])
-        # 빠른 거르기: 찐반등은 첫 회복일 이전이므로 재이탈이 첫 회복일 + 5거래일보다 뒤면 확인창 밖
+        # 빠른 거르기: 찐반등은 첫 회복일 이전이므로 재이탈이 첫 회복일 + 확인창보다 뒤면 확인창 밖
         k = int(np.searchsorted(above, eff))
         first_rec = int(above[k]) if k < len(above) else n
         jjin = None
@@ -207,7 +210,7 @@ def _effective_start(index_df: pd.DataFrame, ema21: pd.Series, below: pd.Series
             continue
         win_end = pj + CONFIRM_WINDOW
         after = win_end + 1
-        # DAY7 다음 거래일(규칙 ① 확정일)까지의 실패 판정
+        # DAY5 다음 거래일(규칙 ① 확정일)까지의 실패 판정
         failed = _jjin_failure_date(index_df.iloc[:after + 1], jjin['date'], ema21)
         if failed is not None and index_df.index.get_loc(failed) <= win_end:
             eff = cursor = nxt                          # 확인창 안 저점 아래 종가 → 즉시 실패
@@ -217,7 +220,7 @@ def _effective_start(index_df: pd.DataFrame, ema21: pd.Series, below: pd.Series
             if b[-1]:
                 rebreak = index_df.index[int(raw[-1])]
             break
-        if b[after]:                                    # DAY7 다음 거래일에도 EMA21 아래 → 새 조정
+        if b[after]:                                    # DAY5 다음 거래일에도 EMA21 아래 → 새 조정
             eff = cursor = int(raw[raw <= after][-1])   # 그 하락 구간이 시작된 날
             carried = jjin['date'] if failed is not None else None
             continue
@@ -233,9 +236,9 @@ def get_market_status(index_df: pd.DataFrame) -> dict:
     """
     지수 시장 상태 반환.
     state: 'normal' | 'correction' | 'early_signal'
-    찐반등 감지 후 5거래일 내 EMA21 미회복(또는 저점 이탈) 시 실패 판정 → 조정 복귀.
+    찐반등 감지 후 3거래일 내 EMA21 미회복(또는 저점 이탈) 시 실패 판정 → 조정 복귀.
     실패 확정일이 아니라 실패한 후보의 다음 거래일부터 새 찐반등을 다시 탐색한다(_resolve_jjin).
-    확인창(DAY3~7) 안의 EMA21 재이탈은 새 조정이 아니다 — rebreak_date로만 알린다(#28).
+    확인창(DAY3~5) 안의 EMA21 재이탈은 새 조정이 아니다 — rebreak_date로만 알린다(#28).
     """
     base = {
         'state': 'normal', 'correction_start': None,

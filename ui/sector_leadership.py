@@ -21,6 +21,7 @@ from data.fetcher import is_index_symbol
 from strategy import next_leaders as nl
 from strategy import sector_strength as ss
 from strategy import sector_view as sv
+from strategy.market_status import CONFIRM_WINDOW, LAST_DAY
 from strategy.rs_correction import _index_peak_date, clean_manual_rs_range, resolve_rs_range
 
 _ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -175,7 +176,7 @@ def _compute(market_key: str, asof: str, data_key: tuple, peak: str = '', jjin: 
     }
 
 
-SCORE_VERSION = 2026_11_19_1 # next_leaders 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
+SCORE_VERSION = 2026_12_17_1 # next_leaders 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
 
 
 def hot_history(market_key: str) -> tuple[dict, dict]:
@@ -593,7 +594,7 @@ _STAR = '★'
 
 
 def _rebound_ball(label: str) -> str:
-    """찐반등 국면 공 색 — 추세추종 탭과 같게: DAY2 🟡, DAY3~7 🔵."""
+    """찐반등 국면 공 색 — 추세추종 탭과 같게: DAY2 🟡, DAY3~5 🔵."""
     return '🟡' if label == 'DAY2' else '🔵'
 
 
@@ -732,7 +733,7 @@ def _lead_sectors(m: Market, res: dict, labels: dict, names: dict):
     defensive = [labels[s['theme']] for s in ranked[:3] if s['theme'] in _DEFENSIVE]
     if ph['mode'] == 'correction':
         notes.append('조정장에서는 방어 성격 섹터가 덜 빠져 상위에 오르기 쉽습니다. '
-                     '<b>찐반등 후 3~5일 안에 고점 쪽으로 먼저 가는 섹터</b>가 진짜 주도섹터입니다.')
+                     f'<b>찐반등 후 {CONFIRM_WINDOW}거래일(DAY3~{LAST_DAY}) 안에 고점 쪽으로 먼저 가는 섹터</b>가 진짜 주도섹터입니다.')
     if defensive:
         notes.append(f"상위 3개 중 <b>{', '.join(defensive)}</b>는 방어 성격이 강해 반등장 주도섹터가 되기보다 "
                      '"덜 빠진" 결과일 가능성이 큽니다. 4위 이하 성장 섹터도 같이 보세요.')
@@ -1055,6 +1056,7 @@ def _classification_editor(m: Market, labels: dict, names: dict):
 
 @st.cache_data(ttl=1800, show_spinner=False)
 def _auto_phase(index_name: str, asof: str, idx_key: int) -> dict | None:
+    """자동 국면 — 확인창 DAY3~5. 판정 규칙을 바꾸면 이 설명도 고칠 것: 함수 소스가 바뀌어야 옛 캐시(30분)가 버려진다."""
     rec = store.load_snapshot('indices').get('data', {}).get(index_name)
     if not rec:
         return None

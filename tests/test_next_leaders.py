@@ -63,13 +63,15 @@ def test_수동_기산점과_찐반등일이_자동값을_대체한다():
     assert ph['manual'] and not auto['manual']
     assert ph['peakDate'] == pd.Timestamp('2026-10-01') != auto['peakDate']
     assert ph['jjinDate'] == pd.Timestamp('2026-10-30')     # 휴장일 → 직전 거래일
-    assert ph['mode'] == 'rebound' and ph['label'] == 'DAY7'  # 10/30 이후 5거래일 (11/2~11/6)
+    assert ph['mode'] == 'rebound' and ph['label'] == '+5일'  # 10/30 이후 5거래일 — 확인창(DAY5)을 넘김
+    assert nl.detect_phase(idf, '2026-11-06', peak='2026-10-01', jjin='2026-11-03')['label'] == 'DAY5'
+    assert nl.detect_phase(idf, '2026-11-06', peak='2026-10-01', jjin='2026-11-02')['label'] == '+4일'
     assert ph['indexSincePeak'] == pytest.approx(100 * (100 / idf.loc['2026-10-01', 'Close'] - 1))
     assert ph['autoPeakDate'] == auto['peakDate']
 
 
 def test_상승추세가_돼도_마지막_기산점과_찐반등을_유지한다():
-    # 조정 → 찐반등 → 21EMA 회복 후 오래 상승 (DAY7 지나 Normal)
+    # 조정 → 찐반등 → 21EMA 회복 후 오래 상승 (DAY5 지나 Normal)
     closes = (list(np.linspace(100, 130, 100)) + list(np.linspace(129, 105, 12))
               + [112] + list(np.linspace(116, 150, 30)))
     idf = _index(closes)

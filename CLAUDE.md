@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트 개요
 
-TradingView 스크리너에서 내보낸 CSV/TXT 티커 목록을 업로드하면, 추세추종 전략(지수 조정 → 찐반등 DAY1~7)과 10EMA 기준봉 전략으로 분석해 한국(KOSPI/KOSDAQ)·미국(NASDAQ) 와치리스트를 보여주는 Streamlit 대시보드.
+TradingView 스크리너에서 내보낸 CSV/TXT 티커 목록을 업로드하면, 추세추종 전략(지수 조정 → 찐반등 DAY1~5)과 10EMA 기준봉 전략으로 분석해 한국(KOSPI/KOSDAQ)·미국(NASDAQ) 와치리스트를 보여주는 Streamlit 대시보드.
 
 - 배포: Streamlit Cloud (GitHub `0908ohj-cmd/stock-dashboard`, `runtime.txt` = python-3.11)
 - UI 라벨·주석·커밋 메시지 모두 한국어. 커밋은 `feat:` / `fix:` / `docs:` / `refactor:` 접두사 사용.
@@ -40,9 +40,9 @@ yfinance가 1차 소스지만 한국 데이터 품질 문제(마지막 행 NaN, 
 
 지수 상태 머신 `strategy/market_status.py:get_market_status`가 중심:
 
-- `normal` → 지수 종가 EMA21 이탈 시 `correction`(DAY1) → 찐반등(장중 저가 EMA21 아래 + 양봉 + 상승폭 ≥ ADR×0.9 — 전일 종가가 EMA21 아래였다가 당일 종가로 EMA21을 돌파한 날은 장중 저가 조건 면제) 감지 시 `early_signal`(DAY2) → 이후 DAY3~7 (`strategy/phases.py`)
-- 찐반등 실패 판정: 5거래일 내 EMA21 미회복(6번째 거래일에 확정) 또는 찐반등 저점 아래 종가(당일 즉시) → `correction` 복귀. 실패한 후보의 **다음 거래일부터 새 찐반등을 다시 탐색**하므로, 실패가 이후의 유효한 반등을 가리지 않는다
-  - 확인창 우선(#28): 찐반등이 실패 규칙을 통과하는 동안 DAY3~7 안의 EMA21 재이탈은 새 조정이 아니다 — 찐반등·DAY·RS 기산점을 유지하고 `rebreak_date`로 '재이탈 주의'만 표시. 확인창 안 저점 아래 종가는 즉시 실패(그 재이탈이 새 이탈일), DAY7 다음 거래일에도 EMA21 아래면 지금 이어지는 EMA21 아래 구간의 시작일(재이탈일, 확인창 안 재회복 뒤 다시 내려갔으면 그날)이 새 조정의 이탈일 — 찐반등 탐색·RS 기산점도 그날 기준 (`market_status._effective_start`)
+- `normal` → 지수 종가 EMA21 이탈 시 `correction`(DAY1) → 찐반등(장중 저가 EMA21 아래 + 양봉 + 상승폭 ≥ ADR×0.9 — 전일 종가가 EMA21 아래였다가 당일 종가로 EMA21을 돌파한 날은 장중 저가 조건 면제) 감지 시 `early_signal`(DAY2) → 이후 DAY3~5 (`strategy/phases.py`). 매수 유효기간 = 확인창 = 3거래일(2026-12-17 사용자 결정, 이전 5거래일) — `market_status.CONFIRM_WINDOW` 한 곳이 실패 판정·DAY 라벨·지수 현황·배너·사용 가이드를 모두 정한다
+- 찐반등 실패 판정: 3거래일 내 EMA21 미회복(4번째 거래일에 확정) 또는 찐반등 저점 아래 종가(당일 즉시) → `correction` 복귀. 실패한 후보의 **다음 거래일부터 새 찐반등을 다시 탐색**하므로, 실패가 이후의 유효한 반등을 가리지 않는다
+  - 확인창 우선(#28): 찐반등이 실패 규칙을 통과하는 동안 DAY3~5 안의 EMA21 재이탈은 새 조정이 아니다 — 찐반등·DAY·RS 기산점을 유지하고 `rebreak_date`로 '재이탈 주의'만 표시. 확인창 안 저점 아래 종가는 즉시 실패(그 재이탈이 새 이탈일), DAY5 다음 거래일에도 EMA21 아래면 지금 이어지는 EMA21 아래 구간의 시작일(재이탈일, 확인창 안 재회복 뒤 다시 내려갔으면 그날)이 새 조정의 이탈일 — 찐반등 탐색·RS 기산점도 그날 기준 (`market_status._effective_start`)
 - 종목 지표: 조정 구간 RS(`strategy/rs_correction.py` — 전고점~찐반등일 지수 대비 초과수익), 주도주 점수·하락/상승국면 RS/ADR(`sector_leadership.lead_scores`), 스윙 등급(`strategy/swing_grade.py`)
 - 스윙 등급: 사용자가 지정한 스윙로우 날짜들의 저가 시퀀스를 신고(3)/고(2)/저(1)/신저(0)로 레이블 → 최근 구간 가중 4진수 점수 → S / A++~B-- / C / F. 직전과 같은 저가는 고(2)(쌍바닥 = 지지 확인), 같은 거래일로 매핑되는 날짜(금·토 등)는 하나로 합친다. 상태 전이 DFS(`_TRANSITIONS` → `_achievable_intermediate_scores`)로 달성 가능한 점수만 인정하고, 순위 눈금은 서로 다른 저가 패턴(`_grade_scale`)이라 같은 저가 경로가 기존 패턴 등급을 밀지 않는다(같은 저가로만 나오는 점수는 바로 아래 눈금 등급, 날짜 2개면 B--)
 - ADR 필터: KR ≥ 2%, US ≥ 4% — 추세추종 탭 표는 미달 종목도 빼지 않고 맨 아래 흐리게(`_build_rows(include_low_adr=True)`, 'ADR미달' 숨은 열 + getRowStyle), 점수 칸 사유 'ADR 미달 (3.86%<4%)'. 다른 호출부(자세히 보기 등)는 기본값대로 뺀다 (2026-11-19 사용자 결정)

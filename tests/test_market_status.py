@@ -124,7 +124,7 @@ _UP    = [(100 + i, 100 + i) for i in range(25)]
 _DOWN  = list(zip([127, 124, 121, 118, 115, 112, 109, 106, 103, 100],
                   [124, 121, 118, 115, 112, 109, 106, 103, 100, 97]))
 _B1    = [(97, 105)]                                       # 첫 찐반등
-_WIN5  = [(107, 104), (106, 103), (105, 102), (104, 101), (103, 100)]  # 5거래일 미회복 → 실패
+_WIN5  = [(107, 104), (106, 103), (105, 102), (104, 101), (103, 100)]  # 확인창(3거래일) 미회복 → 실패
 _POST  = [(102, 99), (100, 97)]                            # 실패 확정 후 조정 지속 (신저가 없음)
 _B2    = [(97, 104)]                                       # 새 찐반등 (+7.2% ≥ ADR)
 
@@ -162,7 +162,7 @@ def test_normal_state_reports_new_jjin_not_failed_one():
 
 
 def test_new_jjin_inside_failed_window_is_detected():
-    """실패한 찐반등의 확인 대기창(DAY3~7) 안에서 나온 새 찐반등도 감지돼야 한다."""
+    """실패한 찐반등의 확인 대기창(DAY3~5) 안에서 나온 새 찐반등도 감지돼야 한다."""
     df = _oc_df(_UP + _DOWN + _B1 + _WIN_CAND)
     cand_date = df.index[len(_UP) + len(_DOWN) + len(_B1) + 2]
     status = get_market_status(df)
@@ -183,7 +183,7 @@ def test_get_market_status_survives_duplicate_dates(offset):
 def test_failed_jjin_reported_after_ema21_recovery():
     """EMA21 회복 후에도 '반등이 있었으나 실패' 이력은 남아야 한다 —
     '찐반등 미확인'으로 표시되면 분석가가 반등 시도 자체가 없었다고 오해한다."""
-    # B1은 5거래일 내 EMA21 미회복으로 실패 → 이후 ADR 미달의 완만한 상승으로만 회복
+    # B1은 3거래일 내 EMA21 미회복으로 실패 → 이후 ADR 미달의 완만한 상승으로만 회복
     # (새 찐반등 후보 없이 EMA21 위로 올라오는 경우)
     gradual = [(100, 101), (101, 102), (102, 103), (103, 104), (104, 105),
                (105, 106), (106, 107), (107, 108), (108, 109)]
@@ -196,7 +196,7 @@ def test_failed_jjin_reported_after_ema21_recovery():
 
 
 # ── 찐반등 탐색 범위: last_start ~ EMA21 회복일 (#25, #27) ─────────────
-# 실패 조건은 '찐반등 저점 아래 종가'와 '5거래일 내 EMA21 미회복' 둘뿐이다.
+# 실패 조건은 '찐반등 저점 아래 종가'와 '3거래일 내 EMA21 미회복' 둘뿐이다.
 # 탐색 시작점을 조정 구간 전체의 최저 Low로 잡으면 찐반등 뒤의 장중 꼬리 하나가
 # 찐반등을 탐색 범위 밖으로 밀어낸다.
 
@@ -251,7 +251,7 @@ def test_breakout_jjin_on_recovery_day_is_detected():
 
 
 # ── 확인창 우선 (#28, A안) ─────────────────────────────────
-# 찐반등이 실패 규칙을 통과하는 동안 DAY3~7 확인창 안의 EMA21 재이탈은 새 조정이 아니다.
+# 찐반등이 실패 규칙을 통과하는 동안 DAY3~5 확인창 안의 EMA21 재이탈은 새 조정이 아니다.
 # 찐반등 02-19(저가 96.515) → 02-20 종가 113으로 EMA21(≈110.5) 회복 → 02-23 종가 108로 재이탈(EMA21≈110.3)
 _REC1    = [(105, 113)]
 _REBREAK = [(113, 108)]
@@ -290,22 +290,22 @@ def test_rebreak_then_close_below_jjin_low_fails_immediately():
 
 
 # 재이탈 후 EMA21(≈109~110) 아래, 찐반등 저점 위에서 횡보 — ADR 미달이라 새 찐반등 후보 없음
-_BELOW4 = [(108, 107), (107, 106), (106, 107), (107, 106)]     # 02-24 ~ 02-27 (02-26 = DAY7)
+_BELOW2 = [(108, 107), (107, 106)]     # 02-24(DAY5) ~ 02-25(DAY5 다음 거래일)
 
 
-def test_still_below_ema21_on_day_after_day7_starts_new_correction():
-    """DAY7(02-26)까지는 찐반등 유지, DAY7 다음 거래일(02-27)에도 EMA21 아래면 새 조정 DAY1 —
+def test_still_below_ema21_on_day_after_day5_starts_new_correction():
+    """DAY5(02-24)까지는 찐반등 유지, DAY5 다음 거래일(02-25)에도 EMA21 아래면 새 조정 DAY1 —
     이탈일은 실제로 종가가 EMA21 아래로 내려간 재이탈일(02-23)이다."""
     from strategy.next_leaders import detect_phase
     from strategy.rs_correction import _index_peak_date
-    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + _REBREAK + _BELOW4)
+    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + _REBREAK + _BELOW2)
 
-    day7 = get_market_status(df.iloc[:-1])
-    assert day7['state'] == 'early_signal'
-    assert day7['jjin_date'] == _T('2026-02-19')
-    assert day7['correction_start'] == _T('2026-02-10')
-    assert day7['rebreak_date'] == _T('2026-02-23')
-    assert get_phase_label(df.iloc[:-1], 2.0) == 'DAY7'
+    day5 = get_market_status(df.iloc[:-1])
+    assert day5['state'] == 'early_signal'
+    assert day5['jjin_date'] == _T('2026-02-19')
+    assert day5['correction_start'] == _T('2026-02-10')
+    assert day5['rebreak_date'] == _T('2026-02-23')
+    assert get_phase_label(df.iloc[:-1], 2.0) == 'DAY5'
 
     status = get_market_status(df)
     assert status['state'] == 'correction'
@@ -321,43 +321,41 @@ def test_still_below_ema21_on_day_after_day7_starts_new_correction():
 
 
 def test_rebreak_recover_rebreak_inside_window_starts_at_last_breakdown():
-    """확인창 안 재이탈(02-23) → 재회복(02-24 종가 111) → 다시 이탈(02-25) → DAY7 다음 날(02-27)에도
-    EMA21 아래면, 새 조정의 이탈일은 지금 이어지는 하락 구간의 시작일(02-25)이다."""
+    """돌파형 찐반등(02-19) → 재이탈(02-20) → 재회복(02-23 종가 113) → 다시 이탈(02-24) → DAY5 다음 날(02-25)에도
+    EMA21 아래면, 새 조정의 이탈일은 지금 이어지는 하락 구간의 시작일(02-24)이다."""
     from strategy.rs_correction import _index_peak_date
-    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + _REBREAK
-                + [(108, 111), (111, 107), (107, 106), (106, 105)])
+    df = _oc_df(_UP + _DOWN + [(97, 115), (115, 108), (108, 113), (113, 107), (107, 106)])
 
-    day7 = get_market_status(df.iloc[:-1])                     # 02-26 화면 판정은 그대로
-    assert (day7['state'], day7['jjin_date'], day7['rebreak_date']) == (
-        'early_signal', _T('2026-02-19'), _T('2026-02-25'))
+    day5 = get_market_status(df.iloc[:-1])                     # 02-24 화면 판정은 그대로
+    assert (day5['state'], day5['jjin_date'], day5['rebreak_date']) == (
+        'early_signal', _T('2026-02-19'), _T('2026-02-24'))
 
     status = get_market_status(df)
     assert status['state'] == 'correction'
-    assert status['correction_start'] == _T('2026-02-25')
-    assert _index_peak_date(df, status['correction_start']) == _T('2026-02-24')
+    assert status['correction_start'] == _T('2026-02-24')
+    assert _index_peak_date(df, status['correction_start']) == _T('2026-02-23')
 
 
 def test_bounce_inside_window_becomes_jjin_of_new_correction():
-    """재이탈(02-23) 뒤 확인창 안에서 나온 반등(02-25, +4.4%, EMA21 아래)은 DAY7 다음 날(02-27)에도
-    EMA21 아래면 새 조정(이탈일 02-23)의 찐반등 후보로 잡힌다 — 02-26까지의 화면은 그대로."""
+    """재이탈(02-23) 뒤 확인창 안에서 나온 반등(02-24, +4.4%, EMA21 아래)은 DAY5 다음 날(02-25)에도
+    EMA21 아래면 새 조정(이탈일 02-23)의 찐반등 후보로 잡힌다 — 02-24까지의 화면은 그대로."""
     from strategy.next_leaders import detect_phase
-    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + _REBREAK
-                + [(107, 103), (103, 107.5), (107.5, 107), (107, 106.5)])
+    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + [(113, 103), (103, 107.5), (107.5, 107)])
 
-    day7 = get_market_status(df.iloc[:-1])
-    assert (day7['state'], day7['jjin_date'], day7['rebreak_date']) == (
+    day5 = get_market_status(df.iloc[:-1])
+    assert (day5['state'], day5['jjin_date'], day5['rebreak_date']) == (
         'early_signal', _T('2026-02-19'), _T('2026-02-23'))
-    assert get_phase_label(df.iloc[:-1], 2.0) == 'DAY7'
+    assert get_phase_label(df.iloc[:-1], 2.0) == 'DAY5'
 
     status = get_market_status(df)
     assert status['state'] == 'early_signal'
     assert status['correction_start'] == _T('2026-02-23')
-    assert status['jjin_date'] == _T('2026-02-25')
+    assert status['jjin_date'] == _T('2026-02-24')
     assert status['rebreak_date'] is None
-    assert get_phase_label(df, 2.0) == 'DAY4'
+    assert get_phase_label(df, 2.0) == 'DAY3'
     phase = detect_phase(df, df.index[-1])
     assert (phase['label'], phase['jjinDate'], phase['peakDate']) == (
-        'DAY4', _T('2026-02-25'), _T('2026-02-20'))
+        'DAY3', _T('2026-02-24'), _T('2026-02-20'))
 
 
 def test_rebreak_then_recovery_returns_to_normal_flow():
@@ -371,23 +369,23 @@ def test_rebreak_then_recovery_returns_to_normal_flow():
     assert get_phase_label(df, 2.0) == 'DAY5'
 
 
-def test_rebreak_protection_ends_when_jjin_fails_unrecovered_at_day7_next():
-    """돌파형 찐반등(02-19) 다음 날 재이탈 → DAY3~7 내내 EMA21 아래(규칙 ① 실패가 02-27 확정) →
-    02-27 EMA21 위로 돌파. 실패한 찐반등은 재이탈을 덮지 못하므로 02-20이 이탈일이고,
-    02-27은 그 조정의 돌파형 찐반등이다."""
-    df = _oc_df(_UP + _DOWN + [(97, 115), (115, 108)] + _BELOW4 + [(106, 116)])
+def test_rebreak_protection_ends_when_jjin_fails_unrecovered_at_day5_next():
+    """돌파형 찐반등(02-19) 다음 날 재이탈 → DAY3~5 내내 EMA21 아래(규칙 ① 실패가 02-25 확정) →
+    02-25 EMA21 위로 돌파. 실패한 찐반등은 재이탈을 덮지 못하므로 02-20이 이탈일이고,
+    02-25는 그 조정의 돌파형 찐반등이다."""
+    df = _oc_df(_UP + _DOWN + [(97, 115), (115, 108)] + _BELOW2 + [(106, 116)])
     status = get_market_status(df)
     assert status['state'] == 'normal'
     assert status['correction_start'] == _T('2026-02-20')
-    assert status['jjin_date'] == _T('2026-02-27')
+    assert status['jjin_date'] == _T('2026-02-25')
     assert status['failed_jjin_date'] == _T('2026-02-19')
     assert get_phase_label(df, 2.0) == 'DAY2'
 
 
-@pytest.mark.parametrize('dup', ['2026-02-10', '2026-02-19', '2026-02-23', '2026-02-26', '2026-02-27'])
+@pytest.mark.parametrize('dup', ['2026-02-10', '2026-02-19', '2026-02-23', '2026-02-24', '2026-02-25'])
 def test_confirm_window_survives_duplicate_dates(dup):
-    """확인창 판정도 중복 날짜(이탈일·찐반등일·재이탈일·DAY7·그다음 날)에서 크래시하지 않는다."""
-    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + _REBREAK + _BELOW4)
+    """확인창 판정도 중복 날짜(이탈일·찐반등일·재이탈일·DAY5·그다음 날)에서 크래시하지 않는다."""
+    df = _oc_df(_UP + _DOWN + _B1 + _REC1 + _REBREAK + _BELOW2)
     df = pd.concat([df, df.loc[[_T(dup)]]]).sort_index()
     status = get_market_status(df)
     assert status['state'] in ('normal', 'correction', 'early_signal')
@@ -432,3 +430,26 @@ def test_detect_jjin_bounce_normalizes_unsorted_input():
     df = _correction_df()
     shuffled = df.iloc[::-1]
     assert detect_jjin_bounce(shuffled) == detect_jjin_bounce(df)
+
+
+# ── 매수 유효기간·확인창 3거래일 (2026-12-17, 이전 5거래일) ─────────────
+
+def test_unrecovered_jjin_waits_through_day5_then_fails_next_day():
+    """EMA21 미회복이면 DAY3·4·5까지 대기, DAY5 다음 거래일에 DAY1."""
+    bars = [(107, 104), (106, 103), (105, 102), (104, 101)]
+    labels = [get_phase_label(_oc_df(_UP + _DOWN + _B1 + bars[:n]), 2.0) for n in range(5)]
+    assert labels == ['DAY2', 'DAY3', 'DAY4', 'DAY5', 'DAY1']
+
+
+def test_recovered_jjin_becomes_normal_after_day5():
+    """EMA21을 회복했으면 DAY5 다음 거래일부터 Normal — DAY6·DAY7은 없다."""
+    bars = [(105, 113), (113, 115), (115, 117), (117, 119), (119, 121)]
+    labels = [get_phase_label(_oc_df(_UP + _DOWN + _B1 + bars[:n]), 2.0) for n in range(6)]
+    assert labels == ['DAY2', 'DAY3', 'DAY4', 'DAY5', 'Normal', 'Normal']
+
+
+def test_index_panel_covers_every_phase_label():
+    from ui.index_panel import PHASE_COLORS, PHASE_DESC
+    labels = ['DAY1', 'DAY2', 'DAY3', 'DAY4', 'DAY5', 'Normal']
+    assert list(PHASE_COLORS) == list(PHASE_DESC) == labels
+    assert [PHASE_DESC[f'DAY{n}'][:9] for n in (3, 4, 5)] == ['매수 유효 1일차', '매수 유효 2일차', '매수 유효 마지막']

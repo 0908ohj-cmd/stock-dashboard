@@ -3,7 +3,7 @@
 - 조정 중(DAY1): 지수가 빠지는 동안 '버틴 힘'. 덜 빠지고(하락국면 RS/ADR), 52주 고점 근처를 지키고,
   지수보다 먼저 저점을 찍은 종목이 찐반등 때 먼저 튄다. (거래량 우위·21EMA 위는 2026-11-09 검증에서
   역효과라 뺐다 — 아래 WEIGHTS 주석)
-- 찐반등 후(DAY2~7): 버틴 힘에 '찐반등일 이후 지수 대비 회복 속도'(상승국면 RS/ADR)를 크게 얹는다.
+- 찐반등 후(DAY2~5): 버틴 힘에 '찐반등일 이후 지수 대비 회복 속도'(상승국면 RS/ADR)를 크게 얹는다.
   버틴 종목 중에서도 먼저 치고 나가는 종목이 진짜 주도주다.
 - 상승 추세(Normal): 다음 21EMA 이탈 전까지 마지막 기산점·찐반등을 유지해 찐반등 후 공식을 그대로 쓴다.
   기산점·찐반등이 전혀 없을 때만 1주·1개월 RS와 10EMA 유지로 확인하는 주도주 점수(sector_strength)를 쓴다.
@@ -19,7 +19,7 @@ import pandas as pd
 from strategy import sector_strength as ss
 from strategy.indicators import calc_adr
 from strategy.phases import get_phase_label
-from strategy.market_status import get_market_status
+from strategy.market_status import CONFIRM_WINDOW, get_market_status
 from strategy.pivot_candle import PP_MIN_ADR     # 미만은 10EMA 탭 판정 대상이 아니라 급부상 종목에서도 제외 — 정의는 한 곳
 from strategy.rs_correction import _index_peak_date, _pre_adr, calc_correction_rs, is_valid_rs_range
 
@@ -86,7 +86,7 @@ def _snap(idf: pd.DataFrame, d) -> pd.Timestamp:
 def detect_phase(index_df: pd.DataFrame, asof, peak=None, jjin=None) -> dict:
     """지수 국면. peak·jjin을 주면 자동 기산점·찐반등일 대신 그 날짜를 쓴다 (추세추종 탭의 RS 구간 설정과 같은 역할).
 
-    - jjin 지정 → 찐반등 이후 국면으로 본다 (라벨은 찐반등 다음 날부터 DAY2…, 6거래일 넘으면 '+N일')
+    - jjin 지정 → 찐반등 이후 국면으로 본다 (라벨은 찐반등 다음 날부터 DAY2…, 확인창(DAY5)을 넘으면 '+N일')
     - peak만 지정 → 자동 국면이 상승 추세여도 그 날짜부터 '버틴 힘'을 계산한다
     - 수동 값 때문에 기산점이 찐반등일과 같거나 뒤가 되면 그 수동 값을 무시한다 (#29)
     'warning': 수동 값을 무시·조정했을 때 화면에 띄울 문구, 없으면 None
@@ -106,7 +106,7 @@ def detect_phase(index_df: pd.DataFrame, asof, peak=None, jjin=None) -> dict:
     if jjin is not None:
         jjin_d = _snap(idf, jjin)
         after = len(idf) - 1 - idf.index.get_loc(jjin_d)
-        mode, label = 'rebound', (f'DAY{after + 2}' if after <= 5 else f'+{after}일')
+        mode, label = 'rebound', (f'DAY{after + 2}' if after <= CONFIRM_WINDOW else f'+{after}일')
     if peak is not None:
         peak_d = _snap(idf, peak)
         if jjin is None and jjin_d is not None and jjin_d <= peak_d:

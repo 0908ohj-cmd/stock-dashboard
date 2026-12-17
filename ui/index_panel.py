@@ -2,7 +2,7 @@ import streamlit as st
 from data import live_index, store
 from strategy.indicators import calc_adr, calc_ema
 from strategy.phases import get_phase_label
-from strategy.market_status import get_market_status
+from strategy.market_status import CONFIRM_WINDOW, LAST_DAY, get_market_status
 
 
 def _pp_ok(df) -> bool:
@@ -22,18 +22,15 @@ INDEX_NAMES = ['KOSPI', 'KOSDAQ', 'NASDAQ']
 PHASE_COLORS = {
     'DAY1': '🔴',
     'DAY2': '🟡',
-    'DAY3': '🔵', 'DAY4': '🔵', 'DAY5': '🔵', 'DAY6': '🔵', 'DAY7': '🔵',
+    **{f'DAY{n}': '🔵' for n in range(3, LAST_DAY + 1)},
     'Normal': '⚪',
 }
 
 PHASE_DESC = {
     'DAY1': '조정 중 (지수 EMA21 아래)',
     'DAY2': '찐반등 감지 → 와치리스트 체크',
-    'DAY3': '매수 유효 1일차',
-    'DAY4': '매수 유효 2일차',
-    'DAY5': '매수 유효 3일차',
-    'DAY6': '매수 유효 4일차',
-    'DAY7': '매수 유효 마지막 (EMA21 미회복 시 DAY1 복귀)',
+    **{f'DAY{n + 2}': f'매수 유효 {n}일차' for n in range(1, CONFIRM_WINDOW)},
+    f'DAY{LAST_DAY}': '매수 유효 마지막 (EMA21 미회복 시 DAY1 복귀)',
     'Normal': '관망',
 }
 
@@ -88,7 +85,7 @@ def render_index_panel():
             icon  = PHASE_COLORS.get(phase, '⚪')
             desc  = PHASE_DESC.get(phase, '')
 
-            # Normal일 때 찐반등 여부로 세분화 — DAY2~7은 get_phase_label이 이미 처리
+            # Normal일 때 찐반등 여부로 세분화 — DAY2~5는 get_phase_label이 이미 처리
             if phase == 'Normal':
                 status = get_market_status(df)
                 if status.get('jjin_date'):

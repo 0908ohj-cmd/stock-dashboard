@@ -13,7 +13,7 @@ from data.fetcher import (
 from data import store
 from data.sector import get_sectors, get_display_sectors
 from data import leaderboard_store
-from strategy.market_status import get_market_status
+from strategy.market_status import CONFIRM_WINDOW, LAST_DAY, get_market_status
 from strategy.rs_correction import calc_correction_rs, _index_peak_date, clean_manual_rs_range, resolve_rs_range
 from strategy.indicators import calc_pct_from_52w_high
 from ui.intraday_overlay import intraday_overlay_chart
@@ -62,6 +62,7 @@ def _fetch_index_cached(name: str, ts: str = '') -> pd.DataFrame:
 
 @st.cache_data(ttl=1800)
 def _get_market_status_cached(market: str, ts: str = '') -> dict:
+    """지수 국면 — 확인창 DAY3~5. 판정 규칙을 바꾸면 이 설명도 고칠 것: 함수 소스가 바뀌어야 옛 캐시(30분)가 버려진다."""
     index_name = INDEX_FOR_MARKET.get(market, 'NASDAQ')
     index_df   = _fetch_index_cached(index_name, ts)
     return get_market_status(index_df) if not index_df.empty else {
@@ -289,7 +290,7 @@ function(p) {
 
 def _status_banner(status: dict, label: str, phase_label: str = 'Normal'):
     state = status['state']
-    _DAY_LABELS = ('DAY2', 'DAY3', 'DAY4', 'DAY5', 'DAY6', 'DAY7')
+    _DAY_LABELS = tuple(f'DAY{n}' for n in range(2, LAST_DAY + 1))
 
     if state == 'correction':
         cdate  = status['correction_start'].date() if status['correction_start'] else ''
@@ -303,7 +304,7 @@ def _status_banner(status: dict, label: str, phase_label: str = 'Normal'):
             parts.append(f"{failed.date()} 반등 실패")
         st.warning(f"🔴 **{label} 조정 중** ({' | '.join(parts)})")
     elif phase_label in _DAY_LABELS:
-        # DAY2~7: early_signal이든 찐반등 당일 EMA21 즉시 회복이든 동일하게 표시
+        # DAY2~5: early_signal이든 찐반등 당일 EMA21 즉시 회복이든 동일하게 표시
         vol_stars = '🔥' * status.get('jjin_stars', 0)
         jdate = status['jjin_date'].date() if status.get('jjin_date') else ''
         pdate = status.get('peak_date')
@@ -320,8 +321,8 @@ def _status_banner(status: dict, label: str, phase_label: str = 'Normal'):
         if rebreak is not None:
             # 확인창 안 재이탈은 새 조정이 아니다(#28) — 찐반등은 유지하되 주의만 알린다
             st.warning(f"⚠️ **EMA21 재이탈 주의** — {rebreak.date()} 종가가 EMA21 아래로 다시 내려갔습니다 "
-                       "(확인창 안이라 찐반등 유지 · DAY7 다음 날에도 EMA21 아래면 이날을 이탈일로 새 조정)")
-    else:  # Normal — DAY 윈도우(7일) 완전히 지난 후
+                       f"(확인창 안이라 찐반등 유지 · DAY{LAST_DAY} 다음 날에도 EMA21 아래면 이날을 이탈일로 새 조정)")
+    else:  # Normal — 확인창(DAY5)이 지난 후
         if status.get('correction_start') and not status.get('jjin_date'):
             cdate  = status['correction_start'].date()
             pdate  = status.get('peak_date')
@@ -349,7 +350,7 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
 
         # ① DAY 카운팅
         st.caption('DAY 카운팅 & 복귀 조건')
-        st.markdown("""
+        st.markdown(f"""
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">
   <div style="border:1px solid #e74c3c55;border-radius:8px;padding:12px 14px">
     <div style="font-weight:700;margin-bottom:6px">🔴 DAY1</div>
@@ -362,8 +363,8 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
     <div style="color:#f1c40f;font-size:0.82em;margin-top:8px">→ 주도섹터 탭 차기 주도주 확인</div>
   </div>
   <div style="border:1px solid #3498db55;border-radius:8px;padding:12px 14px">
-    <div style="font-weight:700;margin-bottom:6px">🔵 DAY3~7</div>
-    <div style="font-size:0.85em;line-height:1.6">찐반등 이후 1~5 거래일 동안 매수 유효</div>
+    <div style="font-weight:700;margin-bottom:6px">🔵 DAY3~{LAST_DAY}</div>
+    <div style="font-size:0.85em;line-height:1.6">찐반등 이후 1~{CONFIRM_WINDOW} 거래일 동안 매수 유효</div>
     <div style="color:#3498db;font-size:0.82em;margin-top:8px">→ 차기 주도주 순위 변화 확인</div>
   </div>
   <div style="border:1px solid #2ecc7155;border-radius:8px;padding:12px 14px">
@@ -380,7 +381,7 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
   <div style="border:1px solid #e67e2255;border-radius:8px;padding:10px 14px">
     <div style="font-weight:700;font-size:0.9em;margin-bottom:4px">↩ DAY1 복귀 ①</div>
-    <div style="font-size:0.82em;line-height:1.5;color:#e67e22">DAY7 이후 EMA21 미회복 시</div>
+    <div style="font-size:0.82em;line-height:1.5;color:#e67e22">DAY{LAST_DAY}까지 EMA21 미회복 시 (다음 거래일 확정)</div>
   </div>
   <div style="border:1px solid #e67e2255;border-radius:8px;padding:10px 14px">
     <div style="font-weight:700;font-size:0.9em;margin-bottom:4px">↩ DAY1 복귀 ②</div>
@@ -536,13 +537,13 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
     correction_start_str = str(cs.date()) if cs else None
     jjin_date_str        = str(jd.date()) if jd else None
 
-    # phase_label 계산 — state='normal'이어도 찐반등이 최근 5거래일 내면 DAY2~7 표시
+    # phase_label 계산 — state='normal'이어도 찐반등이 확인창(3거래일) 안이면 DAY2~5 표시
     _state = status['state']
     if _state == 'correction':
         _phase_label = 'DAY1'
     elif jd is not None and not _idx.empty:
         _days = trading_days_after(_idx, jd)
-        _phase_label = f'DAY{min(_days + 2, 7)}' if _days <= 5 else 'Normal'
+        _phase_label = f'DAY{_days + 2}' if _days <= CONFIRM_WINDOW else 'Normal'
     else:
         _phase_label = 'Normal'
 
