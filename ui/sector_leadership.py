@@ -624,7 +624,7 @@ def _phase_banner(m: Market, res: dict):
                 "덜 빠지고, 고점을 지키고, 먼저 저점을 찍은</b> 섹터·종목을 찾습니다 — 찐반등이 나오면 이들이 먼저 튑니다.")
     elif ph['mode'] == 'rebound':
         sj = ph['indexSinceJjin']
-        body = (f"<b>{_rebound_ball(ph['label'])} 찐반등 {ph['label']}{manual}</b> — 기산점 {_md(ph['peakDate'])} · 찐반등일 {_md(ph['jjinDate'])} 이후 {idx} <b>{_pct1(sj)}</b>.<br>"
+        body = (f"<b>{_rebound_ball(ph['label'])} 찐반등 ({ph['label']}{manual})</b> — 기산점 {_md(ph['peakDate'])} · 찐반등일 {_md(ph['jjinDate'])} 이후 {idx} <b>{_pct1(sj)}</b>.<br>"
                 "조정 중 버틴 종목 가운데 <b>찐반등 이후 지수보다 먼저 치고 나가는</b> 종목이 진짜 주도주입니다. "
                 "회복 속도에 가장 큰 비중을 둡니다.")
     elif _unconfirmed(ph):
@@ -650,7 +650,7 @@ def _phase_title(m: Market, ph: dict | None) -> str:
     """지수 현황 접기 제목 — 접어 둬도 국면이 보이게."""
     if ph is None:
         return '**📊 지수 현황**'
-    tag = {'correction': f"🔴 조정 중 ({ph['label']})", 'rebound': f"{_rebound_ball(ph['label'])} 찐반등 {ph['label']}"}.get(
+    tag = {'correction': f"🔴 조정 중 ({ph['label']})", 'rebound': f"{_rebound_ball(ph['label'])} 찐반등 ({ph['label']})"}.get(
         ph['mode'], '⚫ 정상 (찐반등 미확인)' if _unconfirmed(ph) else '🟢 상승 추세')
     return f"**📊 지수 현황 · {m.phase_index} {tag}{' · 수동 설정' if ph.get('manual') else ''}**"
 
