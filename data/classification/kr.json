@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-16T17:34:47+09:00",
+ "updatedAt": "2026-12-17T17:35:07+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -5382,6 +5382,30 @@
    "overrideReason": "",
    "history": []
   },
+  "129920": {
+   "companyName": "대성하이텍",
+   "primaryTheme": "INDUSTRIAL_MACHINERY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DEFENSE",
+    "SEMI_EQUIPMENT"
+   ],
+   "detail": "정밀가공 공작기계",
+   "businessSummary": "정밀부품, 스위스턴 자동선반, 컴팩트 머시닝센터를 생산하는 정밀기계 전문 기업이다. 업종은 특수 목적용 기계 제조업으로 표기된다.",
+   "confidence": "medium",
+   "why": "IRGO 기업 페이지가 업종을 특수 목적용 기계 제조업으로, 주요 제품을 정밀부품·스위스턴 자동선반·컴팩트 머시닝센터로 표기한다(공작기계 제품군이 중심). 제품별 매출 비중은 확인하지 못했다. 방산 부품 매출 확대와 반도체·디스플레이 가공 수요는 보조 테마로만 두었다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/129920/",
+    "https://bbn.kiwoom.com/rfCR12352"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-17T17:35:07+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "131970": {
    "companyName": "두산테스나",
    "primaryTheme": "SEMI_MEMORY",
@@ -6782,6 +6806,32 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:55:48+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "281740": {
+   "companyName": "레이크머티리얼즈",
+   "primaryTheme": "SEMI_MATERIALS_PARTS",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ENERGY_TRANSITION",
+    "SECONDARY_BATTERY",
+    "CONSTRUCTION_MATERIALS"
+   ],
+   "detail": "반도체 전구체 소재",
+   "businessSummary": "반도체·태양광·LED·석유화학용 유기금속 화학소재(고순도 전구체, TMA 등)를 제조하는 소재 전문 기업. 2025년 3분기 누적 기준 반도체 소재 매출 비중이 약 67.8%로 가장 크다.",
+   "confidence": "medium",
+   "why": "2024년 매출 비중은 반도체 소재 61.12%, 태양광 소재 23.67%, LED 5.58%, 석유화학 촉매 9.12%이고, 2025년 3분기 누적은 반도체 67.82%, 태양광 17.60%다. 이 수치는 분기보고서 표를 검색 결과로 확인한 것으로, 사업보고서 원문은 열지 못했다. 반도체 소재는 칩 제조가 아니라 전구체·화학소재이므로 SEMI_MATERIALS_PARTS로 분류. 태양광은 ENERGY_TRANSITION, 전고체 배터리 소재는 SECONDARY_BATTERY로 보조 태그.",
+   "evidenceUrls": [
+    "https://news.nate.com/view/20260709n29292",
+    "https://bongstocks.com/s/281740",
+    "https://m.irgo.co.kr/IR-COMP/281740/%EB%A0%88%EC%9D%B4%ED%81%AC%EB%A8%B8%ED%8B%B0%EB%A6%AC%EC%96%BC%EC%A6%88-IR-PAGE"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-17T17:35:03+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -8302,6 +8352,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:03:49+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "448900": {
+   "companyName": "한국피아이엠",
+   "primaryTheme": "AUTO_MOBILITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ROBOTICS"
+   ],
+   "detail": "자동차 MIM 부품",
+   "businessSummary": "금속사출성형(MIM)·원심주조·CNC 가공 기반의 자동차 부품 제조가 주력이며, 물류로봇·휴머노이드 로봇 감속기 소재를 신사업으로 개발 중이다.",
+   "confidence": "medium",
+   "why": "기사에서 MIM 기반 기어 제조를 본원사업으로 소개하고 자동차 부품을 주요 분야로 정리하는 자료가 있다. 다만 사업부문별 매출 비중은 DART 사업보고서로 확인하지 못했고, 제품 페이지(thevc.kr)는 403으로 열리지 않았다.",
+   "evidenceUrls": [
+    "https://view.asiae.co.kr/article/2025022816165273525"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-17T17:35:01+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
