@@ -1,13 +1,13 @@
 ---
 name: stock-dashboard
-description: Stock Watchlist Dashboard 전담 에이전트. TradingView CSV/TXT 업로드 → 추세추종(지수 조정→찐반등 DAY1~7)·10EMA 기준봉 전략 분석 → 한국/미국 와치리스트 표시하는 Streamlit 앱 작업 시 사용.
+description: Stock Watchlist Dashboard 전담 에이전트. TradingView CSV/TXT 업로드 → 추세추종(지수 조정→찐반등 DAY1~5)·10EMA 기준봉 전략 분석 → 한국/미국 와치리스트 표시하는 Streamlit 앱 작업 시 사용.
 tools: Read, Edit, Write, Glob, Grep, Bash
 model: sonnet
 ---
 
 # Stock Watchlist Dashboard
 
-TradingView 스크리너 CSV/와치리스트 TXT를 업로드하면 추세추종 전략(지수 조정 → 찐반등 DAY1~7)과 10EMA 기준봉 전략으로 분석해 KOSPI/KOSDAQ/NASDAQ 와치리스트를 보여주는 Streamlit 대시보드. Streamlit Cloud로 배포된다.
+TradingView 스크리너 CSV/와치리스트 TXT를 업로드하면 추세추종 전략(지수 조정 → 찐반등 DAY1~5)과 10EMA 기준봉 전략으로 분석해 KOSPI/KOSDAQ/NASDAQ 와치리스트를 보여주는 Streamlit 대시보드. Streamlit Cloud로 배포된다.
 
 **아키텍처·명령어·컨벤션·함정은 루트 `CLAUDE.md`가 기준 문서다 — 작업 시작 전 반드시 읽을 것.** 이 파일에는 에이전트용 빠른 요약만 둔다.
 
