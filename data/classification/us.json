@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-17T08:18:50+09:00",
+ "updatedAt": "2026-12-19T08:13:40+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -4211,6 +4211,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-19T08:15:24+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "GRAL": {
+   "companyName": "GRAIL, Inc.",
+   "primaryTheme": "BIOTECH_HEALTHCARE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "다중암 혈액 조기진단",
+   "businessSummary": "혈액 검사 한 번으로 여러 암을 동시에 조기 검출하는 다중암 조기진단(Galleri 검사)을 판매하는 상업 단계 헬스케어 회사다. 2025년 매출은 대부분 Galleri 검사에서 나왔다.",
+   "confidence": "high",
+   "why": "2025년 총매출 1억 4,720만달러 중 미국 Galleri 매출이 1억 3,680만달러(약 93%)다. 주력 제품이 진단 검사이므로 바이오·헬스케어로 분류한다. 보조 테마로 붙일 만한 사업 근거는 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://investors.grail.com/news-releases/news-release-details/grail-reports-fourth-quarter-and-full-year-2025-financial",
+    "https://grail.com/press-releases/grail-reports-fourth-quarter-and-full-year-2025-financial-results/",
+    "https://www.biospace.com/press-releases/grail-reports-second-quarter-2026-financial-results"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-19T08:13:40+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
