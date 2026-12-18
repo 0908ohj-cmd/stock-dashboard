@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-17T17:35:07+09:00",
+ "updatedAt": "2026-12-18T17:35:01+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -1594,6 +1594,29 @@
      "overrideReason": ""
     }
    ]
+  },
+  "012330": {
+   "companyName": "현대모비스",
+   "primaryTheme": "AUTO_MOBILITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "자동차 부품·모듈",
+   "businessSummary": "현대차·기아 등 완성차 고객에게 모듈·부품(샤시·안전·전장·전동화 등)을 공급하는 자동차 부품 기업이며, 모듈 및 핵심부품 매출이 전체의 약 78%, A/S용 부품이 약 22%다.",
+   "confidence": "high",
+   "why": "매출의 약 78%가 모듈·핵심 부품(샤시, 콕핏, 전면부 모듈 등)이고 약 22%가 A/S용 부품이다(MarkLines FY2025 기준). 2025년 매출 611천억 원 중 모듈·핵심부품이 주축이며, 완성차 부품 사업이므로 자동차·부품 테마로 분류한다. 전동화·전장도 자동차 부품 범주 안에 있다.",
+   "evidenceUrls": [
+    "https://www.marklines.com/en/top500/hyundai-mobis",
+    "https://www.marklines.com/en/top500/s500_229",
+    "https://quartr.com/events/hyundai-mobis-012330-q4-2025_FRbUeWE2",
+    "https://autotechinsight.spglobal.com/news/5286374/hyundai-mobis-reports-68-year-over-year-increase-in-2025-revenue-to-424-billion"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-18T17:34:47+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "012860": {
    "companyName": "모베이스전자",
@@ -5060,6 +5083,30 @@
    "overrideReason": "",
    "history": []
   },
+  "115440": {
+   "companyName": "우리넷",
+   "primaryTheme": "TELECOM_NETWORK",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DISPLAY"
+   ],
+   "detail": "광전송 통신장비",
+   "businessSummary": "광전송장비(MSPP)·액세스 게이트웨이·패킷 전송망 장비와 LTE 라우터를 국내 통신사에 공급하는 전송사업이 주력이며, OLED 소재사업도 영위한다.",
+   "confidence": "medium",
+   "why": "사업보고서 요약과 IR 자료에서 주요 매출이 전송장비 판매에서 나오고 고객은 국내 통신사업자라고 확인됨. 다만 전송 대 OLED 소재의 정확한 매출 비중과 고객사별 비중은 찾지 못했고, 검색된 KIND 사업보고서가 모회사(우리로) 문서일 가능성도 있어 DART 원문 확인이 필요함.",
+   "evidenceUrls": [
+    "https://kind.krx.co.kr/external/2026/03/23/001990/20260323008309/11011.htm",
+    "https://m.irgo.co.kr/IR-COMP/115440/%EC%9A%B0%EB%A6%AC%EB%84%B7-IR-PAGE",
+    "https://stock.pstatic.net/stock-research/company/57/20260325_company_276859000.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-18T17:35:01+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "115500": {
    "companyName": "케이씨에스",
    "primaryTheme": "SOFTWARE_AI_PLATFORM",
@@ -5739,6 +5786,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:05:14+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "160190": {
+   "companyName": "하이젠알앤엠",
+   "primaryTheme": "INDUSTRIAL_MACHINERY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ROBOTICS",
+    "AUTO_MOBILITY"
+   ],
+   "detail": "범용모터·서보모터",
+   "businessSummary": "범용모터(펌프·팬·컴프레서 등 산업설비용)가 매출의 대부분을 차지하고, 서보모터·협동로봇용 저전압 모터·로봇 액추에이터·전기차 구동모듈을 함께 제조한다. 2024년 범용모터 매출 비중은 약 79.4%다.",
+   "confidence": "medium",
+   "why": "알파스퀘어 기업 보고서(2025.05.29)에 2024년 매출의 약 79.4%가 범용모터에서 나왔다고 나와 주력은 산업용 전동기(일반기계 부품)다. 로봇 액추에이터·서보와 전기차 구동모듈은 보조 사업으로 보았다. 사업보고서 원문의 매출 구성표는 확인하지 못해 신뢰도를 medium으로 두었다.",
+   "evidenceUrls": [
+    "https://file.alphasquare.co.kr/media/pdfs/company-report/20250529174457371_5_ko.pdf",
+    "https://m.irgo.co.kr/IR-COMP/160190/하이젠알앤엠-IR-PAGE",
+    "https://m.irgo.co.kr/IR-COMP/160190/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-18T17:34:48+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
