@@ -86,6 +86,10 @@ st.set_page_config(
     initial_sidebar_state='expanded',
 )
 
+# 입장 비밀번호 — 통과 전엔 아래 화면(백업 복원·분류 편집 등 GitHub 커밋 경로 포함)을 그리지 않는다
+from ui.auth import require_password  # noqa: E402
+require_password()
+
 # AgGrid 첫 탭 레이아웃 버그 방지 — 세션 최초 1회만 재실행
 if 'grid_initialized' not in st.session_state:
     st.session_state['grid_initialized'] = True
