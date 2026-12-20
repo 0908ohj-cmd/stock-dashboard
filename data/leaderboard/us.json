@@ -1,7 +1,7 @@
 {
   "market": "US",
-  "synced_at": "2026-12-20T07:05:04",
-  "source_updated_at": "2026-12-20T07:04:47",
+  "synced_at": "2026-12-21T07:02:25",
+  "source_updated_at": "2026-12-21T07:02:08",
   "count": 20,
   "items": [
     {
@@ -43,7 +43,7 @@
       "perf_12m": 112.4,
       "dist_from_52w_high": 0.0,
       "avg_dollar_vol": 334124906,
-      "theme": "AI 보안 플랫폼",
+      "theme": "클라우드 AI 보안",
       "sector": "소프트웨어"
     },
     {
