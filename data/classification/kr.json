@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-18T17:35:01+09:00",
+ "updatedAt": "2026-12-21T17:35:00+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -7438,6 +7438,30 @@
    "overrideReason": "",
    "history": []
   },
+  "340450": {
+   "companyName": "지씨지놈",
+   "primaryTheme": "MEDICAL_DEVICE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "유전체 진단 검사",
+   "businessSummary": "유전체 분석 기반 임상검사 기업으로, 비침습 산전검사 G-NIPT, 다중암 조기 스크리닝 아이캔서치, 암·희귀질환 패널 등 300종 이상 검사 서비스를 제공한다. 췌장암 검사의 미국 상업화도 추진 중이다.",
+   "confidence": "medium",
+   "why": "주력 매출은 산전·암·검진·희귀질환 등 유전체 진단 검사 서비스에서 나오며, 진단이 본업이라 의료기기·진단 테마로 봤다. 사업부문별 매출 비중은 DART 사업보고서에서 확인하지 못했고, 매출의 약 80%가 녹십자의료재단을 통한 유통 채널이라는 보도만 확인했다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/340450/%EC%A7%80%EC%94%A8%EC%A7%80%EB%86%88-IR-PAGE",
+    "https://dailypharm.com/user/news/334931",
+    "https://stock.pstatic.net/stock-research/company/74/20260527_company_870655000.pdf",
+    "https://www.mt.co.kr/thebio/2025/05/23/2025052315140063332",
+    "https://alphasquare.co.kr/home/stock-summary?code=340450"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-21T17:34:52+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "345290": {
    "companyName": "영광와이케이엠씨",
    "primaryTheme": "SEMI_MATERIALS_PARTS",
@@ -7662,6 +7686,26 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T20:16:56+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "358570": {
+   "companyName": "지아이이노베이션",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "면역항암 신약",
+   "businessSummary": "면역항암제와 알레르기 치료제를 자체 GI-SMART 플랫폼(이중융합 단백질 기술)으로 개발하는 바이오 기업. 수익은 전임상·초기 임상 단계 기술이전과 마일스톤 수령에서 나온다.",
+   "confidence": "high",
+   "why": "공식 IR 기업 프로필(m.irgo.co.kr)에 업종은 '자연과학 및 공학 연구개발업', 주요 제품은 '면역항암제 및 알레르기 치료제'로 명시돼 있다. 파이프라인(GI102, GI101/GI101A, GI108 등)도 모두 임상 단계 신약이다. 다만 IR 페이지에 사업부문별 매출 비중은 없고, 매출은 기술이전 마일스톤 중심이라 매출 비중 근거는 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://m.irgo.co.kr/IR-COMP/358570/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-21T17:35:00+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -8684,6 +8728,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T20:14:45+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "468530": {
+   "companyName": "프로티나",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_PLATFORM",
+    "MEDICAL_DEVICE"
+   ],
+   "detail": "단백질 빅데이터 신약",
+   "businessSummary": "단백질-단백질 상호작용(PPI) 분석 기술을 바탕으로 한 단백질 빅데이터 기업으로, 장비·소모품 판매와 용역을 하며 신약 후보물질 발굴과 바이오마커 개발을 진행한다.",
+   "confidence": "medium",
+   "why": "검색 결과 기준 핵심 사업은 PPI 분석 플랫폼 기반의 신약 후보물질 발굴과 바이오마커 개발이다. 제품별 매출 비중은 검색으로 확인하지 못해 DART 사업보고서 확인이 필요하다.",
+   "evidenceUrls": [
+    "https://www.morningstar.com.au/investments/security/XKRX/468530",
+    "https://kr.investing.com/equities/proteina",
+    "https://dailypharm.com/user/news/4085"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-21T17:34:52+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
