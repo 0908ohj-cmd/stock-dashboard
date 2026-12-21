@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-19T08:13:40+09:00",
+ "updatedAt": "2026-12-22T08:14:10+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -933,6 +933,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:55:22+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ARQQ": {
+   "companyName": "Arqit Quantum Inc.",
+   "primaryTheme": "CYBERSECURITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "양자내성 암호화",
+   "businessSummary": "양자내성 암호(post-quantum) 소프트웨어 기업으로, 기업의 암호 체계를 분석·위험도 평가하는 Encryption Intelligence와 소프트웨어 기반 대칭키 합의로 키를 생성하는 SKP·NetworkSecure 보호 제품을 판매한다. 2026 회계연도 매출은 약 99만 달러 수준으로 아직 작다.",
+   "confidence": "medium",
+   "why": "FY2026 20-F 검색 결과 요약 기준으로 회사의 제품 전부가 암호화·암호 위험 분석·키 관리 소프트웨어이며, 위성 기반 사업은 전면에서 빠졌다. 데이터 보호는 사이버보안 테마에 해당한다. 20-F 원문 전체를 열어 사업 세그먼트를 확인하지는 않아 신뢰도는 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/0001859690/000110465926138101/arqq-20260930x20f.htm",
+    "https://www.sec.gov/Archives/edgar/data/1859690/000110465925119500/arqq-20250930x20f.htm",
+    "https://quantumcomputingreport.com/arqit-quantum-inc-reports-select-preliminary-fy-2026-financial-results-annual-revenue-tops-975k-nato-contract-win-and-cash-position-reaches-51m/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-22T08:14:10+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
