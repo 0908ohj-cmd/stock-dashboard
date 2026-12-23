@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-22T08:14:10+09:00",
+ "updatedAt": "2026-12-24T08:13:48+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -7763,6 +7763,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:50:47+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "RETO": {
+   "companyName": "ReTo Eco-Solutions, Inc.",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "환경복원·친환경 건축자재",
+   "businessSummary": "중국 내 생태복원·고형폐기물 처리와, 철광미분(iron tailings)으로 골재·벽돌·보도블록·타일 같은 친환경 건축자재를 만드는 회사다. 도시 생태보호 시공·설계와 IoT 기술 서비스도 한다.",
+   "confidence": "medium",
+   "why": "주력은 생태복원·폐기물 처리와 철광미분 건축자재 제조로, 제시된 테마 목록에 맞는 항목이 없어 '위 테마에 해당하지 않는 사업'인 CONSUMER_OTHER로 분류했다. 출처마다 사업 설명이 달라 매출 세그먼트 비중은 확인하지 못했고, 확인한 가장 최근 보고서는 FY2023 20-F다.",
+   "evidenceUrls": [
+    "https://sec.gov/Archives/edgar/data/0001687277/000121390024043803/ea0205638-20f_retoecosolu.htm",
+    "https://stockanalysis.com/stocks/reto/company/",
+    "https://www.fool.com/quote/nasdaq/reto/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-24T08:13:48+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
