@@ -1,7 +1,7 @@
 {
   "market": "US",
-  "synced_at": "2026-12-27T07:01:18",
-  "source_updated_at": "2026-12-27T07:01:05",
+  "synced_at": "2026-12-28T07:04:30",
+  "source_updated_at": "2026-12-28T07:04:16",
   "count": 20,
   "items": [
     {
@@ -22,7 +22,7 @@
       "perf_12m": 134.4,
       "dist_from_52w_high": 0.0,
       "avg_dollar_vol": 421042902,
-      "theme": "AI 엔드포인트 보안",
+      "theme": "AI 사이버보안",
       "sector": "소프트웨어"
     },
     {
@@ -277,7 +277,7 @@
       "perf_12m": 34.4,
       "dist_from_52w_high": -2.5,
       "avg_dollar_vol": 164651315,
-      "theme": "AI 에이전트 보안",
+      "theme": "AI 에이전트 신원 보안",
       "sector": "소프트웨어"
     },
     {
@@ -341,7 +341,7 @@
       "perf_12m": 116.5,
       "dist_from_52w_high": -6.9,
       "avg_dollar_vol": 453778043,
-      "theme": "조리가전 혁신",
+      "theme": "AI 스마트홈 가전",
       "sector": "가전"
     },
     {
@@ -362,7 +362,7 @@
       "perf_12m": 50.5,
       "dist_from_52w_high": -2.6,
       "avg_dollar_vol": 232999065,
-      "theme": "글로벌 럭셔리 의류",
+      "theme": "라이프스타일 브랜드 턴어라운드",
       "sector": "의류·신발 유통"
     },
     {
