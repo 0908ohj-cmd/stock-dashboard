@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v1",
- "updatedAt": "2026-12-24T08:13:48+09:00",
+ "updatedAt": "2026-12-29T08:13:36+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -1353,6 +1353,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-08T15:48:32+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "BBNX": {
+   "companyName": "Beta Bionics, Inc.",
+   "primaryTheme": "BIOTECH_HEALTHCARE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "인슐린 펌프·당뇨 의료기기",
+   "businessSummary": "1형 당뇨 환자용 인슐린 자동 투여 시스템 iLet bionic pancreas를 개발·판매하는 의료기기 회사. 인슐린과 글루카곤을 자동으로 투여하며 Dexcom G6·G7 CGM과 연동된다.",
+   "confidence": "high",
+   "why": "주력 제품은 FDA 허가를 받은 당뇨 치료 의료기기(iLet)이며 2024년 매출 약 6,510만 달러 대부분이 이 제품에서 나온다. 의료기기는 바이오·헬스케어 테마에 해당한다. 2025년 10-K 표지에서 BBNX가 Nasdaq Global Market에 상장된 Beta Bionics로 확인됐다. 다만 10-K 본문은 열지 않았고 사업 내용은 S-1/A와 2차 요약으로 확인했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1674632/000119312525013987/d880651ds1a.htm",
+    "https://qz.com/beta-bionics-inc-bbnx-reports-earnings-1851772327",
+    "https://www.sec.gov/Archives/edgar/data/1674632/000167463224000001/RegCFAR12312023FINAL.pdf",
+    "https://investors.betabionics.com/static-files/c97927e1-e744-4561-98ed-6afb8f4c8c88",
+    "https://massive.com/quote/bbnx/ipo",
+    "https://stockanalysis.com/stocks/bbnx/company"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-29T08:13:36+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -9062,6 +9087,28 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v1",
    "reviewedAt": "2026-11-24T08:20:00+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "SXTC": {
+   "companyName": "China SXT Pharmaceuticals, Inc.",
+   "primaryTheme": "BIOTECH_HEALTHCARE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "중의약 제약",
+   "businessSummary": "중국 장쑤성 타이저우에 본사를 둔 제약사로, 중의약 한약재 제제(TCMP)의 연구·개발·제조·판매를 한다. 주력 제품은 처방용 한약 제제이며 VIE 구조로 중국 내 사업을 운영한다.",
+   "confidence": "medium",
+   "why": "사업의 본체가 처방 중의약 제제 제조·판매이므로 바이오·헬스케어로 분류했다. 검색 결과의 20-F 사업 설명과 회사 정보 페이지에서 확인했으나 원문 문서는 열지 않았고, 최신 연도 보고서 기준 매출 세그먼트는 확인하지 못했다. 주가 데이터가 여러 시점으로 엇갈려 현재 상장 상태는 따로 확인이 필요하다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/sxtc/company",
+    "https://www.sec.gov/Archives/edgar/data/1723980/000121390022039838/f20f2022_chinasxtphar.htm",
+    "https://www.sec.gov/Archives/edgar/data/1723980/000121390021042555/f20f2021_chinasxtpharmaceuti.htm"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v1",
+   "reviewedAt": "2026-12-29T08:13:33+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
