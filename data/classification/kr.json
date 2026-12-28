@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v1",
- "updatedAt": "2026-12-22T17:35:30+09:00",
+ "updatedAt": "2026-12-28T17:35:44+09:00",
  "records": {
   "000500": {
    "companyName": "가온전선",
@@ -1536,6 +1536,30 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:53:59+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "012030": {
+   "companyName": "DB Inc. (디비인크, 구 동부CNI)",
+   "primaryTheme": "UNCLASSIFIED",
+   "suggestedTheme": "UNCLASSIFIED",
+   "secondaryThemes": [],
+   "detail": "IT서비스·상사 복합",
+   "businessSummary": "1977년 설립된 코스피 상장사로, 기업용 IT 시스템 개발·운영을 주요 사업으로 내세우며 상사(무역)·브랜드·컨설팅 사업을 함께 영위하는 것으로 확인된다. 사업부문별 매출 비중은 확인하지 못했다.",
+   "confidence": "low",
+   "why": "회사 소개 자료는 IT 시스템 개발·운영을 주요 서비스로 적고, 2019년 증권 리포트와 FY24 리포트는 IT서비스·상사(무역)·브랜드·컨설팅을 함께 언급한다. 그러나 부문별 매출 비중을 확인하지 못해 주력 테마를 정할 근거가 부족하다. 2025년 사업보고서(DART)의 '사업의 내용'과 '매출 실적'을 확인하면 SOFTWARE_AI_PLATFORM 또는 기타 테마로 옮길 수 있다.",
+   "evidenceUrls": [
+    "https://www.incruit.com/company/1681175466",
+    "https://file.alphasquare.co.kr/media/pdfs/company-report/메리츠20190516DB.pdf",
+    "https://financialfilings.com/companies/db-inc/"
+   ],
+   "gateReasons": [
+    "신뢰도 low"
+   ],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-28T17:35:15+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -5429,6 +5453,33 @@
    "overrideReason": "",
    "history": []
   },
+  "127120": {
+   "companyName": "제이에스링크",
+   "primaryTheme": "BIO_PHARMA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "CONSTRUCTION_MATERIALS",
+    "MEDICAL_DEVICE"
+   ],
+   "detail": "유전체 분석·희토류 영구자석",
+   "businessSummary": "유전체 분석 서비스가 매출의 대부분을 차지하고, 희토류 영구자석 제조는 공장 건설과 시생산 단계로 아직 매출이 없다. 2026년 1~9월 연결 매출 135억원 중 134억원이 유전체 분석에서 나왔다.",
+   "confidence": "medium",
+   "why": "2026년 1~9월 연결 매출 135억원 중 134억원이 유전체 분석 사업에서 나왔고 영구자석 부문 매출은 0원이다(필드뉴스 보도 기준). 회사 설명도 유전체 기반 생명공학으로 시작했으므로 주력은 BIO_PHARMA, 영구자석은 신사업 보조 태그로 둔다. DART 사업보고서 원문은 확인하지 못했다.",
+   "evidenceUrls": [
+    "http://www.fieldnews.kr/news/articleView.html?idxno=33355",
+    "http://www.fieldnews.kr/news/articleView.html?idxno=33247",
+    "https://bongstocks.com/s/127120",
+    "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%EB%A7%81%ED%81%AC",
+    "https://www.fnnews.com/news/202505151752018770"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-28T17:35:23+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "129920": {
    "companyName": "대성하이텍",
    "primaryTheme": "INDUSTRIAL_MACHINERY",
@@ -6959,6 +7010,29 @@
    "overrideReason": "",
    "history": []
   },
+  "289080": {
+   "companyName": "SV인베스트먼트",
+   "primaryTheme": "FINANCE",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "벤처캐피탈 투자·펀드 운용",
+   "businessSummary": "중소·벤처기업 투자와 사모투자펀드(투자조합) 결성·운용이 주력인 코스닥 상장 벤처캐피탈. 수익은 조합 관리보수·성과보수와 투자 운용 손익이 중심이다.",
+   "confidence": "medium",
+   "why": "투자 회사이며 수익이 펀드 관리보수·성과보수와 운용투자수익에서 나온다는 점이 여러 출처에서 일치한다. 다만 DART 사업보고서의 부문별 매출 비중은 직접 확인하지 못해 medium으로 둔다. 보유 종목(세미파이브 등)은 투자 대상일 뿐 사업이 아니므로 반도체 테마로 보지 않았다.",
+   "evidenceUrls": [
+    "https://www.morningstar.com.au/investments/security/XKRX/289080/summary",
+    "https://dealsite.co.kr/articles/137961",
+    "https://www.topdaily.kr/articles/91066",
+    "https://newstomato.com/ReadNews.aspx?no=1304959"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-28T17:35:29+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "290550": {
    "companyName": "디케이티(DK Tech Co., Ltd.)",
    "primaryTheme": "ELECTRONIC_COMPONENTS",
@@ -7109,6 +7183,29 @@
     }
    ]
   },
+  "294570": {
+   "companyName": "쿠콘",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "FINANCE"
+   ],
+   "detail": "금융 데이터 API 플랫폼",
+   "businessSummary": "금융·공공·의료 등의 데이터를 수집·표준화해 API로 제공하는 데이터 인프라 사업자이며, 페이먼트 서비스도 함께 운영한다. 2025년 매출은 데이터 서비스 49.1%, 페이먼트 서비스 50.9%로 구성된다.",
+   "confidence": "medium",
+   "why": "매출의 절반인 데이터 서비스(API 상품 300여 종, 국내외 2,000여 기관 연계)가 IT 데이터 플랫폼 사업이고 SaaS 전환을 내세운다. 페이먼트가 51%로 비슷하게 커서 FINANCE를 보조 테마로 둔다. 세그먼트 비중은 웹 검색 요약에서 확인했고 사업보고서 원문은 열어 보지 못했다.",
+   "evidenceUrls": [
+    "https://stock.pstatic.net/stock-research/company/74/20260407_company_151357000.pdf",
+    "https://www.newswire.co.kr/newsRead.php?no=1029666"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-28T17:35:11+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "295310": {
    "companyName": "에이치브이엠(주)",
    "primaryTheme": "SPACE_AEROSPACE",
@@ -7155,6 +7252,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T16:07:03+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "304100": {
+   "companyName": "솔트룩스",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 소프트웨어 플랫폼",
+   "businessSummary": "자체 대규모언어모델 '루시아'와 빅데이터 스위트, AI 스위트, 그래프 DB 등 AI 소프트웨어·플랫폼을 공공·금융·기업에 용역·라이선스 형태로 공급한다. 2026년에는 온톨로지 기술과 루시아를 결합한 산업 AI 플랫폼을 추진 중이다.",
+   "confidence": "medium",
+   "why": "회사 설명과 여러 보도에서 주력이 AI 소프트웨어·플랫폼(루시아 LLM, 빅데이터·AI 스위트)으로 일관되게 나온다. 제품군별 매출은 빅데이터 스위트 약 52%, AI 스위트 약 26%로 집계되지만 이는 제3자 집계 자료이고 '기타'(약 15%)에 투자수익이 섞여 있다. DART 사업보고서의 부문별 매출은 직접 확인하지 못했다. 2026년 2분기 자회사 다이퀘스트 매출이 약 47%로 보도됐는데 그 사업 내용은 확인되지 않았다.",
+   "evidenceUrls": [
+    "https://alphasquare.co.kr/home/stock-summary?code=304100",
+    "https://www.ddaily.co.kr/page/view/2026051510334867241",
+    "https://news.mtn.co.kr/news-detail/2026051209402959958",
+    "https://www.ddaily.co.kr/page/view/2026081417300185319"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-28T17:35:44+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -8044,6 +8164,32 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "kr-v1",
    "reviewedAt": "2026-11-08T15:59:18+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "394800": {
+   "companyName": "주식회사 쓰리빌리언",
+   "primaryTheme": "MEDICAL_DEVICE",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "BIO_PHARMA",
+    "SOFTWARE_AI_PLATFORM"
+   ],
+   "detail": "희귀질환 유전체 진단",
+   "businessSummary": "AI 기반 생물정보학으로 희귀유전질환을 유전체 검사로 진단하는 서비스가 주력이며, 축적한 환자 유전체 데이터로 신약 후보물질도 발굴한다.",
+   "confidence": "medium",
+   "why": "2026년 1분기 Full Service(유전체 기반 희귀질환 진단) 매출이 전체의 84.66%로 보고돼 진단 서비스가 매출의 대부분이다(AI 생성 증권 리포트 기준, DART 사업보고서 미확인). 신약 발굴은 파이프라인 단계이고 AI 해석 SaaS 'GEBRA'는 보조 매출이라 보조 테마로 뒀다.",
+   "evidenceUrls": [
+    "https://stock.pstatic.net/stock-research/company/74/20260529_company_680551000.pdf",
+    "https://thevc.kr/3billion",
+    "https://medigatenews.com/news/2095178553",
+    "https://www.morningstar.com.au/investments/security/XKRX/394800"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "kr-v1",
+   "reviewedAt": "2026-12-28T17:35:07+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
