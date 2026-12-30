@@ -477,7 +477,7 @@ def _strong_of(m: Market, res: dict) -> tuple:
 _STRONG_BADGE = {'strong': 'sl-A', 'turning': 'sl-A', 'resting': 'sl-C', 'weak': 'sl-C'}
 _STRONG_ORDER = {'strong': 3, 'turning': 2, 'resting': 1, 'weak': 0}     # 상태 칸 정렬 값
 _STOCK_SCOPE = {'KR_KOSPI': '코스피', 'KR_KOSDAQ': '코스닥', 'US': '나스닥 탭'}
-_STRONG_TOP = 20          # 섹터·종목 표 모두 기본 20개, 토글로 전체
+_STRONG_TOP = 20          # 현재 주도주 표 기본 20개, 토글로 전체 (섹터 표는 늘 전부 — 2026-12-31 사용자 결정)
 
 
 _RET_KEYS = ('w1', 'm1', 'm3')
@@ -520,10 +520,9 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
     if not rows:
         st.caption('순위를 낼 섹터가 없습니다 (3종목 이상, 기준일 시세가 있는 종목만 셉니다).')
         return
-    show_all = st.toggle(f'전체 섹터 보기({len(rows)}개)', key=f'{m.key}_strong_all') if len(rows) > _STRONG_TOP else True
-    ranks = _ranks(rows)       # 15개만 보여줄 때도 전체 섹터 중 순위
+    ranks = _ranks(rows)
     body = []
-    for i, s in enumerate(rows if show_all else rows[:_STRONG_TOP], 1):
+    for i, s in enumerate(rows, 1):
         # 미장은 티커로 — 회사 정식명은 길어서 표가 늘어진다. round(...) + 0.0은 '-0%' 방지
         nm = (lambda t: t) if m.key == 'US' else (lambda t: _stock_name(t, names, records))
         who = ', '.join(f'{_esc(nm(r["ticker"]))} {_signed(round(r["w1"]) + 0.0, "%", 0)}' for r in s['top'])
@@ -1370,8 +1369,7 @@ def render_sector_leadership_tab(market_key: str = 'US'):
                 "**① 섹터 고르기** — 상태가 **강함**이고 **1주·1개월 순위가 모두 높은** 섹터를 찾습니다. 지금 시장의 돈이 도는 테마입니다.  \n"
                 "**② 종목 추리기** — 현재 주도주에서 **상위 3개 섹터 종목만**을 켜거나 '섹터 · 테마' 열의 **▼ 필터**로 섹터를 골라 본 뒤, "
                 '차트가 좋은 종목을 관심 목록에 둡니다.  \n'
-                '**③ 매수 기다리기** — 여기서 바로 사지 않습니다. **10EMA 탭(PP)의 진입 규칙**이 나올 때 손절을 정하고 들어갑니다.  \n'
-                '**순위로 흐름 읽기** — 1주 순위가 1개월 순위보다 높으면 최근 힘이 붙는 중, 1개월은 높은데 1주가 낮으면 쉬어 가는 중입니다.',
+                '**③ 매수 기다리기** — 여기서 바로 사지 않습니다. **10EMA 탭(PP)의 진입 규칙**이 나올 때 손절을 정하고 들어갑니다.',
                 icon='💡')
         st.warning('**주의**  \n'
                    '1\\) **이미 오른** 섹터·종목의 순위입니다. 앞으로 더 오른다는 뜻이 아니며 매수 신호가 아닙니다.  \n'

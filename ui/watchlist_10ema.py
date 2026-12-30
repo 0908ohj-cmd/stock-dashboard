@@ -126,30 +126,20 @@ def _build_10ema_rows(tickers_tuple: tuple, market: str, schema_ver: int = _ROW_
     return rows
 
 
-_ROW_H, _ROW_H_OFF = 28, 44      # 보통 행 / 종목명 아래에 '추세추종 탭에 없음'이 붙는 행
-
-_ROW_HEIGHT_JS = JsCode(f"""
-function(p) {{ return p.data && p.data['추세추종 탭'] === '없음' ? {_ROW_H_OFF} : {_ROW_H}; }}
-""")
-
-# 행 높이가 둘이라 줄 높이를 행에 맞춰 글자를 세로 가운데에 둔다 (flex로 하면 긴 글자의 말줄임이 사라진다)
-_CELL_MIDDLE = JsCode(f"""
-function(p) {{ return {{lineHeight: (p.data && p.data['추세추종 탭'] === '없음' ? {_ROW_H_OFF - 2} : {_ROW_H - 2}) + 'px'}}; }}
-""")
-
-# 종목명 아래 표시 — 주도섹터 탭의 .sl-off와 같은 모양 (2026-12-31 사용자 요청, 열로 두지 않는다)
+# 종목명 옆 (추세추종 탭에 없음) — 열로 두지 않고 한 줄로 (2026-12-31 사용자 요청). 이름이 길면 이름만 말줄임
 _NAME_CELL = JsCode("""
 class NameCell {
     init(p) {
         this.gui = document.createElement('div');
-        const name = document.createElement('div');
+        this.gui.style.cssText = 'display:flex;gap:5px;overflow:hidden';
+        const name = document.createElement('span');
         name.textContent = p.value || '';
+        name.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
         this.gui.appendChild(name);
         if (p.data && p.data['추세추종 탭'] === '없음') {
-            this.gui.style.cssText = 'line-height:1.3;padding-top:6px';
-            const off = document.createElement('div');
-            off.textContent = '추세추종 탭에 없음';
-            off.style.cssText = 'font-size:.7rem;color:#b45309';
+            const off = document.createElement('span');
+            off.textContent = '(추세추종 탭에 없음)';
+            off.style.cssText = 'font-size:.7rem;color:#b45309;white-space:nowrap;flex-shrink:0';
             this.gui.appendChild(off);
         }
     }
@@ -329,7 +319,7 @@ def render_10ema_tab(market: str, label: str):
         st.markdown(
             '| 컬럼 | 설명 | 기준 |\n'
             '|------|------|------|\n'
-            '| 종목명 아래 표시 | "추세추종 탭에 없음" = 추세추종 탭 목록에 없는 종목 | |\n'
+            '| 종목명 옆 표시 | "(추세추종 탭에 없음)" = 추세추종 탭 목록에 없는 종목 | |\n'
             '| 기준봉일 | 기준봉 발생 날짜 | |\n'
             '| 타점 | 케이스1 = 10EMA, 케이스2 = 기준봉 고가(ORH 매수 진입가) | |\n'
             '| 현재→타점% | 현재가 대비 타점까지 남은 거리 (음수 = 타점 아래 = 진입 가능) | −5% 이내 |\n'
@@ -426,32 +416,30 @@ def render_10ema_tab(market: str, label: str):
         price_fmt = "value == null ? '' : '$' + value.toFixed(2)"
 
     gb = GridOptionsBuilder.from_dataframe(display_df)
-    gb.configure_default_column(sortable=True, resizable=True, filter=True, floatingFilter=True, flex=1,
-                                cellStyle=_CELL_MIDDLE)
+    gb.configure_default_column(sortable=True, resizable=True, filter=True, floatingFilter=True, flex=1)
     # 리더보드 배지 — 티커와 함께 왼쪽 고정(안 하면 고정 컬럼 뒤로 밀린다)
     gb.configure_column('👑', headerName='👑', headerTooltip='리더보드 편입 종목',
                         sortable=True, filter=False, floatingFilter=False,
                         resizable=False, suppressSizeToFit=True, pinned='left', flex=0,
                         width=44, minWidth=40, maxWidth=52)
-    gb.configure_column('티커 | 종목명', filter='agTextColumnFilter', pinned='left', minWidth=170, flex=2,
+    gb.configure_column('티커 | 종목명', filter='agTextColumnFilter', pinned='left', minWidth=255, flex=2,
                        cellRenderer=_NAME_CELL)
     if SHOW_HOT:
         gb.configure_column('🔥 섹터', filter='agTextColumnFilter', minWidth=130, flex=1,
                             headerTooltip='지금 또는 최근 6주 안에 🔥 급부상했던 섹터 소속 — 괄호는 🔥 시작일. 주도섹터 탭 🔥 급부상 섹터와 같은 계산')
-    gb.configure_column('추세추종 탭', hide=True)     # 종목명 아래 표시(_NAME_CELL)와 행 높이가 읽는 값
+    gb.configure_column('추세추종 탭', hide=True)     # 종목명 옆 표시(_NAME_CELL)가 읽는 값
     gb.configure_column('상태',  filter='agSetColumnFilter', minWidth=120, flex=1)
     gb.configure_column('섹터', filter='agSetColumnFilter', minWidth=110, flex=1)
     gb.configure_column('테마', filter='agSetColumnFilter', minWidth=110, flex=1)
     gb.configure_column('Close', filter='agNumberColumnFilter', type=['numericColumn'], valueFormatter=price_fmt, flex=1)
     gb.configure_column('등락%', filter='agNumberColumnFilter', type=['numericColumn'], flex=1)
     gb.configure_column('타점',  filter='agNumberColumnFilter', type=['numericColumn'], valueFormatter=price_fmt, flex=1)
-    gb.configure_column('기준봉일', filter='agTextColumnFilter', flex=1)
+    gb.configure_column('기준봉일', filter='agTextColumnFilter', minWidth=100, flex=1)
     for col in ['현재→타점%', '이전상승%', '횡보일수', 'ADR%']:
         gb.configure_column(col, filter='agNumberColumnFilter', type=['numericColumn'], flex=1)
-    gb.configure_grid_options(rowHeight=_ROW_H, getRowHeight=_ROW_HEIGHT_JS, localeText=KO_LOCALE)
+    gb.configure_grid_options(rowHeight=28, localeText=KO_LOCALE)
 
-    n_off = int((display_df['추세추종 탭'] == '없음').sum())
-    grid_height = 72 + (len(display_df) - n_off) * _ROW_H + n_off * _ROW_H_OFF
+    grid_height = 72 + len(display_df) * 28
 
     AgGrid(
         display_df,
