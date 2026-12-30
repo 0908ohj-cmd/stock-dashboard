@@ -8,9 +8,13 @@ Streamlit 무의존.
 import numpy as np
 import pandas as pd
 
+from strategy.sector_strength import adr20_pct
+
 MIN_N = 3               # 이보다 적은 테마는 순위에서 뺀다 (next_leaders.MIN_SECTOR_N과 같은 뜻)
 W1, M1, M3 = 5, 21, 63  # 1주·1개월·3개월 (거래일)
 TV_SHORT, TV_BASE = 5, 60
+TOP_SECTORS = 10        # 지금 강한 종목은 이 순위 안의 '강함' 섹터에서만 고른다
+HIGH_N = 252            # 52주
 _SKIP = {None, '', 'UNCLASSIFIED', 'HOLDING_OTHER', 'CONSUMER_OTHER'}   # 묶음에 뜻이 없는 테마
 
 STATES = {
@@ -41,6 +45,9 @@ def stock_row(ticker: str, df: pd.DataFrame, asof) -> dict | None:
     return {
         'ticker': ticker, 'w1': ret(W1), 'm1': ret(M1), 'm3': ret(M3),
         'above21': bool(c.iloc[-1] > c.ewm(span=21, adjust=False).mean().iloc[-1]),
+        'gap10': float(c.iloc[-1] / c.ewm(span=10, adjust=False).mean().iloc[-1] - 1) * 100,
+        'offHigh': float(c.iloc[-1] / d['High'].astype(float).iloc[-HIGH_N:].max() - 1) * 100,
+        'adr': adr20_pct(d),
         'tvNow': float(tv.iloc[-TV_SHORT:].mean()),
         'tvBase': float(base.mean()) if len(base) >= TV_BASE // 2 else None,
     }
@@ -77,3 +84,22 @@ def strong_sectors(bars: dict, theme_of: dict, asof, min_n: int = MIN_N) -> list
     for s, a, b in zip(out, pct('w1'), pct('m1')):
         s['score'] = float(a + b) / 2
     return sorted(out, key=lambda s: (-s['score'], -s['w1']))
+
+
+def strong_stocks(bars: dict, theme_of: dict, asof, sectors: list, top_sectors: int = TOP_SECTORS) -> list:
+    """지금 강한 종목(강한 순) — 상위 top_sectors위 안의 '강함' 섹터 종목 중 1주·1개월 모두 오른 것.
+
+    점수는 섹터와 같은 방식(1주·1개월 등락률 백분위 평균)이되 bars 전체 종목 사이의 백분위다.
+    """
+    rows = [r for r in (stock_row(t, df, asof) for t, df in bars.items()) if r]
+    if not rows:
+        return []
+    pct = lambda k: pd.Series([r[k] for r in rows]).rank(pct=True) * 100
+    rank = {s['theme']: i for i, s in enumerate(sectors, 1) if i <= top_sectors and s['state'] == 'strong'}
+    out = []
+    for r, a, b in zip(rows, pct('w1'), pct('m1')):
+        th = theme_of.get(r['ticker'])
+        if th in rank and state_of(r['w1'], r['m1']) == 'strong':
+            out.append({**r, 'theme': th, 'sectorRank': rank[th], 'score': float(a + b) / 2,
+                        'tvRatio': r['tvNow'] / r['tvBase'] if r['tvBase'] else None})
+    return sorted(out, key=lambda r: (-r['score'], -r['w1']))
