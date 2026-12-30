@@ -51,19 +51,21 @@ class Market:
 MARKETS = {
     # US 유니버스 = 고정 210종목 + 추세추종 탭 목록(us.tickers) — 추세추종 탭에 종목이 들어오면 자동 편입
     # (2026-11-19 사용자 결정. KR은 원래 와치리스트 목록 그대로라 같은 규칙)
-    'US': Market('US', '나스닥 기술·혁신 210종목 + 추세추종 목록', ('NASDAQ',), 'indices', ('us.tickers',),
+    'US': Market('US', '나스닥 기술·혁신 210종목 + 추세추종 목록', ('NASDAQ',), 'indices',
+                 ('us.tickers', 'us_sector_extra.tickers'),
                  1_000_000, None, '$M', 1e6, 'NASDAQ'),
     'KR_KOSPI': Market('KR_KOSPI', '코스피 와치리스트', ('KOSPI',), 'indices',
-                       ('kospi.tickers', 'kospi_10ema.tickers'), None, 5e9, '억원', 1e8, 'KOSPI'),
+                       ('kospi.tickers', 'kospi_10ema.tickers', 'kospi_sector.tickers'), None, 5e9, '억원', 1e8, 'KOSPI'),
     'KR_KOSDAQ': Market('KR_KOSDAQ', '코스닥 와치리스트', ('KOSDAQ',), 'indices',
-                        ('kosdaq.tickers', 'kosdaq_10ema.tickers'), None, 5e9, '억원', 1e8, 'KOSDAQ'),
+                        ('kosdaq.tickers', 'kosdaq_10ema.tickers', 'kosdaq_sector.tickers'), None, 5e9, '억원', 1e8, 'KOSDAQ'),
 }
 
 
 # ── 데이터 ───────────────────────────────────────────────
 
 def _universe(m: Market) -> list:
-    """[(ticker, legacySector or '')]. US는 고정 210종목 + 추세추종 목록, KR은 현재 와치리스트 + 10EMA 목록.
+    """[(ticker, legacySector or '')]. US는 고정 210종목 + 추세추종 목록, KR은 현재 와치리스트 + 10EMA 목록 + 섹터 보강 목록(*_sector).
+    US도 섹터 보강 목록(us_sector_extra)을 더한다.
     지수 심볼·벤치마크 ETF(QQQ·IWM)는 뺀다."""
     out = []
     if m.key == 'US':
@@ -180,7 +182,7 @@ def _compute(market_key: str, asof: str, data_key: tuple, peak: str = '', jjin: 
 
 # 🔥 급부상(주도섹터 탭 상자 + 10EMA 탭 '🔥 섹터' 열) — 2026-12-31 사용자 결정으로 숨김. True면 두 곳 모두 되살아난다
 SHOW_HOT = False
-SCORE_VERSION = 2026_12_31_2 # next_leaders·strong_sectors 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
+SCORE_VERSION = 2026_12_31_3 # next_leaders·strong_sectors 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
 
 
 def hot_history(market_key: str) -> tuple[dict, dict]:
@@ -449,34 +451,27 @@ def _adr_min(market_key: str) -> float:
     return 4.0 if market_key == 'US' else 2.0
 
 
-def _strong_markets(market_key: str) -> tuple:
-    """💪 현재 주도섹터에 넣을 시장 — 국장은 테마가 두 시장에 걸쳐 있어(태양광은 거의 코스피, 보안은 거의 코스닥) 합쳐 본다."""
-    return ('US',) if market_key == 'US' else ('KR_KOSPI', 'KR_KOSDAQ')
-
-
 @st.cache_data(ttl=1800, show_spinner=False)
-def _strong(market_key: str, asof: str, data_keys: tuple) -> tuple:
-    """💪 현재 주도 (섹터 목록, 종목 목록) — 스냅샷만 읽는다. data_keys: 넣은 시장들의 _data_key(캐시 무효화용)."""
-    bars = {}
-    for mk in _strong_markets(market_key):
-        m, data = MARKETS[mk], store.load_snapshot(mk).get('data', {})
-        for t, _ in _universe(m):
-            if t not in data or t in bars:
-                continue
-            df = store._records_to_df(data[t])
-            d = df[df.index <= pd.Timestamp(asof)].tail(20)
-            if len(d) >= 10 and float(((d['High'] - d['Low']) / d['Close']).mean() * 100) < _adr_min(mk):
-                continue
-            bars[t] = df
+def _strong(market_key: str, asof: str, data_key: tuple) -> tuple:
+    """💪 현재 주도 (섹터 목록, 종목 목록, 표본 부족 섹터) — 스냅샷만 읽는다. data_key: _data_key(캐시 무효화용).
+    섹터도 종목도 이 탭 시장 것만 — 차기 주도와 같은 기준 (2026-12-31 사용자 결정, 처음엔 섹터만 두 시장을 합쳤다)."""
+    bars, data = {}, store.load_snapshot(market_key).get('data', {})
+    for t, _ in _universe(MARKETS[market_key]):
+        if t not in data:
+            continue
+        df = store._records_to_df(data[t])
+        d = df[df.index <= pd.Timestamp(asof)].tail(20)
+        if len(d) >= 10 and float(((d['High'] - d['Low']) / d['Close']).mean() * 100) < _adr_min(market_key):
+            continue
+        bars[t] = df
     themes = cls.primary_map(market_key, list(bars))
     sectors = strong_sectors.strong_sectors(bars, themes, asof)
-    # 섹터는 두 시장 통합, 종목은 이 탭 시장 것만 — 순위도 같은 시장 종목끼리 (2026-12-31 사용자 결정)
-    own = {t for t, _ in _universe(MARKETS[market_key])}
-    return sectors, strong_sectors.strong_stocks({t: d for t, d in bars.items() if t in own}, themes, asof, sectors)
+    return (sectors, strong_sectors.strong_stocks(bars, themes, asof, sectors),
+            strong_sectors.thin_sectors(bars, themes, asof))
 
 
 def _strong_of(m: Market, res: dict) -> tuple:
-    return _strong(m.key, res['asof'], tuple(_data_key(MARKETS[k]) for k in _strong_markets(m.key)))
+    return _strong(m.key, res['asof'], _data_key(m))
 
 
 _STRONG_BADGE = {'strong': 'sl-A', 'turning': 'sl-A', 'resting': 'sl-C', 'weak': 'sl-C'}
@@ -521,7 +516,7 @@ def _strong_legend() -> str:
 
 def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
     """💪 현재 주도섹터 표 — 1주·1개월 등락률 중앙값 순."""
-    rows, _ = _strong_of(m, res)
+    rows, _, thin = _strong_of(m, res)
     if not rows:
         st.caption('순위를 낼 섹터가 없습니다 (3종목 이상, 기준일 시세가 있는 종목만 셉니다).')
         return
@@ -544,7 +539,9 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
             + f'<td>{up}</td>'
             f'<td>{ab}</td>'
             f'<td class="hb-num">{tv}</td><td style="font-size:.84rem">{who}</td></tr>')
-    scope = '' if m.key == 'US' else '<b>집계 대상</b> : 코스피·코스닥 통합 (두 탭 동일)'
+    scope = f'<b>집계 대상</b> : {_STOCK_SCOPE[m.key]} 등록 종목 (3종목 이상인 섹터만 순위 산출)'
+    thin_txt = ('<b>표본 부족으로 순위 제외</b> : '
+                + ', '.join(f'{_esc(labels.get(th, th))}({n})' for th, n in thin)) if thin else ''
     sort_table(
         '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
         + _colgroup([5, 14, 10, 8, 8, 8, 10, 10, 8, 19])
@@ -556,6 +553,7 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
                 '<b>등락률</b> : 섹터 내 종목의 중앙값 (개별 종목 급등락의 영향 최소화)',
                 f'<b>등락률 아래 순위</b> : 전체 {len(rows)}개 섹터 중 해당 기간 상승률 순위',
                 '<b>거래대금</b> : 최근 5일 평균 ÷ 직전 60일 평균 (1배 초과 시 평소보다 거래 증가)',
+                thin_txt,
                 '<b>상태 구분</b> : 1주 · 1개월 등락 방향 기준', extra=_strong_legend())
         + '</div>',
         [RANK, TEXT, ordered('강한 순', '약한 순'), NUM, NUM, NUM, NUM, NUM, NUM, NONE], key=f'{m.key}_tbl_strong')
@@ -563,24 +561,37 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
 
 def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
     """💪 현재 주도주 표 — 등록 종목 전체를 1주·1개월 등락률이 높은 순으로."""
-    _, rows = _strong_of(m, res)
+    sectors, rows, _ = _strong_of(m, res)
     if not rows:
         st.caption('순위를 낼 종목이 없습니다 (기준일 시세가 있는 종목만 셉니다).')
         return
-    show_all = (st.toggle(f'전체 {len(rows)}개 종목 보기', key=f'{m.key}_strong_stocks_all')
-                if len(rows) > _STRONG_TOP else True)
-    ranks = _ranks(rows)       # 20개만 보여줄 때도 전체 종목 중 순위
+    ranks = _ranks(rows)       # 20개만 보여주거나 토글로 걸러도 전체 종목 중 순위
+    in_trend = _trend_tickers(m)
+    top3 = {s['theme'] for s in sectors[:3]}
+    bar = st.container(horizontal=True, gap='medium')
+    only_top = bar.toggle('상위 3개 섹터 종목만', key=f'{m.key}_strong_only_top', width='content')
+    only_trend = bar.toggle('추세추종 탭 종목만', key=f'{m.key}_strong_only_trend', width='content')
+    picked = [(j, r) for j, r in enumerate(rows)
+              if (not only_top or r['theme'] in top3) and (not only_trend or r['ticker'] in in_trend)]
+    show_all = (bar.toggle(f'전체 {len(picked)}개 종목 보기', key=f'{m.key}_strong_stocks_all', width='content')
+                if len(picked) > _STRONG_TOP else True)
+    if not picked:
+        st.caption('조건에 맞는 종목이 없습니다.')
+        return
     body = []
-    for i, r in enumerate(rows if show_all else rows[:_STRONG_TOP], 1):
+    for i, (j, r) in enumerate(picked if show_all else picked[:_STRONG_TOP], 1):
         t = r['ticker']
+        title = _stock_title(t, _stock_name(t, names, records))
+        if t not in in_trend:
+            title += '<div class="sl-off">추세추종 탭에 없음</div>'
         detail = (records.get(t) or {}).get('detail', '')
         tv = '—' if r['tvRatio'] is None else f'{r["tvRatio"]:.1f}배'
         adr = '—' if r['adr'] is None else f'{r["adr"]:.1f}%'
         body.append(
-            f'<tr><td class="rk">{i}</td><td>{_stock_title(t, _stock_name(t, names, records))}</td>'
+            f'<tr><td class="rk">{i}</td><td>{title}</td>'
             f'<td data-v="{_esc(labels.get(r["theme"], r["theme"]))}">{_esc(labels.get(r["theme"], r["theme"]))} <span class="two" style="display:inline">'
             f'{"" if r["sectorRank"] is None else str(r["sectorRank"]) + "위"}</span><div class="two">{_esc(detail)}</div></td>'
-            + ''.join(_td_ret(r[k], ranks[k][i - 1]) for k in _RET_KEYS)
+            + ''.join(_td_ret(r[k], ranks[k][j]) for k in _RET_KEYS)
             + ''.join(f'<td class="hb-num">{_signed(r[k], "%")}</td>' for k in ('offHigh', 'gap10'))
             + f'<td class="hb-num">{adr}</td><td class="hb-num">{tv}</td></tr>')
     sort_table(
@@ -591,7 +602,7 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         + ''.join(body) + '</tbody></table>'
         + _note(f'<b>집계 대상</b> : {_STOCK_SCOPE[m.key]} 등록 종목 전체 (ADR {_adr_min(m.key):.0f}% 미만 제외)',
                 '<b>순위 기준</b> : 1주 · 1개월 등락률 순위를 50%씩 반영',
-                '<b>섹터 옆 순위</b> : 현재 주도섹터 표의 섹터 순위' + ('' if m.key == 'US' else ' (코스피·코스닥 통합)'),
+                '<b>섹터 옆 순위</b> : 현재 주도섹터 표의 섹터 순위',
                 f'<b>등락률 아래 순위</b> : 전체 {len(rows)}개 종목 중 해당 기간 상승률 순위',
                 '<b>10EMA 이격</b> : 현재가가 10EMA에서 떨어진 정도 (클수록 단기 과열)',
                 '<b>유의 사항</b> : 최근 등락률 기준 순위로, 매수 신호가 아님')
@@ -1357,7 +1368,7 @@ def render_sector_leadership_tab(market_key: str = 'US'):
                     unsafe_allow_html=True)
         st.info('**사용 방법**  \n'
                 "**① 섹터 고르기** — 상태가 **강함**이고 **1주·1개월 순위가 모두 높은** 섹터를 찾습니다. 지금 시장의 돈이 도는 테마입니다.  \n"
-                "**② 종목 추리기** — 현재 주도주에서 **전체 보기**를 켜고 '섹터 · 테마' 열의 **▼ 필터**로 그 섹터만 모아 본 뒤, "
+                "**② 종목 추리기** — 현재 주도주에서 **상위 3개 섹터 종목만**을 켜거나 '섹터 · 테마' 열의 **▼ 필터**로 섹터를 골라 본 뒤, "
                 '차트가 좋은 종목을 관심 목록에 둡니다.  \n'
                 '**③ 매수 기다리기** — 여기서 바로 사지 않습니다. **추세추종 탭(찐반등)·10EMA 탭(PP)의 진입 규칙**이 나올 때 손절을 정하고 들어갑니다.  \n'
                 '**순위로 흐름 읽기** — 1주 순위가 1개월 순위보다 높으면 최근 힘이 붙는 중, 1개월은 높은데 1주가 낮으면 쉬어 가는 중입니다.',

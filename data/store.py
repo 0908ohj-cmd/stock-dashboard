@@ -570,10 +570,11 @@ def build_market_snapshot(market: str, tickers: list, fetch_fn=None,
 # 앱 사이드바 🔄 데이터 재수집이 같은 목록을 쓰도록 정의는 여기 한 곳에 둔다.
 SAVED_DIR = pathlib.Path(__file__).parent / 'saved'
 SNAPSHOT_TICKER_FILES = {
-    'KR_KOSPI':  ['kospi.tickers',  'kospi_10ema.tickers'],
-    'KR_KOSDAQ': ['kosdaq.tickers', 'kosdaq_10ema.tickers'],
+    'KR_KOSPI':  ['kospi.tickers',  'kospi_10ema.tickers', 'kospi_sector.tickers'],
+    'KR_KOSDAQ': ['kosdaq.tickers', 'kosdaq_10ema.tickers', 'kosdaq_sector.tickers'],
+    # kospi_sector·kosdaq_sector·us_sector_extra = 섹터 표본을 늘리려고 고른 종목 (2026-12-31, 손으로 관리)
     # us_sector.tickers = 주도섹터 유니버스 210종목 + 벤치마크 QQQ·IWM (data/universe/us_innovation_210.json)
-    'US':        ['us.tickers',     'us_10ema.tickers', 'us_sector.tickers'],
+    'US':        ['us.tickers',     'us_10ema.tickers', 'us_sector.tickers', 'us_sector_extra.tickers'],
 }
 
 

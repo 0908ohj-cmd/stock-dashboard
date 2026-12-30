@@ -153,6 +153,22 @@ def get_us_universe() -> list:
     return sorted(tickers)
 
 
+_SECTOR_EXTRA = {'KR_KOSPI': 'kospi_sector.tickers', 'KR_KOSDAQ': 'kosdaq_sector.tickers',
+                 'US': 'us_sector_extra.tickers'}
+
+
+def _sector_extra(key: str) -> list:
+    """섹터 표본을 늘리려고 넣은 종목(_SECTOR_EXTRA) — 10EMA 탭도 함께 훑는다 (2026-12-31 사용자 결정).
+    10ema 파일은 주간 배치가 통째로 다시 만들어서 따로 둔다. 배치가 아직 시세를 안 받은 종목은 뺀다 —
+    넣으면 종목마다 실시간 다운로드로 빠진다."""
+    from data.store import load_snapshot
+    path = _SAVED_DIR / _SECTOR_EXTRA[key]
+    if not path.exists():
+        return []
+    have = load_snapshot(key).get('data') or {}
+    return [t.strip() for t in path.read_text(encoding='utf-8').splitlines() if t.strip() in have]
+
+
 @st.cache_data(ttl=86400)
 def get_kr_10ema_universe(market: str) -> list:
     """국장 10EMA 고변동성 성장주 유니버스.
@@ -165,7 +181,7 @@ def get_kr_10ema_universe(market: str) -> list:
     if path.exists():
         tickers = [t for t in path.read_text(encoding='utf-8').splitlines() if t.strip()]
         if tickers:
-            return tickers
+            return list(dict.fromkeys(tickers + _sector_extra('KR_KOSDAQ' if 'KOSDAQ' in market else 'KR_KOSPI')))
 
     # 파일 없으면 기존 유니버스 fallback
     return get_kr_universe(market)
@@ -182,7 +198,7 @@ def get_us_10ema_universe() -> list:
     if path.exists():
         tickers = [t for t in path.read_text(encoding='utf-8').splitlines() if t.strip()]
         if tickers:
-            return tickers
+            return list(dict.fromkeys(tickers + _sector_extra('US')))
 
     # 파일 없으면 즉석 빌드 (배치 미실행 환경 대응)
     try:

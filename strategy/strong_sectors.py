@@ -85,6 +85,16 @@ def strong_sectors(bars: dict, theme_of: dict, asof, min_n: int = MIN_N) -> list
     return sorted(out, key=lambda s: (-s['score'], -s['w1']))
 
 
+def thin_sectors(bars: dict, theme_of: dict, asof, min_n: int = MIN_N) -> list:
+    """종목이 모자라 순위에서 빠진 테마 [(테마, 종목 수)] — 많은 순. 순위 표 아래 안내용."""
+    n: dict = {}
+    for t, df in bars.items():
+        th = theme_of.get(t)
+        if th not in _SKIP and stock_row(t, df, asof):
+            n[th] = n.get(th, 0) + 1
+    return sorted(((th, k) for th, k in n.items() if k < min_n), key=lambda x: (-x[1], x[0]))
+
+
 def strong_stocks(bars: dict, theme_of: dict, asof, sectors: list) -> list:
     """현재 주도주 — bars의 모든 종목을 강한 순으로 (걸러내지 않는다, 화면이 상위만 먼저 보여준다).
 

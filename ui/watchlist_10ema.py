@@ -11,7 +11,7 @@ from data import leaderboard_store
 from data import classification as cls
 from strategy.pivot_candle import find_pivot_candle, classify_case, pp_prefilter, setup_sort_key
 from ui import tv_export
-from ui.sector_leadership import SHOW_HOT, hot_badge, hot_history
+from ui.sector_leadership import MARKETS, SHOW_HOT, _trend_tickers, hot_badge, hot_history
 from ui.watchlist import _snapshot_ts      # 스냅샷 fetched_at — 추세추종 탭과 같은 캐시 키 출처
 
 # 정렬: 케이스1 → 케이스2 → 이탈류 → 없음
@@ -296,6 +296,7 @@ def render_10ema_tab(market: str, label: str):
         st.markdown(
             '| 컬럼 | 설명 | 기준 |\n'
             '|------|------|------|\n'
+            '| 추세추종 탭 | 추세추종 탭 목록에 있는 종목인지 (있음 / 없음) | |\n'
             '| 기준봉일 | 기준봉 발생 날짜 | |\n'
             '| 타점 | 케이스1 = 10EMA, 케이스2 = 기준봉 고가(ORH 매수 진입가) | |\n'
             '| 현재→타점% | 현재가 대비 타점까지 남은 거리 (음수 = 타점 아래 = 진입 가능) | −5% 이내 |\n'
@@ -361,6 +362,8 @@ def render_10ema_tab(market: str, label: str):
         except Exception:
             hot, theme_of, hot_labels = {}, {}, {}
 
+    in_trend = _trend_tickers(MARKETS[market])
+
     def _hot(t):
         th = theme_of.get(t)
         return hot_badge(hot[th], hot_labels.get(th, th)) if th in hot else ''
@@ -370,6 +373,7 @@ def render_10ema_tab(market: str, label: str):
         '👑': '👑' if r['Ticker'] in crown else '',
         '티커 | 종목명':  f"{r['Ticker']} | {r['종목명']}",
         **({'🔥 섹터': _hot(r['Ticker'])} if SHOW_HOT else {}),
+        '추세추종 탭':    '있음' if r['Ticker'] in in_trend else '없음',
         '상태':           STATE_BADGE.get(r['상태'], r['상태']),
         '섹터':           r['섹터'],
         '테마':           r['테마'],
@@ -399,6 +403,8 @@ def render_10ema_tab(market: str, label: str):
     if SHOW_HOT:
         gb.configure_column('🔥 섹터', filter='agTextColumnFilter', minWidth=130, flex=1,
                             headerTooltip='지금 또는 최근 6주 안에 🔥 급부상했던 섹터 소속 — 괄호는 🔥 시작일. 주도섹터 탭 🔥 급부상 섹터와 같은 계산')
+    gb.configure_column('추세추종 탭', filter='agTextColumnFilter', minWidth=90, flex=1,
+                        headerTooltip='추세추종 탭 목록에 있는 종목인지')
     gb.configure_column('상태',  filter='agSetColumnFilter', minWidth=120, flex=1)
     gb.configure_column('섹터', filter='agSetColumnFilter', minWidth=110, flex=1)
     gb.configure_column('테마', filter='agSetColumnFilter', minWidth=110, flex=1)

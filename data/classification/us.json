@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v2",
- "updatedAt": "2026-12-30T18:31:19+09:00",
+ "updatedAt": "2026-12-31T01:18:20+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -154,6 +154,52 @@
      "overrideReason": ""
     }
    ]
+  },
+  "ACHR": {
+   "companyName": "Archer Aviation Inc.",
+   "primaryTheme": "ELECTRIC_AVIATION",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DEFENSE_UNMANNED"
+   ],
+   "detail": "eVTOL·도심항공 모빌리티",
+   "businessSummary": "미국 eVTOL 개발사로, 5인승 전기수직이착륙기 Midnight으로 도심 항공택시 서비스(Archer UAM)와 항공기 판매(Archer Direct)를 준비한다. 최근에는 Mission Critical Composites 인수와 Overair 인력·특허를 바탕으로 방산 사업도 넓히고 있다.",
+   "confidence": "high",
+   "why": "Midnight 비행시험, LA28 공식 에어택시 선정, Hawthorne 공항 매입과 주식 발행, Boeing 자회사 지분 거래 등 최근 주가를 움직인 재료가 모두 eVTOL 사업이다. 방산은 Mission Critical Composites 인수로 보유한 새 사업이라 보조 테마로 뒀다.",
+   "evidenceUrls": [
+    "https://en.wikipedia.org/wiki/Archer_Aviation",
+    "https://www.nasdaq.com/articles/why-archer-aviation-stock-falling-today"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:12:44+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ACLS": {
+   "companyName": "Axcelis Technologies, Inc.",
+   "primaryTheme": "SEMI_EQUIPMENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "반도체 장비·이온주입",
+   "businessSummary": "매사추세츠 비벌리에 본사를 둔 반도체 이온주입 장비 제조사로, Purion 계열 이온 임플란터와 장비 사후관리(CS&I) 서비스를 판매한다. 2025년 매출의 98.2%가 이온주입 사업에서 나왔다.",
+   "confidence": "high",
+   "why": "회사 10-K에 따르면 2025년 매출의 98.2%가 이온주입 장비 사업이며, 반도체 전공정 장비로 분류된다. 2025년 Veeco와의 합병 발표(약 44억 달러 규모 전부 주식 교환)도 같은 반도체 장비 테마 안의 이슈라 보조 테마로 따로 두지 않았다. 최근 주가 동인에 대한 기사 근거는 이번 검색에서 충분히 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.morningstar.com/news/pr-newswire/20261105ne89249/axcelis-announces-financial-results-for-third-quarter-2026",
+    "https://finviz.com/news/416708/axcelis-announces-financial-results-for-third-quarter-2026",
+    "https://www.semi.org/en/resources/member-directory/axcelis-technologies",
+    "https://www.sec.gov/Archives/edgar/data/1113232/000110465924011628/tm245218d1_ex99-1.htm"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:04+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "ACMR": {
    "companyName": "ACM Research, Inc.",
@@ -448,6 +494,55 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:50:17+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "AGX": {
+   "companyName": "Argan, Inc.",
+   "primaryTheme": "ENGINEERING_CONSTRUCTION",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "AI 전력 건설 시공",
+   "businessSummary": "미국 NYSE 상장 엔지니어링·건설사로, 자회사 Gemma Power Systems가 가스복합화력 등 대형 발전소를 EPC(설계·조달·시공)로 짓는 것이 주력이다. 산업 현장 공사(Industrial)와 전력·통신 망 시공(Teledata) 사업도 한다.",
+   "confidence": "medium",
+   "why": "주력은 Gemma가 텍사스 1,350MW 등 가스발전소를 시공하는 EPC 사업이다. 시장에서는 데이터센터 전력 수요와 연결된 발전소 시공주로 거론되며, 발전 자산은 직접 소유하지 않으므로 전력 인프라 테마는 보조로 둔다. 최근 6개월 기사에서도 AI 전력 수요 때문에 주가가 움직였다는 내용이 확인된다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/agx/company/",
+    "https://www.fool.com/investing/2026/03/27/why-argan-stock-is-up-today",
+    "https://www.cmcmarkets.com/en-au/opto/agx-stock-does-argan-offer-ai-proof-growth",
+    "https://www.businesswire.com/news/home/20250206210188/en/Argan-Inc.%E2%80%99s-Gemma-Power-Systems-Executes-EPC-Contract-for-a-1.2-GW-Power-Project-in-Texas/",
+    "https://finance.yahoo.com/markets/stocks/articles/argan-agx-fq4-revenue-rises-152929313.html"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:22+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "AI": {
+   "companyName": "C3.ai, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 소프트웨어·엔터프라이즈 AI",
+   "businessSummary": "기업용 엔터프라이즈 AI 애플리케이션 소프트웨어를 판매한다. 주력 제품은 생성형 AI 에이전트 플랫폼 'C3 Generative AI'와 사용량 기반 AI 앱 빌더 'C3 Code'이다.",
+   "confidence": "high",
+   "why": "NYSE 티커 AI로 거래되는 C3.ai는 AI 소프트웨어 자체가 제품이라 AI 소프트웨어 테마에 해당한다. 최근 주가는 AI 섹터 전체의 반등과 함께 움직였고, 회사 고유 뉴스(미 육군 전투 물류 AI 선정, HHS 계약)는 드물었다. 방산·보건 관련 계약은 소프트웨어 공급이라 별도 테마로 분류하지 않았다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/ai/company",
+    "https://www.nasdaq.com/articles/can-c3-ai-finally-earn-back-investor-confidence",
+    "https://www.trefis.com/articles/590163/c3-ai-stock-15-ai-sector-rally-ignites-technical-bounce/2026-02-07",
+    "https://www.zacks.com/stock/news/2802524/c3ai-selected-by-us-army-to-advance-ai-driven-combat-logistics"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:57+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -812,27 +907,51 @@
   },
   "AMKR": {
    "companyName": "Amkor Technology, Inc.",
-   "primaryTheme": "SEMI_CHIPS_MEMORY",
+   "primaryTheme": "SEMI_EQUIPMENT",
    "suggestedTheme": null,
    "secondaryThemes": [
-    "SEMI_EQUIPMENT"
+    "SEMI_CHIPS_MEMORY"
    ],
    "detail": "반도체 후공정·패키징",
    "businessSummary": "반도체 후공정(OSAT) 전문 기업으로, 칩을 패키징(어드밴스드 패키징 포함)하고 테스트하는 서비스를 팹리스·IDM·파운드리 고객에게 제공한다. 2025년 매출의 대부분은 어드밴스드 패키징에서 나온다.",
    "confidence": "medium",
-   "why": "매출 구조는 패키징과 테스트 서비스이며, 3rd-party 집계(StockAnalysis)상 FY2025 어드밴스드 제품 매출은 약 55억 달러, 메인스트림은 약 11.5억 달러로 어드밴스드 쪽이 대부분이다. 분류 목록에 OSAT 항목이 없어 가장 가까운 반도체 테마로 두었고, 장비 제조사가 아니므로 장비 테마는 보조로만 둔다. 세그먼트 수치는 3rd-party 데이터이고 10-K 원문은 열어 확인하지 못해 신뢰도는 medium이다.",
+   "why": "[주가 동행 기준 재분류 2026-12-31] 최근 120거래일 시장 초과 수익률 상관이 반도체 장비 0.57, 반도체 설계·제조 0.33로 앞쪽과 더 같이 움직인다. 매출 구조는 패키징과 테스트 서비스이며, 3rd-party 집계(StockAnalysis)상 FY2025 어드밴스드 제품 매출은 약 55억 달러, 메인스트림은 약 11.5억 달러로 어드밴스드 쪽이 대부분이다. 분류 목록에 OSAT 항목이 없어 가장 가까운 반도체 테마로 두었고, 장비 제조사가 아니므로 장비 테마는 보조로만 둔다. 세그먼트 수치는 3rd-party 데이터이고 10-K 원문은 열어 확인하지 못해 신뢰도는 medium이다.",
    "evidenceUrls": [
     "https://www.plunkettresearch.com/company-profile/amkor-technology-inc/",
     "https://stockanalysis.com/stocks/amk/financials/metrics",
     "https://financialreports.eu/filings/amkor-technology-inc/annual-report/2025/10953401"
    ],
    "gateReasons": [],
-   "method": "llm:claude-haiku-5-5+websearch",
+   "method": "theme-v2",
    "taxonomyVersion": "us-v2",
-   "reviewedAt": "2026-11-08T15:52:50+09:00",
+   "reviewedAt": "2026-12-31T01:18:20+09:00",
    "overrideByUser": false,
    "overrideReason": "",
-   "history": []
+   "history": [
+    {
+     "companyName": "Amkor Technology, Inc.",
+     "primaryTheme": "SEMI_CHIPS_MEMORY",
+     "suggestedTheme": null,
+     "secondaryThemes": [
+      "SEMI_EQUIPMENT"
+     ],
+     "detail": "반도체 후공정·패키징",
+     "businessSummary": "반도체 후공정(OSAT) 전문 기업으로, 칩을 패키징(어드밴스드 패키징 포함)하고 테스트하는 서비스를 팹리스·IDM·파운드리 고객에게 제공한다. 2025년 매출의 대부분은 어드밴스드 패키징에서 나온다.",
+     "confidence": "medium",
+     "why": "매출 구조는 패키징과 테스트 서비스이며, 3rd-party 집계(StockAnalysis)상 FY2025 어드밴스드 제품 매출은 약 55억 달러, 메인스트림은 약 11.5억 달러로 어드밴스드 쪽이 대부분이다. 분류 목록에 OSAT 항목이 없어 가장 가까운 반도체 테마로 두었고, 장비 제조사가 아니므로 장비 테마는 보조로만 둔다. 세그먼트 수치는 3rd-party 데이터이고 10-K 원문은 열어 확인하지 못해 신뢰도는 medium이다.",
+     "evidenceUrls": [
+      "https://www.plunkettresearch.com/company-profile/amkor-technology-inc/",
+      "https://stockanalysis.com/stocks/amk/financials/metrics",
+      "https://financialreports.eu/filings/amkor-technology-inc/annual-report/2025/10953401"
+     ],
+     "gateReasons": [],
+     "method": "llm:claude-haiku-5-5+websearch",
+     "taxonomyVersion": "us-v2",
+     "reviewedAt": "2026-11-08T15:52:50+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    }
+   ]
   },
   "AMLX": {
    "companyName": "Amylyx Pharmaceuticals, Inc.",
@@ -1209,6 +1328,33 @@
    "overrideReason": "",
    "history": []
   },
+  "ARRY": {
+   "companyName": "Array Technologies, Inc.",
+   "primaryTheme": "SOLAR",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "태양광 트래커",
+   "businessSummary": "미국 뉴멕시코 기반 태양광 트래커(모듈을 태양 방향으로 회전시키는 구조물) 제조사로, 유틸리티급·분산형 태양광 프로젝트에 트래커와 고정식 구조물, 기초 솔루션을 공급한다. 2025년 3월 말 기준 전 세계에 약 87GW를 출하했다.",
+   "confidence": "high",
+   "why": "핵심 제품이 태양광 트래커이고 매출 대부분이 태양광 프로젝트 공급에서 나와, 시장에서 태양광 밸류체인 종목으로 움직인다. 2026년 Affordable Wire Management 인수와 Shoals 합병 발표로 배터리 저장장치·데이터센터 전력 사업을 키우려 하지만 아직 주력 매출이 아니라 보조 테마로만 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1820721/000182072125000023/arry-20241231.htm",
+    "https://finviz.com/news/415220/array-technologies-reports-financial-results-for-the-third-quarter-2026",
+    "https://www.sec.gov/Archives/edgar/data/0001820721/000119312526446212/d185761dex991.htm",
+    "https://www.nasdaq.com/articles/array-technologies-arry-q3-2026-earnings-call-transcript",
+    "https://mercomindia.com/shoals-q3-revenue-up-44-announces-merger-with-array-technologies",
+    "https://taiyangnews.info/business/array-technologies-q3-2026-financial-results"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:47+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "ARWR": {
    "companyName": "Arrowhead Pharmaceuticals, Inc.",
    "primaryTheme": "BIOTECH_HEALTHCARE",
@@ -1251,6 +1397,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-12-10T08:14:26+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ASAN": {
+   "companyName": "Asana, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "기업용 SaaS·AI 업무관리",
+   "businessSummary": "팀 업무관리(work management) SaaS 플랫폼을 운영하며, 2026년 들어 AI 에이전트 기반 'Agentic Work Management'와 AI 팀원 기능으로 전환 중이다. 2026년 5월 StackAI를 인수했다.",
+   "confidence": "high",
+   "why": "주력 제품이 기업용 업무관리 SaaS이고 2026년 발표도 AI 에이전트 운영체제 방향이라 AI 소프트웨어 테마로 묶인다. 주가 움직임은 실적과 소프트웨어 업종 전반의 AI 잠식 우려에 따라 나왔다.",
+   "evidenceUrls": [
+    "https://asana.com/press/releases/pr/asana-unveils-operating-system-for-human-agent-teams/f12f477a-7c35-4365-9771-578a294abc0d",
+    "https://finviz.com/news/327643/asana-reports-q4-results-guidance-in-line-with-estimates-stock-slips-then-rebounds",
+    "https://markets.financialcontent.com/stocks/article/stockstory-2026-1-13-why-asana-asan-stock-is-trading-lower-today",
+    "https://stockstory.org/us/stocks/nyse/asan/news/why-up-down/why-asana-asan-shares-are-getting-obliterated-today-2"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:43+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -2025,6 +2194,29 @@
    "overrideReason": "",
    "history": []
   },
+  "BLLN": {
+   "companyName": "BillionToOne, Inc.",
+   "primaryTheme": "GENOMICS_DIAGNOSTICS",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "분자진단·산전검사",
+   "businessSummary": "분자진단 회사로, 독자 정량 계수 템플릿(QCT) 플랫폼으로 차세대 산전 검사와 종양 검사를 제공한다. 2025년 11월 나스닥에 상장했다.",
+   "confidence": "medium",
+   "why": "산전 유전체 스크리닝과 종양 분자진단이 핵심 사업이라 유전체·정밀진단 테마에 해당한다. 2026년 4월 종양학 임상 전략 인력 영입 등 종양 쪽 확장이 알려져 있으나, 최근 6개월 기사에서 주가가 움직인 이유가 이 테마로 명확히 확인되지는 않았다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/BLLN",
+    "https://investors.billiontoone.com/news-releases/news-release-details/billiontoone-reports-fourth-quarter-and-full-year-2025-results",
+    "https://www.stocktitan.net/overview/BLLN/",
+    "https://www.tradingview.com/symbols/NASDAQ-BLLN/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:16:10+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "BLSH": {
    "companyName": "Bullish",
    "primaryTheme": "DIGITAL_ASSETS",
@@ -2496,6 +2688,28 @@
     }
    ]
   },
+  "CAMT": {
+   "companyName": "Camtek Ltd.",
+   "primaryTheme": "SEMI_EQUIPMENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "반도체 검사장비",
+   "businessSummary": "이스라엘 기업으로 반도체 검사·계측 장비를 만든다. 웨이퍼와 첨단 패키징(HBM·OSAT) 공정의 검사 장비가 주력이다.",
+   "confidence": "high",
+   "why": "검사·계측 장비 회사로, 시장에서는 AI 수요, HBM 증설, 첨단 패키징(OSAT 비중 확대)에 따라 주가가 움직인다고 본다. 2026년 AI 패키징 주문 기사와 Q1 실적 발표 뒤 급등락 기사가 이를 뒷받침한다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/camt/company/",
+    "https://www.ibtimes.com.au/camtek-shares-surge-ai-packaging-orders-1869991",
+    "https://www.zacks.com/stock/news/2926961/camt-rides-on-holistic-growth-focus-should-you-bet-on-the-stock"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:00+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "CAVA": {
    "companyName": "CAVA Group, Inc.",
    "primaryTheme": "CONSUMER_OTHER",
@@ -2898,6 +3112,32 @@
    "overrideReason": "",
    "history": []
   },
+  "CHWY": {
+   "companyName": "Chewy, Inc.",
+   "primaryTheme": "INTERNET_CONSUMER_TECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "CONSUMER_OTHER"
+   ],
+   "detail": "온라인 반려동물 이커머스",
+   "businessSummary": "미국 최대 온라인 반려동물 용품 리테일러로, 사료·약품·용품을 판매하며 자동구매(Autoship) 구독이 매출의 큰 비중을 차지한다. 약국(Chewy Health)과 동물병원(Chewy Vet Care)도 운영한다.",
+   "confidence": "medium",
+   "why": "주력은 온라인 반려동물 이커머스이고 구독형 자동구매가 핵심이라 이커머스 테마로 묶인다. 다만 시장에서는 반려동물 소비재·리테일 종목으로도 거래되므로 CONSUMER_OTHER를 보조로 둔다. 2026년 주가는 자사주 매입, 실적 가이던스, 수동 소비재 흐름에 반응했다.",
+   "evidenceUrls": [
+    "https://investor.chewy.com/",
+    "https://www.chewy.com/app/content/about-us",
+    "https://finance.yahoo.com/markets/stocks/articles/chewy-just-popped-pet-stock-022000537.html",
+    "https://www.businesswire.com/news/home/20231214880701/en/Chewy-to-Open-Its-First-Veterinary-Practices-with-Launch-of-Chewy-Vet-Care",
+    "https://www.nasdaq.com/articles/what-watch-chewy-stock-2026"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:18+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "CIEN": {
    "companyName": "Ciena Corporation",
    "primaryTheme": "OPTICAL_INTERCONNECT",
@@ -2920,6 +3160,33 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:40:24+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "CIFR": {
+   "companyName": "Cipher Digital Inc. (구 Cipher Mining Inc.)",
+   "primaryTheme": "AI_NEOCLOUD",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DIGITAL_ASSETS"
+   ],
+   "detail": "AI 데이터센터 임대",
+   "businessSummary": "비트코인 채굴장을 운영하던 회사로, 텍사스 등지의 부지를 고성능 컴퓨팅(HPC)·AI 데이터센터로 개발해 Fluidstack, AWS, 하이퍼스케일러 등에 장기 임대하는 사업을 주력으로 한다. 일부 채굴 사업은 유지하고 있다.",
+   "confidence": "medium",
+   "why": "2026년 2월 사명을 채굴 중심에서 데이터센터 임대 중심으로 바꾸었고, AWS 55억 달러 규모 호스팅 계약과 Fluidstack 전체 부지 임대, 2026년 3월 세 번째 하이퍼스케일러 임대 등 AI 임대 소식이 주가 급등의 중심이었다. 다만 비트코인 가격 상승에 따른 움직임도 함께 보도되어 DIGITAL_ASSETS를 보조 테마로 둔다. 현재 주가와 2026년 12월 말 기준 가장 최근 뉴스는 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.theblock.co/news/business/2026-03-25-cipher-third-ai-lease-200-million-credit-facility-cifr-shares-rise-10-395094",
+    "https://www.theblock.co/news/business/2025-11-03-cipher-mining-shares-jump-5-5-billion-usd-aws-ai-deal-1gw-texas-site-377285",
+    "https://www.theblock.co/news/business/2025-11-20-cipher-mining-full-site-fluidstack-lease-raise-333-million-texas-expansion-379722",
+    "https://theenergymag.com/news/2026-02-24/cipher-digital-ai-bitcoin",
+    "https://www.boardroomalpha.com/sec/cifr-8-k-2026-02-24-0001819989-26-000007",
+    "https://stocktwits.com/news-articles/markets/equity/cifr-stock-ai-hyperscale-deal-bitcoin-miner-pivot/cZ3YrBFRISV"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:17+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -2965,6 +3232,32 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:43:13+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "CLSK": {
+   "companyName": "CleanSpark, Inc.",
+   "primaryTheme": "AI_NEOCLOUD",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DIGITAL_ASSETS",
+    "POWER_AI_INFRA"
+   ],
+   "detail": "AI 데이터센터 전환",
+   "businessSummary": "비트코인 채굴을 주력으로 해 온 회사로, 채굴 수익으로 자금을 대며 텍사스·조지아 등에 AI·HPC 데이터센터 캠퍼스를 짓는 중이다. FY2026 10-K는 두 부문(비트코인 채굴, AI·HPC 호스팅·임대)으로 보고한다.",
+   "confidence": "medium",
+   "why": "매출은 아직 비트코인 채굴이 대부분이지만, 최근 주가는 AI·HPC 데이터센터 전환과 조지아 Sandersville 장기 임대 보도, 증권가의 HPC·AI 콜로케이션 계약 기대에 반응해 움직이는 것으로 보인다. 채굴은 보조 테마로 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/0000827876/000119312526476040/clsk-20260930.htm",
+    "https://www.nasdaq.com/articles/can-cleansparks-data-center-push-unlock-new-ai-revenue-streams",
+    "https://finance.yahoo.com/markets/stocks/articles/cleanspark-q2-earnings-call-highlights-230511780.html",
+    "https://www.theblock.co/amp/post/375311/cleanspark-bitcoin-ai-pivot-hire-of-humain-exec-lead-data-center-expansion"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:21+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -3290,6 +3583,31 @@
     }
    ]
   },
+  "CRCL": {
+   "companyName": "Circle Internet Group, Inc.",
+   "primaryTheme": "DIGITAL_ASSETS",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "FINTECH"
+   ],
+   "detail": "스테이블코인 발행사",
+   "businessSummary": "달러 연동 스테이블코인 USDC와 EURC를 발행·운영하며, 준비금 기반 결제·정산 인프라(Circle Mint, 커스터디·신탁)를 제공한다. 2025년 6월 NYSE에 CRCL로 상장했다.",
+   "confidence": "high",
+   "why": "USDC 발행이 핵심 사업이고, 2026년 주가 급등은 실적 발표와 함께 스테이블코인 거래·점유율 확대에 대한 시장 기대로 설명된다. 결제 인프라 성격이 있어 핀테크를 보조 태그로 둔다.",
+   "evidenceUrls": [
+    "https://www.ksat.com/business/2025/06/05/stablecoin-bigwig-circle-set-to-make-its-debut-on-the-new-york-stock-exchange/",
+    "https://www.theblock.co/news/markets/2026-02-25-circle-shares-25-earnings-beat-allaire-usdc-transactions-50-share-391275",
+    "https://fortune.com/2026/02/25/circle-shares-surge-after-surprise-earnings-beat-shows-strong-demand-for-stablecoins",
+    "https://cointelegraph.com/news/circle-stock-rallies-wall-street-further-upside-stablecoin-adoption"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:29+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "CRDO": {
    "companyName": "Credo Technology Group Holding Ltd",
    "primaryTheme": "OPTICAL_INTERCONNECT",
@@ -3329,6 +3647,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-25T08:14:20+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "CRML": {
+   "companyName": "Critical Metals Corp.",
+   "primaryTheme": "RARE_EARTH_CRITICAL",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "희토류·전략광물",
+   "businessSummary": "그린란드 Tanbreez 희토류·전략광물 프로젝트를 개발하는 회사로, 프로젝트 지분 92.5%를 보유하고 있다. 2026년 인허가 승인과 개발 가속화 계획이 주가 재료로 이어졌다.",
+   "confidence": "high",
+   "why": "자회사를 통해 그린란드 Tanbreez 희토류 프로젝트의 지분 92.5%를 보유하고 있다. 2026년 광산 인허가 승인, 채굴 계획 승인, 3,000만 달러 개발 가속화 계획 등이 나올 때마다 주가가 움직였다는 기사가 이어졌다.",
+   "evidenceUrls": [
+    "https://www.bloomberg.com/news/articles/2026-04-17/critical-metals-boosts-stake-in-greenland-rare-earths-asset",
+    "https://www.mining.com/critical-metals-stock-surges-after-taking-full-control-of-greenland-rare-earth-project/",
+    "https://www.nasdaq.com/press-release/critical-metals-corp-accelerates-development-tanbreez-project-immediate-30-million",
+    "https://www.nasdaq.com/press-release/critical-metals-corp-provides-project-update-acceleration-plan-and-tanbreez",
+    "https://stocktwits.com/news-articles/markets/equity/crml-stock-set-to-snap-six-session-losing-streak-after-critical-metals-secures-tanbreez-approval-crml-bulls-eye-175-upside/cZDpCM7RBjI",
+    "https://stockanalysis.com/stocks/crml/company/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:45+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -3626,6 +3969,33 @@
      "overrideReason": ""
     }
    ]
+  },
+  "DAVE": {
+   "companyName": "Dave Inc.",
+   "primaryTheme": "FINTECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_DATA"
+   ],
+   "detail": "디지털뱅크·소액대출",
+   "businessSummary": "미국 디지털 뱅킹 앱(Dave Checking 입출금 계좌)과 소액 급전 상품 ExtraCash(CashAI 자체 심사 모델 기반 단기 선지급)를 운영하는 핀테크 회사다. 은행 파트너(Evolve Bank & Trust)를 통해 상품을 제공한다.",
+   "confidence": "high",
+   "why": "주력 제품 ExtraCash와 Dave Checking은 온라인 계좌·대출·결제 사업으로 핀테크 정의에 정확히 맞는다. 최근 주가는 은행 charter 신청 반대와 ExtraCash 수수료 관련 규제 이슈에 크게 움직였고, 이는 핀테크·소비자금융 테마의 움직임이다. CashAI는 보조 태그로만 둔다.",
+   "evidenceUrls": [
+    "https://wikiwand.com/en/articles/Dave_(company)",
+    "https://umbrex.com/resources/company-profiles/dave/",
+    "https://kalkine.com/news/financial/why-dave-inc-nasdaqdave-slid-on-the-russell-2000-as-state-attorneys-general-opposed-its-bank-charter-bid",
+    "https://ca.investing.com/news/stock-market-news/dave-stock-price-target-cut-by-stonex-on-bank-charter-opposition-93CH-5029587",
+    "https://simplywall.st/stocks/us/diversified-financials/nasdaq-dave/dave/news/is-charter-opposition-altering-the-investment-case-for-dave",
+    "https://kalkine.com/news/financial/why-did-dave-nasdaqdave-stock-tumble-66-today"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:41+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "DDOG": {
    "companyName": "Datadog, Inc.",
@@ -4302,6 +4672,54 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:47:05+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ESTC": {
+   "companyName": "Elastic N.V.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "CYBERSECURITY"
+   ],
+   "detail": "AI 검색·데이터 플랫폼",
+   "businessSummary": "Elasticsearch 기반 검색·데이터 분석 플랫폼(Elastic Stack)을 판매하는 기업으로, 옵저버빌리티와 보안(Elastic Security) 솔루션을 함께 제공하며 구독형 매출이 대부분이다. FY2026 매출은 약 17% 증가한 17.39억 달러다.",
+   "confidence": "medium",
+   "why": "시장에서는 기업 데이터 검색·벡터 검색과 Agent Builder를 통한 AI 에이전트 수요의 수혜주로 보고, 'AI 소프트웨어 승자' 또는 'AI 파괴 우려' 논리에 따라 움직인다는 분석이 많다. 보안(SIEM)은 제품 보유가 확인되지만 주가 재료로 자주 언급되는 수준은 아니어서 보조 테마로 둔다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/0001707753/000170775326000018/estc-20260430.htm",
+    "https://finance.yahoo.com/markets/stocks/articles/ai-disruptions-weigh-elastic-n-171957860.html",
+    "https://www.nasdaq.com/articles/why-elastic-could-be-next-ai-winner-2026",
+    "https://businesswire.com/news/home/20260527847546/en/Elastic-Reports-Fourth-Quarter-and-Fiscal-2026-Financial-Results",
+    "https://finance.yahoo.com/markets/stocks/articles/why-elastic-estc-shares-soaring-003000940.html"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:33+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "ETSY": {
+   "companyName": "Etsy, Inc.",
+   "primaryTheme": "INTERNET_CONSUMER_TECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "이커머스·AI 쇼핑 에이전트",
+   "businessSummary": "핸드메이드·빈티지·크리에이티브 상품을 독립 셀러와 구매자를 잇는 온라인 마켓플레이스로 운영한다. Reverb는 2025년 6월 매각했고 Depop은 2026년 2월 eBay에 12억 달러 매각을 합의했다.",
+   "confidence": "high",
+   "why": "매출의 중심이 마켓플레이스 수수료·광고이고, 주가는 2025년 9월 OpenAI ChatGPT 즉시결제 제휴 때 약 16% 급등했다가 AI 쇼핑 에이전트가 플랫폼을 우회할 것이라는 우려로 2026년 9월에 약 8% 떨어지는 등 이커머스 플랫폼의 AI 쇼핑 흐름에 따라 움직였다. 2026년 2월 Depop 매각과 실적 발표 뒤에도 급등했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000019/etsy-20251231.htm",
+    "https://www.fool.com/investing/2025/09/30/why-etsy-sank-today",
+    "https://stocktwits.com/news-articles/markets/equity/etsy-shopify-stocks-rally-on-openai-partnership-to-power-e-commerce-on-chatgpt/chDwHleR3Js"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:28+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -5862,6 +6280,29 @@
    "overrideReason": "",
    "history": []
   },
+  "HUBS": {
+   "companyName": "HubSpot, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 소프트웨어 SaaS 전환",
+   "businessSummary": "고객관리(CRM) 기반 기업용 SaaS 플랫폼으로, 마케팅·영업·고객서비스·콘텐츠·데이터·매출 허브를 하나의 연락처 데이터베이스로 묶어 제공한다. AI 에이전트(Customer Agent, Prospecting Agent)를 유료 제품으로 확장 중이다.",
+   "confidence": "high",
+   "why": "주력 제품이 기업용 CRM 구독 SaaS이고 AI 에이전트를 핵심 성장 동력으로 내세운다. 2026년 주가는 AI 에이전트 전략과 '시트 축소' 우려(AI 자동화로 좌석 단위 과금이 줄 수 있다는 SaaS 공포)에 따라 크게 움직였다(2026년 5월 실적 가이던스 하향 후 하루 약 20% 급락, 이후 반등). 주가 동인이 SaaS·AI 소프트웨어 테마와 겹친다.",
+   "evidenceUrls": [
+    "https://www.hubspot.com/products",
+    "https://www.morningstar.com/news/business-wire/20261104002061/hubspot-reports-q3-2026-results",
+    "https://www.fool.com/investing/2026/05/08/why-hubspot-plunged-today/",
+    "https://finance.yahoo.com/markets/stocks/articles/hubspot-hubs-faces-increasing-pressure-155517564.html"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:44+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "HUT": {
    "companyName": "Hut 8 Corp.",
    "primaryTheme": "AI_NEOCLOUD",
@@ -6425,6 +6866,31 @@
    "overrideReason": "",
    "history": []
   },
+  "KEEL": {
+   "companyName": "Keel Infrastructure Corp.",
+   "primaryTheme": "AI_NEOCLOUD",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "비트코인 채굴→AI 데이터센터 전환",
+   "businessSummary": "구 Bitfarms(BITF)가 2026년 4월 사명을 바꾼 회사로, 미국 비트코인 채굴장을 모두 닫고 AI·HPC용 데이터센터와 전력 인프라를 개발·보유하는 사업으로 전환했다. 현재 HPC 데이터센터 매출은 아직 없다.",
+   "confidence": "medium",
+   "why": "2026년 4월 KEEL 티커로 재상장하며 AI·HPC 데이터센터 전환을 전면에 내세웠고, 채굴장은 2026년 6월 말까지 모두 중단했다. 비트코인 채굴에서 HPC로 전환한 경우라 AI 데이터센터 운영 테마로 묶었다. 다만 HPC 매출은 아직 인식 전이고 전력 확보·데이터센터 개발이 주된 사업이라 전력 인프라를 보조 테마로 두었다.",
+   "evidenceUrls": [
+    "https://www.barchart.com/story/news/1090535/bitfarms-officially-rebrands-as-keel-infrastructure-completes-u-s-redomiciliation",
+    "https://www.datacenterdynamics.com/en/news/keel-decommissions-all-us-cryptomining-sites-ahead-of-ai-pivot/",
+    "https://stockanalysis.com/stocks/keel/company/",
+    "https://www.tradingview.com/symbols/NASDAQ-KEEL/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:40+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "KEYS": {
    "companyName": "Keysight Technologies, Inc.",
    "primaryTheme": "SEMI_EQUIPMENT",
@@ -6545,6 +7011,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-20T08:19:02+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "KLAR": {
+   "companyName": "Klarna Group plc",
+   "primaryTheme": "FINTECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "BNPL·결제 핀테크",
+   "businessSummary": "스웨덴 기반 핀테크로, 소비자 후불결제(BNPL)·분할납부·결제 서비스를 온라인 가맹점에 제공한다. 2025년 9월 뉴욕증권거래소(NYSE)에 KLAR 티커로 상장했다.",
+   "confidence": "high",
+   "why": "핵심 사업이 후불결제·분할납부·결제라 핀테크에 해당한다. 2026년 주가 급락은 2월 적자와 2026년 가이던스, 8월 매출·GMV 가이던스 하향 등 BNPL 사업 실적과 비용 부담이 원인으로 보도됐다.",
+   "evidenceUrls": [
+    "https://www.klarna.com/international/press/klarna-lists-on-the-new-york-stock-exchange/",
+    "https://stockanalysis.com/stocks/klar/company",
+    "https://www.fool.com/investing/2026/08/18/why-klarna-stock-crashed-22-on-tuesday-morning/",
+    "https://www.investing.com/news/earnings/klarna-shares-tumble-on-weak-fullyear-revenue-guidance-4864963"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:52+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -6713,6 +7202,31 @@
    "overrideReason": "",
    "history": []
   },
+  "KVYO": {
+   "companyName": "Klaviyo, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ADTECH_MEDIA"
+   ],
+   "detail": "마케팅 자동화 SaaS",
+   "businessSummary": "이커머스·브랜드 고객을 대상으로 이메일·SMS 마케팅 자동화와 고객 데이터(CRM)를 제공하는 구독형 클라우드 SaaS 기업이다. 장바구니 이탈 후 자동 발송 메시지가 대표 기능이다.",
+   "confidence": "medium",
+   "why": "기업용 구독형 SaaS(고객 데이터·마케팅 자동화 플랫폼)가 핵심 사업이고 AI 에이전트 기능을 제품에 넣고 있다는 점을 근거로 소프트웨어·AI 데이터로 봤다. 광고·소셜 플랫폼이 아니라 광고기술은 보조로만 두었고, 최근 주가 급등락의 명확한 원인 기사는 검색에서 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.morningstar.com/news/business-wire/20261104842771/klaviyo-delivers-solid-q3-with-enterprise-growth-multi-product-strength-and-agent-traction",
+    "https://stockanalysis.com/stocks/kvyo/company",
+    "https://markets.financialcontent.com/concordmonitor/article/predictstreet-2025-12-15-klaviyo-kvyo-an-ai-powered-b2c-crm-navigating-growth-and-innovation",
+    "https://www.marketbeat.com/instant-alerts/klaviyo-nysekvyo-shares-gap-down-on-analyst-downgrade-2026-08-06/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:40+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "KYMR": {
    "companyName": "Kymera Therapeutics, Inc.",
    "primaryTheme": "BIOTECH_HEALTHCARE",
@@ -6732,6 +7246,34 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-24T08:19:16+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "LAES": {
+   "companyName": "SEALSQ Corp",
+   "primaryTheme": "QUANTUM_COMPUTING",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SEMI_CHIPS_MEMORY",
+    "CYBERSECURITY"
+   ],
+   "detail": "양자내성암호·보안칩",
+   "businessSummary": "보안 반도체(시큐어 칩), PKI, 양자내성암호(PQC) 하드웨어·소프트웨어를 개발한다. WISeKey 자회사이며 Nasdaq에 LAES로 상장되어 있다. 2025년 매출은 약 1,800만 달러(전년 대비 66% 증가)로 보고됐다.",
+   "confidence": "medium",
+   "why": "QS7001 양자내성암호 평가 키트 배포, QuintessenceLabs 인수 LOI(양자보안 스택), 2027년을 양자내성암호의 해로 제시한 CEO 서한 등 양자보안 관련 발표가 최근 주가 재료로 반복됐다. 보안 칩 설계(IC Alps 통합)는 보조 테마로 두었고, 공식 사이트·뉴스 목록으로 확인했지만 기사 본문은 열어 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://sealsq.com/about/about-us",
+    "https://www.morningstar.com/stocks/xnas/laes/news",
+    "https://finviz.com/news/435207/sealsq-issues-ceo-letter-to-shareholders",
+    "https://www.marketscreener.com/news/sealsq-integrates-ic-alps-strengthens-chip-design-capabilities-ce7f5ad9da8bf422",
+    "https://finviz.com/news/341397/sealsq-announces-fy-2025-audited-financial-results-reaffirms-q1-2026-expectations-fy-2026-guidance-updates-on-partnerships-and-qs7001-certification-go-to-market-execution",
+    "https://finance.yahoo.com/quote/LAES/profile/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:12:46+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -6820,6 +7362,30 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:54:21+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "LEU": {
+   "companyName": "Centrus Energy Corp.",
+   "primaryTheme": "NUCLEAR",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "원전·농축우라늄",
+   "businessSummary": "미국 내 농축우라늄 생산 기업으로, 원전 연료용 저농축우라늄(LEU)을 전력사에 판매하고 고농축 HALEU를 생산한다. 오하이오 피켓턴 시설을 기반으로 농축 능력을 확대하는 중이다.",
+   "confidence": "high",
+   "why": "원전 연료인 농축우라늄과 HALEU를 직접 생산하며, 미국 DOE 농축 계약과 HALEU 확대 소식에 원전 연료 테마로 함께 움직인다. 2026년 들어 DOE 9억 달러 규모 농축 지원과 농축 능력 확장 계획이 주가 재료로 보도됐다.",
+   "evidenceUrls": [
+    "https://centrusenergy.com/",
+    "https://www.sec.gov/Archives/edgar/data/1065059/000106505925000006/leu-20241231.htm",
+    "https://www.energy.gov/node/4851599",
+    "https://www.ans.org/news/2026-07-06/article-8180/",
+    "https://seekingalpha.com/news/4536788-centrus-energy-wins-900m-award-to-restart-domestic-nuclear-fuel-production"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:03+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -7281,6 +7847,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-19T08:14:42+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "MARA": {
+   "companyName": "MARA Holdings, Inc.",
+   "primaryTheme": "AI_NEOCLOUD",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "DIGITAL_ASSETS"
+   ],
+   "detail": "AI 전환 비트코인 채굴",
+   "businessSummary": "비트코인 채굴이 아직 매출의 대부분이지만, 채굴장을 AI·HPC 데이터센터로 전환하고 프랑스 AI 컴퓨팅 기업 Exaion 지분 64%를 보유해 AI 인프라 사업을 키우는 중이다.",
+   "confidence": "medium",
+   "why": "AI 전환을 내세운 뒤 주가가 올랐다는 기사가 많고, 실제로 Exaion 지분과 Granbury 데이터센터의 AI 추론 랙 등 AI 컴퓨팅 사업을 갖고 있다. 다만 매출은 아직 비트코인 채굴이 대부분이고 HPC 임대 계약 확인 전이며, 보도 간 인수 시점이 엇갈려 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://www.mara.com/posts/powering-the-inference-era-of-ai",
+    "https://www.mara.com/posts/what-exaion-means-for-mara-the-future-of-ai-in-europe",
+    "https://finviz.com/news/325525/bitcoin-miner-mara-pivots-to-ai-after-17-billion-loss-as-stock-surges-10",
+    "https://cointelegraph.com/news/mara-majority-stake-exaion-ai-data-centers-bitcoin-miner"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:30+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -7794,6 +8385,31 @@
    "overrideReason": "",
    "history": []
   },
+  "MTZ": {
+   "companyName": "MasTec, Inc.",
+   "primaryTheme": "ENGINEERING_CONSTRUCTION",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "전력·데이터센터 시공",
+   "businessSummary": "통신·전력(송배전)·청정에너지 및 인프라 사업, 파이프라인 시공을 맡는 건설·엔지니어링 기업. 데이터센터 부지 조성과 토목 공사도 수주하고 있다.",
+   "confidence": "medium",
+   "why": "사업 본체가 전력 송배전 변전소와 청정에너지·데이터센터 시공이고, 2026년 기록적 수주잔고(18개월 기준 203억 달러)와 데이터센터 관련 수주 증가가 주가 상승 배경으로 보도됐다. 전력설비는 시공 서비스라 발전·냉각 장비 기업이 아니므로 POWER_AI_INFRA는 보조 태그로만 둔다.",
+   "evidenceUrls": [
+    "https://www.nasdaq.com/articles/can-data-center-expansion-improve-mastecs-growth-visibility-ahead",
+    "https://www.zacks.com/stock/news/2972248/mastec-stock-up-26-ytd-is-the-rally-still-worth-chasing",
+    "https://finance.yahoo.com/markets/stocks/articles/mtz-q1-deep-dive-infrastructure-054055886.html",
+    "https://www.nasdaq.com/articles/can-mastec-capitalize-americas-multiyear-grid-upgrade-cycle"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:09+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "MU": {
    "companyName": "Micron Technology, Inc.",
    "primaryTheme": "SEMI_MEMORY_STORAGE",
@@ -8162,6 +8778,32 @@
     }
    ]
   },
+  "NNE": {
+   "companyName": "NANO Nuclear Energy Inc.",
+   "primaryTheme": "NUCLEAR",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA",
+    "DEFENSE_UNMANNED"
+   ],
+   "detail": "소형모듈원전·마이크로원자로",
+   "businessSummary": "뉴욕 기반 마이크로원자로(소형 원전) 개발사로, 트럭으로 옮길 수 있는 ZEUS, 열과 전기를 함께 공급하는 KRONOS, 우주 배치도 고려한 LOKI 등을 개발하며 핵연료 공급망까지 수직계열화를 목표로 한다. 매출은 아직 미미하다.",
+   "confidence": "high",
+   "why": "주력 제품이 마이크로원자로(KRONOS·ZEUS·LOKI)이고 KRONOS는 NRC 건설허가 심사 중이라 원전 테마의 직접 보유자다. 최근 주가 급등은 AI 데이터센터 전력 수요 서사와 Super Micro MOU가 함께 거론됐으므로 POWER_AI_INFRA를, 공군 AFWERX 연구계약 소식이 주가를 움직였으므로 DEFENSE_UNMANNED를 보조로 둔다.",
+   "evidenceUrls": [
+    "https://nanonuclearenergy.com/about-us/",
+    "https://www.fool.com/investing/2026/06/04/why-nano-nuclear-energy-powered-235-higher-in-may/",
+    "https://www.fool.com/investing/2026/06/17/why-nano-nuclear-energy-stock-is-charging-higher-t/",
+    "https://www.malaymail.com/news/money/mediaoutreach/2026/10/13/nano-nuclears-kronos-mmrtm-program-advancing-through-us-nrc-review-with-the-university-of-illinois-urbana-champaign/493768"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:59+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "NRIX": {
    "companyName": "Nurix Therapeutics, Inc.",
    "primaryTheme": "BIOTECH_HEALTHCARE",
@@ -8395,6 +9037,29 @@
    "overrideReason": "",
    "history": []
   },
+  "NVMI": {
+   "companyName": "Nova Ltd.",
+   "primaryTheme": "SEMI_EQUIPMENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "반도체 계측장비",
+   "businessSummary": "이스라엘 레호보트에 본사를 둔 반도체 공정 계측(metrology) 장비 회사로, 광학·X선·화학 계측 시스템과 소프트웨어를 로직·메모리·첨단 패키징 공정에 공급한다. 2025년 Sentronics Metrology를 인수해 웨이퍼 계측 센서 라인업도 갖췄다.",
+   "confidence": "high",
+   "why": "회사 소개와 제품 구성이 식각·증착 같은 공정 장비가 아니라 공정 제어용 계측 장비에 해당하며, 시장에서는 HBM·첨단 패키징 투자 확대와 함께 반도체 장비주로 움직인다는 Zacks 기사가 확인된다. 2026년 Q3 매출 증가와 패키징 분야 WMC 채택 소식도 같은 흐름이다.",
+   "evidenceUrls": [
+    "https://en.wikipedia.org/wiki/Nova_Ltd.",
+    "https://stockanalysis.com/quote/tlv/NVMI/company",
+    "https://www.barchart.com/story/news/3096184/nova-wmc-expanding-adoption-across-the-most-advanced-packaging-processes",
+    "https://finance.yahoo.com/quote/NVMI"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:12:46+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "NVT": {
    "companyName": "nVent Electric plc",
    "primaryTheme": "POWER_AI_INFRA",
@@ -8539,6 +9204,32 @@
      "overrideReason": ""
     }
    ]
+  },
+  "OKLO": {
+   "companyName": "Oklo Inc.",
+   "primaryTheme": "NUCLEAR",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "원전·SMR·AI 전력",
+   "businessSummary": "소형 원자로(Aurora 파워하우스)를 설계·건설해 직접 운영하고, 그 전력을 데이터센터 등 고객에게 판매하는 선진 원자력 기업이다. 사용후 핵연료 재활용과 방사성 동위원소 생산도 계획하고 있다.",
+   "confidence": "high",
+   "why": "본업이 소형 원자로 발전사(Aurora)이고, 최근 NRC 설계 기준 승인과 Switch 12GW 등 데이터센터 전력 계약 기사로 움직였다. 시장에서는 AI 데이터센터 전력 수요와 묶여 거래되므로 보조 테마는 POWER_AI_INFRA로 둔다.",
+   "evidenceUrls": [
+    "https://www.wikipedia.org/wiki/Oklo_Inc.",
+    "https://finance.yahoo.com/sectors/energy/articles/oklo-advances-12-nrc-aurora-172643927.html",
+    "https://www.nasdaq.com/articles/why-oklo-stock-soaring-friday",
+    "https://finance.yahoo.com/markets/stocks/articles/2-reasons-buy-surging-nuclear-170755802.html",
+    "https://www.ans.org/news/tag-oklo/step-1731952834/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:49+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "OKTA": {
    "companyName": "Okta, Inc.",
@@ -8854,6 +9545,30 @@
    "overrideReason": "",
    "history": []
   },
+  "PATH": {
+   "companyName": "UiPath, Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "RPA·AI 에이전트 자동화",
+   "businessSummary": "RPA(로봇 프로세스 자동화)를 중심으로 AI 에이전트·워크플로 오케스트레이션을 묶은 기업용 자동화 소프트웨어 플랫폼을 구독형으로 판매한다. 금융·헬스케어·제조·공공 등이 주요 고객이다.",
+   "confidence": "medium",
+   "why": "핵심 제품이 AI 에이전트와 RPA를 결합한 기업용 소프트웨어라 AI 소프트웨어 테마에 해당한다. 2026년 1월 약 23% 급락은 AI가 RPA 도구를 대체할 수 있다는 우려 때문이었고, 3월 실적 발표 뒤에도 AI 에이전트 전환 기대와 함께 움직였다는 보도가 있어 소프트웨어·AI 흐름으로 거래되는 것으로 본다. 다만 최근 6개월 기사에서 테마 묶음이 뚜렷이 확인되지는 않아 신뢰도는 medium이다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/path/company/",
+    "https://siliconangle.com/2026/03/11/despite-beating-expectations-posting-solid-guidance-uipaths-stock-slides-hours/",
+    "https://www.nasdaq.com/articles/heres-why-uipath-stock-crashed-23-january",
+    "https://www.businesswire.com/news/home/20260311599358/en",
+    "https://www.ibtimes.com.au/uipath-path-stock-trades-near-1010-amid-agentic-ai-push-eyes-q4-fiscal-2026-results-march-11-1862063"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:24+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "PBF": {
    "companyName": "PBF Energy Inc.",
    "primaryTheme": "OIL_GAS_ENERGY",
@@ -9043,6 +9758,31 @@
     }
    ]
   },
+  "PINS": {
+   "companyName": "Pinterest, Inc.",
+   "primaryTheme": "ADTECH_MEDIA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_DATA"
+   ],
+   "detail": "소셜 광고·AI 광고 플랫폼",
+   "businessSummary": "비주얼 발견(디스커버리) 소셜 플랫폼 Pinterest를 운영하며, 광고주에게 광고 상품을 판매하는 것이 주력 사업이다. AI 기반 광고 도구(Performance+)와 tvScientific 인수를 통한 커넥티드TV 광고로 수익을 넓히고 있다.",
+   "confidence": "high",
+   "why": "사업의 중심은 소셜 플랫폼 광고 매출이고, 최근 시장에서는 AI 광고 도구 Performance+와 AI 주도 광고 성장이 주가 재료로 언급된다. AI 소프트웨어는 광고 자동화 도구로만 걸쳐 있어 보조 테마로 둔다.",
+   "evidenceUrls": [
+    "https://www.nasdaq.com/articles/pinterests-ai-strategy-creating-long-term-value-investors",
+    "https://zacks.com/stock/news/2979288/pins-gains-217-in-3-months-as-ai-led-growth-builds-can-rally-last",
+    "https://finance.yahoo.com/markets/stocks/articles/pinterests-stock-soaring-better-expected-141232654.html",
+    "https://webarchive.library.unt.edu/web/20201207191959/https://investor.pinterestinc.com/investor-overview/default.aspx"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:04+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "PL": {
    "companyName": "Planet Labs PBC",
    "primaryTheme": "SPACE_LAUNCH_SATELLITES",
@@ -9180,6 +9920,31 @@
    "overrideReason": "",
    "history": []
   },
+  "POWL": {
+   "companyName": "Powell Industries, Inc.",
+   "primaryTheme": "POWER_AI_INFRA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "ENGINEERING_CONSTRUCTION"
+   ],
+   "detail": "AI 데이터센터 전력 병목",
+   "businessSummary": "전력 배전·제어용 맞춤형 스위치기어·배전반 등 전력설비를 설계·제조·서비스하며, 전력회사·석유가스·데이터센터 고객을 둔다. 2026년 기준 데이터센터 수주가 크게 늘어 수주잔고의 약 3분의 1이 데이터센터 관련이라는 보도가 있다.",
+   "confidence": "medium",
+   "why": "주력 제품이 데이터센터와 전력회사에 공급되는 배전·스위치기어 같은 전력설비이고, 2026년 회계 2분기 데이터센터 수주(4억 달러 이상)와 수주잔고 급증이 주가를 끌어올린 것으로 보도됐다. 다만 10-K의 세그먼트별 매출 비중은 확인하지 못해 신뢰도는 medium으로 둔다.",
+   "evidenceUrls": [
+    "https://finance.yahoo.com/markets/stocks/articles/powell-industries-inc-q2-2026-123000214.html",
+    "https://finance.yahoo.com/news/powell-industries-powl-became-direct-160757893.html",
+    "https://www.sec.gov/Archives/edgar/data/80420/000008042025000152/powl-20250930.htm",
+    "https://www.fool.com/earnings/call-transcripts/2026/05/05/powell-powl-q2-2026-earnings-call-transcript/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:35+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "PPTA": {
    "companyName": "Perpetua Resources Corp.",
    "primaryTheme": "GOLD_SILVER_COPPER",
@@ -9301,6 +10066,31 @@
      "overrideReason": ""
     }
    ]
+  },
+  "PRIM": {
+   "companyName": "Primoris Services Corporation",
+   "primaryTheme": "ENGINEERING_CONSTRUCTION",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "전력·데이터센터 시공",
+   "businessSummary": "전력·가스 배전과 송전 설비, 파이프라인, 재생에너지 프로젝트를 시공하는 전문 건설사다. 최근 데이터센터 전력·부지 공사 수주를 늘리고 있다.",
+   "confidence": "high",
+   "why": "유틸리티 부문 백로그 증가와 데이터센터 전력·부지·광케이블 공사 수주 확대가 2025~2026년 주가 상승의 주된 근거로 보도됐다. 발전·전력 인프라 수요가 함께 거론되어 보조 테마로 뒀다.",
+   "evidenceUrls": [
+    "https://www.nasdaq.com/articles/can-prim-capitalize-17b-data-center-infrastructure-opportunity",
+    "https://www.nasdaq.com/articles/primoris-gas-generation-push-key-catalyst-long-term-value",
+    "https://www.nasdaq.com/articles/will-strong-utilities-demand-drive-primoris-services-eps-higher",
+    "https://www.sec.gov/Archives/edgar/data/1361538/000155837024001719/prim-20231231x10k.htm"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:24+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "PRM": {
    "companyName": "Perimeter Solutions, Inc.",
@@ -9534,6 +10324,28 @@
      "overrideReason": ""
     }
    ]
+  },
+  "QLYS": {
+   "companyName": "Qualys, Inc.",
+   "primaryTheme": "CYBERSECURITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "클라우드 보안·취약점 관리",
+   "businessSummary": "클라우드 기반 IT·보안·컴플라이언스 SaaS를 제공한다. 주력 플랫폼은 Enterprise TruRisk Platform으로 취약점 탐지, 사이버 위험 정량화, 조치 검증을 담당한다.",
+   "confidence": "medium",
+   "why": "FY2025 10-K가 스스로를 클라우드 보안·컴플라이언스 기업으로 규정하고 있어 사이버보안 테마에 해당한다. 다만 최근 6개월 주가 동인을 다룬 기사는 실적·가이던스 중심이라 시장이 이 테마로 묶어 부르는지는 확인이 충분하지 않다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1107843/000110784325000009/qlys-20241231.htm",
+    "https://www.nasdaq.com/articles/qualys-qlys-soars-61-further-upside-left-stock"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:01+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
   },
   "QMCO": {
    "companyName": "Quantum Corporation",
@@ -10056,16 +10868,16 @@
   },
   "RIOT": {
    "companyName": "Riot Platforms, Inc.",
-   "primaryTheme": "DIGITAL_ASSETS",
+   "primaryTheme": "AI_NEOCLOUD",
    "suggestedTheme": null,
    "secondaryThemes": [
-    "AI_NEOCLOUD",
+    "DIGITAL_ASSETS",
     "POWER_AI_INFRA"
    ],
    "detail": "비트코인 채굴·AI 데이터센터 전환",
    "businessSummary": "비트코인 채굴이 여전히 매출의 대부분을 차지하며, 텍사스 Rockdale·Corsicana 부지를 AI/HPC 데이터센터로 전환해 AMD 등에 임대하는 사업을 키우고 있다.",
    "confidence": "medium",
-   "why": "[시장 테마 기준 재분류 2026-12-30] 2025년 연간 매출 6억 4,740만 달러 중 채굴 매출이 5억 7,630만 달러(약 89%)이고, 2026년 1분기도 매출 1억 6,720만 달러 중 채굴이 1억 1,190만 달러였다. 데이터센터 임대 매출은 3분기 1,840만 달러에 그쳐, 최근 매출 기준 주력은 채굴이다. 반면 AI/HPC 계약 총액은 약 380억 달러로 훨씬 크고 2027~2028년 인도 이후 매출화되므로 AI_NEOCLOUD와 POWER_AI_INFRA는 보조 태그로 둔다.",
+   "why": "[주가 동행 기준 재분류 2026-12-31] 최근 120거래일 시장 초과 수익률 상관이 AI 네오클라우드 0.48, 비트코인·디지털자산 0.28로 앞쪽과 더 같이 움직인다. [시장 테마 기준 재분류 2026-12-30] 2025년 연간 매출 6억 4,740만 달러 중 채굴 매출이 5억 7,630만 달러(약 89%)이고, 2026년 1분기도 매출 1억 6,720만 달러 중 채굴이 1억 1,190만 달러였다. 데이터센터 임대 매출은 3분기 1,840만 달러에 그쳐, 최근 매출 기준 주력은 채굴이다. 반면 AI/HPC 계약 총액은 약 380억 달러로 훨씬 크고 2027~2028년 인도 이후 매출화되므로 AI_NEOCLOUD와 POWER_AI_INFRA는 보조 태그로 둔다.",
    "evidenceUrls": [
     "https://www.riotplatforms.com/riot-platforms-reports-second-quarter-2026-financial-results-and-strategic-highlights/",
     "https://www.itiger.com/news/2616673366",
@@ -10075,10 +10887,35 @@
    "gateReasons": [],
    "method": "theme-v2",
    "taxonomyVersion": "us-v2",
-   "reviewedAt": "2026-12-30T18:31:19+09:00",
+   "reviewedAt": "2026-12-31T01:18:20+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": [
+    {
+     "companyName": "Riot Platforms, Inc.",
+     "primaryTheme": "DIGITAL_ASSETS",
+     "suggestedTheme": null,
+     "secondaryThemes": [
+      "AI_NEOCLOUD",
+      "POWER_AI_INFRA"
+     ],
+     "detail": "비트코인 채굴·AI 데이터센터 전환",
+     "businessSummary": "비트코인 채굴이 여전히 매출의 대부분을 차지하며, 텍사스 Rockdale·Corsicana 부지를 AI/HPC 데이터센터로 전환해 AMD 등에 임대하는 사업을 키우고 있다.",
+     "confidence": "medium",
+     "why": "[시장 테마 기준 재분류 2026-12-30] 2025년 연간 매출 6억 4,740만 달러 중 채굴 매출이 5억 7,630만 달러(약 89%)이고, 2026년 1분기도 매출 1억 6,720만 달러 중 채굴이 1억 1,190만 달러였다. 데이터센터 임대 매출은 3분기 1,840만 달러에 그쳐, 최근 매출 기준 주력은 채굴이다. 반면 AI/HPC 계약 총액은 약 380억 달러로 훨씬 크고 2027~2028년 인도 이후 매출화되므로 AI_NEOCLOUD와 POWER_AI_INFRA는 보조 태그로 둔다.",
+     "evidenceUrls": [
+      "https://www.riotplatforms.com/riot-platforms-reports-second-quarter-2026-financial-results-and-strategic-highlights/",
+      "https://www.itiger.com/news/2616673366",
+      "https://www.datacenterdynamics.com/en/news/amd-signs-additional-25mw-data-center-lease-with-riot-in-texas/",
+      "https://theenergymag.com/news/2026-01-16/riot-amd-texas-ai"
+     ],
+     "gateReasons": [],
+     "method": "theme-v2",
+     "taxonomyVersion": "us-v2",
+     "reviewedAt": "2026-12-30T18:31:19+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    },
     {
      "companyName": "Riot Platforms, Inc.",
      "primaryTheme": "DIGITAL_ASSETS_FINTECH",
@@ -10175,15 +11012,16 @@
   },
   "RMBS": {
    "companyName": "Rambus Inc.",
-   "primaryTheme": "SEMI_MEMORY_STORAGE",
+   "primaryTheme": "SEMI_CHIPS_MEMORY",
    "suggestedTheme": null,
    "secondaryThemes": [
+    "SEMI_MEMORY_STORAGE",
     "CYBERSECURITY"
    ],
    "detail": "메모리 인터페이스 칩",
    "businessSummary": "메모리 인터페이스 칩(DDR5 RCD 등 서버 메모리 모듈용 칩)과 실리콘 IP·보안 IP를 판매하는 팹리스 반도체 회사다. 2025 회계연도 제품 매출 3억 4,780만 달러(+41%)의 대부분이 메모리 인터페이스 칩에서 나온다.",
    "confidence": "high",
-   "why": "[시장 테마 기준 재분류 2026-12-30] 2025년 제품 매출(3억 4,780만 달러)의 대부분이 DDR5 RCD 등 메모리 인터페이스 칩이며, 이는 메모리·반도체 칩 사업이다. 보안 IP는 로열티·계약 매출 쪽의 보조 사업이라 CYBERSECURITY를 보조 태그로만 둔다. 10-K에서 회사를 반도체 기업으로 기술하고 있다.",
+   "why": "[주가 동행 기준 재분류 2026-12-31] 최근 120거래일 시장 초과 수익률 상관이 반도체 설계·제조 0.41, 메모리·스토리지 0.33로 앞쪽과 더 같이 움직인다. [시장 테마 기준 재분류 2026-12-30] 2025년 제품 매출(3억 4,780만 달러)의 대부분이 DDR5 RCD 등 메모리 인터페이스 칩이며, 이는 메모리·반도체 칩 사업이다. 보안 IP는 로열티·계약 매출 쪽의 보조 사업이라 CYBERSECURITY를 보조 태그로만 둔다. 10-K에서 회사를 반도체 기업으로 기술하고 있다.",
    "evidenceUrls": [
     "https://www.sec.gov/Archives/edgar/data/917273/000119312526057101/rmbs-20251231.htm",
     "https://www.itiger.com/news/2612421318",
@@ -10193,10 +11031,34 @@
    "gateReasons": [],
    "method": "theme-v2",
    "taxonomyVersion": "us-v2",
-   "reviewedAt": "2026-12-30T18:31:19+09:00",
+   "reviewedAt": "2026-12-31T01:18:20+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": [
+    {
+     "companyName": "Rambus Inc.",
+     "primaryTheme": "SEMI_MEMORY_STORAGE",
+     "suggestedTheme": null,
+     "secondaryThemes": [
+      "CYBERSECURITY"
+     ],
+     "detail": "메모리 인터페이스 칩",
+     "businessSummary": "메모리 인터페이스 칩(DDR5 RCD 등 서버 메모리 모듈용 칩)과 실리콘 IP·보안 IP를 판매하는 팹리스 반도체 회사다. 2025 회계연도 제품 매출 3억 4,780만 달러(+41%)의 대부분이 메모리 인터페이스 칩에서 나온다.",
+     "confidence": "high",
+     "why": "[시장 테마 기준 재분류 2026-12-30] 2025년 제품 매출(3억 4,780만 달러)의 대부분이 DDR5 RCD 등 메모리 인터페이스 칩이며, 이는 메모리·반도체 칩 사업이다. 보안 IP는 로열티·계약 매출 쪽의 보조 사업이라 CYBERSECURITY를 보조 태그로만 둔다. 10-K에서 회사를 반도체 기업으로 기술하고 있다.",
+     "evidenceUrls": [
+      "https://www.sec.gov/Archives/edgar/data/917273/000119312526057101/rmbs-20251231.htm",
+      "https://www.itiger.com/news/2612421318",
+      "https://marketchameleon.com/articles/b/2026/2/3/rambus-sets-record-product-revenue-cash-flow-fiscal-2025",
+      "https://www.sec.gov/Archives/edgar/data/917273/000119312526096479/d931669dars.pdf"
+     ],
+     "gateReasons": [],
+     "method": "theme-v2",
+     "taxonomyVersion": "us-v2",
+     "reviewedAt": "2026-12-30T18:31:19+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    },
     {
      "companyName": "Rambus Inc.",
      "primaryTheme": "SEMI_CHIPS_MEMORY",
@@ -10428,6 +11290,31 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-17T08:14:32+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "S": {
+   "companyName": "SentinelOne, Inc.",
+   "primaryTheme": "CYBERSECURITY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_DATA"
+   ],
+   "detail": "사이버보안·AI 보안",
+   "businessSummary": "AI 기반 엔드포인트·클라우드·ID 보안 플랫폼 Singularity를 기업에 제공하는 사이버보안 회사다. Purple AI 등 AI 네이티브 보안 제품도 판매한다.",
+   "confidence": "high",
+   "why": "본업이 엔드포인트·클라우드 위협 탐지·대응 플랫폼이라 보안주로 묶인다. 최근에는 AI 거버넌스·소프트웨어 안전 이슈가 보안주 강세와 함께 언급되며, AI 보안 제품은 보조 테마로 둔다. 티커 S는 현재 SentinelOne(NYSE: S)으로 거래된다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/s/company/",
+    "https://s28.q4cdn.com/399982429/files/doc_financials/2026/q4/SentinelOne-Inc-Q4-26-10K_Filed.pdf",
+    "https://www.businesswire.com/news/home/20260312383715/en/",
+    "https://www.benzinga.com/quote/S/charts"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:59+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -10675,6 +11562,29 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:33:14+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "SEZL": {
+   "companyName": "Sezzle Inc.",
+   "primaryTheme": "FINTECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "BNPL 후불결제",
+   "businessSummary": "온라인 가맹점에 분할결제(BNPL) 결제 플랫폼을 제공하고, 가맹점 수수료와 소비자 유료 멤버십으로 수익을 낸다. 소비자 신용 위험은 가맹점이 지지 않는다.",
+   "confidence": "high",
+   "why": "분할결제 플랫폼이라 핀테크 결제 테마에 해당하고, 최근 주가도 BNPL 업계 뉴스와 분기 실적(Q3 실적 상향)에 따라 움직인 것으로 보인다. 다만 2026년 최근 6개월 기사에서 주가 이유를 명확히 확인하지 못했다.",
+   "evidenceUrls": [
+    "https://www.sec.gov/Archives/edgar/data/1662991/000166299126000016/szl-20251231.htm",
+    "https://www.financialcontent.com/article/stockstory-2025-12-3-sezzle-sezl-stock-trades-up-here-is-why",
+    "https://en.cryptonomist.ch/stocks/sezzle/",
+    "https://stockanalysis.com/stocks/SEZL"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:43+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -11131,6 +12041,32 @@
    "overrideReason": "",
    "history": []
   },
+  "SMR": {
+   "companyName": "NuScale Power Corporation",
+   "primaryTheme": "NUCLEAR",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA"
+   ],
+   "detail": "소형모듈원전 SMR",
+   "businessSummary": "소형 모듈형 원자로(SMR) 설계·판매 회사로, 77MWe급 발전 모듈과 설계, 인허가 지원, 시운전, 운영자 교육, 연료 관리 서비스를 제공한다. Ebara Elliott Energy와 산업용 압축기 개발 협력도 한다.",
+   "confidence": "high",
+   "why": "회사의 핵심 제품이 SMR 발전 모듈이라 원전 테마에 직접 해당한다. 시장에서는 원전 정책 수혜(2026년 1월 트럼프 행정부 원자력 로드맵 관련 급등)와 AI 데이터센터 전력 수요 기대와 함께 움직인다는 보도가 많아 POWER_AI_INFRA를 보조로 둔다. 다만 2026년 하반기 주가 하락 요인으로 Fluor 지분 매각, 희석, 목표가 하향 등 회사 고유 요인도 같이 보도됐다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/smr/company/",
+    "https://www.nuscalepower.com/press-releases/2026/nuscale-power-reports-fourth-quarter-and-full-year-2025-results",
+    "https://www.fool.com/coverage/stock-market-today/2026/01/05/stock-market-today-jan-5-nuscale-power-surges-on-nuclear-policy-tailwinds",
+    "https://www.nasdaq.com/articles/why-nuscale-power-stock-jumped-nearly-24-start-2026",
+    "https://www.nasdaq.com/articles/nuscale-power-bets-small-modular-reactors-ai-drives-new-wave-electricity-demand"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:52+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "SMTC": {
    "companyName": "Semtech Corporation",
    "primaryTheme": "OPTICAL_INTERCONNECT",
@@ -11152,6 +12088,33 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:34:40+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "SNAP": {
+   "companyName": "Snap Inc.",
+   "primaryTheme": "ADTECH_MEDIA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_DATA"
+   ],
+   "detail": "소셜 광고 플랫폼",
+   "businessSummary": "스냅챗 메신저·카메라 앱을 운영하며 광고 매출이 주력이다. AR 안경 Specs(2,195달러, 2026년 공개)와 AR 렌즈 개발 도구도 함께 하고 있다.",
+   "confidence": "high",
+   "why": "매출의 대부분이 스냅챗 광고에서 나오고, 주가는 광고 경쟁(Meta·TikTok)과 DAU·광고 매출 발표에 따라 움직인다. 2026년 2분기 실적과 광고 압박 관련 기사가 주가 변동의 주된 이유로 나왔다. Specs의 AI 렌즈와 개발 도구는 보조 태그로만 둔다.",
+   "evidenceUrls": [
+    "https://investor.snap.com/news/news-details/2026/Snap-Inc--Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/",
+    "https://www.benzinga.com/analyst-stock-ratings/reiteration/26/02/50426387/snap-grapples-with-meta-tiktok-as-ad-pressure-mounts",
+    "https://www.businesswire.com/news/home/20260612154498/en/",
+    "https://axios.com/2026/06/16/snaps-ar-glasses-specs",
+    "https://www.tradingview.com/news/gurufocus:f77ade8b6094b:0-snap-unveils-2-195-ar-glasses-as-stock-falls-nearly-30/",
+    "https://finance.yahoo.com/quote/SNAP"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:13+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -12476,6 +13439,28 @@
    "overrideReason": "",
    "history": []
   },
+  "TWLO": {
+   "companyName": "Twilio Inc.",
+   "primaryTheme": "SOFTWARE_AI_DATA",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "AI 음성·통신 플랫폼",
+   "businessSummary": "클라우드 커뮤니케이션 플랫폼(CPaaS)으로 문자·음성·이메일 등 통신 API를 기업에 제공한다. 최근에는 음성 AI와 AI 에이전트 연결 인프라로 성장 동력을 얻고 있다.",
+   "confidence": "medium",
+   "why": "기업용 클라우드 API 플랫폼이며 음성 AI 매출 급증과 AI 에이전트 통신 인프라 역할이 최근 기사에서 주가 상승 이유로 반복 언급된다. 다만 통신 인프라라 목록의 정확한 테마가 없어 소프트웨어·AI로 분류했고, 확인된 기사는 2026년 실적·AI 전략 중심이다.",
+   "evidenceUrls": [
+    "https://finance.yahoo.com/news/twilio-twlo-gains-momentum-ai-120701049.html",
+    "https://www.zacks.com/stock/news/2988190/twilios-new-ai-platform-can-it-unlock-a-bigger-growth-story",
+    "https://www.barchart.com/story/news/1744807/twilio-just-reported-its-fastest-growth-since-2022-ai-is-helping-not-hurting-twlo-stock"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:48+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "TWST": {
    "companyName": "Twist Bioscience Corporation",
    "primaryTheme": "GENOMICS_DIAGNOSTICS",
@@ -12630,6 +13615,32 @@
     }
    ]
   },
+  "UAMY": {
+   "companyName": "United States Antimony Corporation",
+   "primaryTheme": "RARE_EARTH_CRITICAL",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "GOLD_SILVER_COPPER"
+   ],
+   "detail": "안티모니·방산 전략광물",
+   "businessSummary": "미국 몬태나·아이다호 기반 안티모니 생산·제련 회사로, 안티모니 금속 잉곳을 생산하고 제올라이트 광산과 금·은 회수 사업도 한다. 드론 사업은 확인되지 않았다.",
+   "confidence": "medium",
+   "why": "미 국방물자청(DLA)과 최대 5년·2억4500만 달러 규모 안티모니 금속 공급 계약을 맺었고, 몬태나 제련소 확장에 국방생산법(DPA) 2700만 달러 지원을 받았다. 시장은 중국 수출 제한 속에서 북미 유일 안티모니 공급원이라는 점으로 주가를 움직였다. 금·은은 회수 사업에서 나오는 부수 매출이다.",
+   "evidenceUrls": [
+    "https://www.mining.com/united-states-antimony-stock-jumps-after-245m-pentagon-contract-win/",
+    "https://www.mining.com/us-antimony-receives-27m-defense-production-act-funding/",
+    "https://www.nasdaq.com/articles/could-us-antimony-be-best-way-play-rising-demand-antimony",
+    "https://stockanalysis.com/stocks/uamy/company/",
+    "https://www.sec.gov/Archives/edgar/data/0000101538/000110465925112528/tm2531385d1_ex99-1.htm"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:16:01+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "UCTT": {
    "companyName": "Ultra Clean Holdings, Inc.",
    "primaryTheme": "SEMI_EQUIPMENT",
@@ -12648,6 +13659,56 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:47:34+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "UEC": {
+   "companyName": "Uranium Energy Corp.",
+   "primaryTheme": "NUCLEAR",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "우라늄·원전 연료",
+   "businessSummary": "텍사스 코퍼스크리스티에 본사를 둔 미국 우라늄 채굴·생산 기업으로, 와이오밍 Christensen Ranch·Irigaray와 텍사스 Burke Hollow에서 ISR 방식으로 생산하며 캐나다 Roughrider와 Sweetwater 자산을 보유하고 있다. 정제·전환 시설(USA Uranium Refining & Conversion)도 추진 중이다.",
+   "confidence": "high",
+   "why": "매출과 주가 모두 우라늄 가격에 직접 연동되며, 시장에서는 원전 연료 테마로 거래된다. 2026년 기사에서도 우라늄 가격 상승, 생산 확대, 원전주(Oklo·NuScale) 동조 움직임이 주가 상승 이유로 반복해서 언급됐다.",
+   "evidenceUrls": [
+    "https://www.barchart.com/story/news/658169/uranium-energy-corp-reports-results-for-second-quarter-of-fiscal-2026",
+    "https://stockanalysis.com/stocks/uec/company",
+    "https://www.sec.gov/Archives/edgar/data/0001334933/000143774925029806/ex_863979.htm",
+    "https://www.trefis.com/stock/uec/articles2/588385/uec-stock-surges-28-with-a-6-day-winning-spree-on-surging-uranium-prices/2026-01-23",
+    "https://247wallst.com/investing/2026/09/29/uranium-energy-surges-6-as-multi-mine-ramp-delivers-93-13-realized-uranium-price-oklo-and-nuscale-power-tick-up/",
+    "https://finance.yahoo.com/sectors/energy/articles/td-securities-reiterates-buy-rating-173636888.html"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:14:08+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "UMAC": {
+   "companyName": "Unusual Machines, Inc.",
+   "primaryTheme": "DEFENSE_UNMANNED",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "드론·방산 부품",
+   "businessSummary": "FPV 드론 영상 고글(Fat Shark)·드론 부품 제조·유통 회사다. 모터·배터리(Upgrade Energy 인수)·카메라·영상 송신기 등 드론 부품을 미국 내 생산으로 공급하며, Powerus 등 방산 드론 업체에 부품을 판매한다.",
+   "confidence": "high",
+   "why": "미 국방부 Drone Dominance 프로그램과 트럼프 행정부의 드론 공급망 국산화 기대로 주가가 움직였고, 2026년 5월 Powerus 관련 상승도 방산 드론 수요가 원인으로 보도됐다. 실제로 Powerus 방산 드론용 모터·배터리·카메라 주문($16.9M, 2026-10-22 발표)과 배터리 업체 Upgrade Energy 인수(2026-10-19 종결)를 갖고 있다. 다만 펀딩 협상은 보도 단계라 확정 사실로 보지 않는다.",
+   "evidenceUrls": [
+    "https://www.accessnewswire.com/viewarticle.aspx?id=1239805",
+    "https://www.barchart.com/story/news/2208245/unusual-machines-stock-looks-like-a-winner-as-trump-backs-drone-makers?.tsrc=rss",
+    "https://finance.yahoo.com/markets/stocks/articles/drone-stocks-surge-unusual-machines-192255992.html",
+    "https://dronexl.co/2026/10/26/unusual-machines-upgrade-energy-battery-chinese-cells/",
+    "https://stockanalysis.com/stocks/umac/company",
+    "https://www.sec.gov/Archives/edgar/data/1956955/000168316825001929/unusual_i10k-123124.htm"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:12:53+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
@@ -12792,6 +13853,32 @@
     }
    ]
   },
+  "UUUU": {
+   "companyName": "Energy Fuels Inc.",
+   "primaryTheme": "RARE_EARTH_CRITICAL",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "NUCLEAR"
+   ],
+   "detail": "희토류·우라늄 겸업",
+   "businessSummary": "미국 유타주 White Mesa Mill을 중심으로 우라늄 채굴·판매를 주력으로 하며, 모나자이트 등에서 희토류(NdPr·중희토류) 분리·산화물 생산으로 사업을 넓히고 있다. 호주 ASM 인수(2026년 8월 완료)로 금속·합금 사업을 더했고, Vacuumschmelze 인수(2027년 초 종결 예정)를 추진 중이다.",
+   "confidence": "high",
+   "why": "최근 주가 급등 이유가 희토류 원료 공급 계약, 미국 중요광물 비축 계획(Project Vault), 희토류 자석 기업 인수 발표 등 희토류·전략광물 뉴스에 집중돼 있다. 우라늄은 매출 대부분을 차지하는 핵심 사업이지만 시장은 희토류 전환 기대로 거래하며, 우라늄은 원전 테마로 보조 분류했다.",
+   "evidenceUrls": [
+    "https://fool.com/coverage/market-movers/2026/12/26/why-energy-fuels-stock-rocketed-14-2-higher-this-week",
+    "https://finance.yahoo.com/news/energy-fuels-uuuu-soars-16-145155857.html",
+    "https://www.barchart.com/story/news/2598432/energy-fuels-announces-definitive-agreement-to-acquire-vac-for-1-9-billion-equity-value",
+    "https://www.morningstar.com/news/pr-newswire/20261104to89432/energy-fuels-announces-q3-2026-results",
+    "https://investors.energyfuels.com/news-releases?l=50"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:16:08+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "VCYT": {
    "companyName": "Veracyte, Inc.",
    "primaryTheme": "GENOMICS_DIAGNOSTICS",
@@ -12831,6 +13918,62 @@
      "method": "llm:claude-haiku-5-5+websearch",
      "taxonomyVersion": "us-v1",
      "reviewedAt": "2026-11-08T15:52:15+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    }
+   ]
+  },
+  "VECO": {
+   "companyName": "Veeco Instruments Inc.",
+   "primaryTheme": "SEMI_EQUIPMENT",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "OPTICAL_INTERCONNECT"
+   ],
+   "detail": "AI 광통신 레이저 장비",
+   "businessSummary": "반도체·광소자 제조용 MOCVD, 이온빔 증착, MBE, 어닐링 장비를 만든다. 2026년 주가는 AI 데이터센터용 InP 레이저(800G·1.6T 트랜시버) 제조 장비 대규모 수주가 주도했고, Axcelis와의 합병은 2027년 1분기 마감 예정이다.",
+   "confidence": "medium",
+   "why": "[주가 동행 기준 재분류 2026-12-31] 최근 120거래일 시장 초과 수익률 상관이 반도체 장비 0.61, 광통신 0.46로 앞쪽과 더 같이 움직인다. 2026년 기사들은 AI 데이터센터용 InP 레이저·광트랜시버 제조 장비 수주(약 2.5억 달러, Lumina·Spector·NSA500 등)를 주가 급등 이유로 가장 많이 꼽는다. 본업은 반도체 장비라 SEMI_EQUIPMENT를 보조로 둔다.",
+   "evidenceUrls": [
+    "https://www.fool.com/investing/2026/10/07/why-veeco-instruments-stock-crushed-it-last-month",
+    "https://www.ibtimes.com.au/veeco-instruments-surges-19-massive-250m-ai-laser-orders-despite-q1-miss-1868311",
+    "https://invezz.com/au/news/2026/06/09/veeco-stock-soars-on-nsa500-order-as-chip-demand-gains-momentum/",
+    "https://semiconductor-today.com/news_items/2026/may/veeco-060526.shtml",
+    "https://www.yolegroup.com/industry-news/veeco-announces-250-million-in-equipment-orders-for-manufacturing-indium-phosphide-lasers/",
+    "https://www.nasdaq.com/press-release/axcelis-technologies-and-veeco-instruments-combine-creating-leading-semiconductor",
+    "https://finviz.com/news/413093/axcelis-technologies-and-veeco-instruments-provide-update-on-expected-timing-of-merger-closing"
+   ],
+   "gateReasons": [],
+   "method": "theme-v2",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:18:20+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": [
+    {
+     "companyName": "Veeco Instruments Inc.",
+     "primaryTheme": "OPTICAL_INTERCONNECT",
+     "suggestedTheme": null,
+     "secondaryThemes": [
+      "SEMI_EQUIPMENT"
+     ],
+     "detail": "AI 광통신 레이저 장비",
+     "businessSummary": "반도체·광소자 제조용 MOCVD, 이온빔 증착, MBE, 어닐링 장비를 만든다. 2026년 주가는 AI 데이터센터용 InP 레이저(800G·1.6T 트랜시버) 제조 장비 대규모 수주가 주도했고, Axcelis와의 합병은 2027년 1분기 마감 예정이다.",
+     "confidence": "medium",
+     "why": "2026년 기사들은 AI 데이터센터용 InP 레이저·광트랜시버 제조 장비 수주(약 2.5억 달러, Lumina·Spector·NSA500 등)를 주가 급등 이유로 가장 많이 꼽는다. 본업은 반도체 장비라 SEMI_EQUIPMENT를 보조로 둔다.",
+     "evidenceUrls": [
+      "https://www.fool.com/investing/2026/10/07/why-veeco-instruments-stock-crushed-it-last-month",
+      "https://www.ibtimes.com.au/veeco-instruments-surges-19-massive-250m-ai-laser-orders-despite-q1-miss-1868311",
+      "https://invezz.com/au/news/2026/06/09/veeco-stock-soars-on-nsa500-order-as-chip-demand-gains-momentum/",
+      "https://semiconductor-today.com/news_items/2026/may/veeco-060526.shtml",
+      "https://www.yolegroup.com/industry-news/veeco-announces-250-million-in-equipment-orders-for-manufacturing-indium-phosphide-lasers/",
+      "https://www.nasdaq.com/press-release/axcelis-technologies-and-veeco-instruments-combine-creating-leading-semiconductor",
+      "https://finviz.com/news/413093/axcelis-technologies-and-veeco-instruments-provide-update-on-expected-timing-of-merger-closing"
+     ],
+     "gateReasons": [],
+     "method": "llm:claude-haiku-5-5+websearch",
+     "taxonomyVersion": "us-v2",
+     "reviewedAt": "2026-12-31T01:13:15+09:00",
      "overrideByUser": false,
      "overrideReason": ""
     }
@@ -13154,6 +14297,30 @@
    "overrideReason": "",
    "history": []
   },
+  "W": {
+   "companyName": "Wayfair Inc.",
+   "primaryTheme": "INTERNET_CONSUMER_TECH",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "CONSUMER_OTHER"
+   ],
+   "detail": "온라인 가구 이커머스",
+   "businessSummary": "온라인 가구·홈굿즈 이커머스 회사로, 약 1,400만 개 상품을 1만 1천여 공급사로부터 받아 Wayfair, Joss & Main, AllModern, Birch Lane, Perigold 등 자체 사이트에서 판매한다. 주 시장은 미국이다.",
+   "confidence": "high",
+   "why": "핵심 사업이 이커머스 플랫폼 운영이라 이 테마에 해당한다. 2026년 주가 상승은 2분기·3분기 실적 호조와 미국 매출 성장 가속, 애널리스트 목표가 상향이 주요 원인으로 보도됐다. 가구·소비재 리테일 성격은 보조 테마로 둔다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/w/company/",
+    "https://www.fool.com/investing/2026/11/04/why-wayfair-stock-is-up-today/?.tsrc=rss",
+    "https://finance.yahoo.com/markets/stocks/articles/why-wayfair-w-stock-today-191655254.html"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:15:15+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "WDC": {
    "companyName": "Western Digital Corporation",
    "primaryTheme": "SEMI_MEMORY_STORAGE",
@@ -13356,6 +14523,34 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-25T08:14:13+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "WOLF": {
+   "companyName": "Wolfspeed, Inc. (NYSE: WOLF, 구 Cree)",
+   "primaryTheme": "SEMI_CHIPS_MEMORY",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "POWER_AI_INFRA",
+    "AI_DC_HARDWARE"
+   ],
+   "detail": "실리콘카바이드 전력반도체",
+   "businessSummary": "노스캐롤라이나 더럼에 본사를 둔 실리콘카바이드(SiC) 기판·전력반도체 제조사로, SiC 쇼트키 다이오드·MOSFET·전력모듈을 전기차와 산업용으로 공급한다. 최근에는 AI 데이터센터용 전력모듈 출시와 Micron과의 지분·공급 거래로 주목받고 있다.",
+   "confidence": "medium",
+   "why": "SiC 전력반도체(MOSFET·다이오드)를 직접 설계·제조하는 회사라 반도체 테마에 해당한다. 2026년 주가 급등은 AI 데이터센터 전력모듈 출시와 Citrini 리서치 강세 전망, 숏 스퀴즈, 2026년 12월 Micron 6억 달러 거래 뉴스로 움직였으므로 AI 전력 테마를 보조로 둔다.",
+   "evidenceUrls": [
+    "https://www.fool.com/investing/2026/12/17/why-wolfspeed-stock-just-jumped/",
+    "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
+    "https://finance.yahoo.com/markets/stocks/articles/why-wolfspeed-wolf-one-best-143920194.html",
+    "https://finance.yahoo.com/markets/stocks/articles/wolfspeed-wolf-climbs-18-launch-003349089.html",
+    "https://finance.yahoo.com/news/wolfspeed-shares-extend-rally-citrini-133843873.html",
+    "https://s29.q4cdn.com/278875087/files/doc_financials/2026/ar/2026-annual-report.pdf"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2026-12-31T01:13:10+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []

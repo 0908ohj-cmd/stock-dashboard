@@ -77,3 +77,8 @@ def test_강한_종목은_모든_종목을_강한_순으로_돌려준다():
     assert out[0]['theme'] == 'UNCLASSIFIED' and out[0]['sectorRank'] is None
     assert out[1]['sectorRank'] == 1 and abs(out[1]['offHigh']) < 1e-6 and out[1]['gap10'] > 0
     assert ss.strong_stocks({}, {}, IDX[-1], []) == []
+
+
+def test_표본이_부족한_섹터는_따로_알려준다():
+    bars, th = _bars(A=(1, 1, 2), B=(1, 1, 3), C=(1, 1, 1), HOLDING_OTHER=(9, 9, 1))
+    assert ss.thin_sectors(bars, th, IDX[-1]) == [('A', 2), ('C', 1)]

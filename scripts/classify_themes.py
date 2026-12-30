@@ -33,8 +33,9 @@ SAVE_EVERY = 10
 _EXCLUDE = {'QQQ', 'IWM', 'IXIC', 'KOSPI', 'KOSDAQ', 'NASDAQ'}
 
 _TICKER_FILES = {
-    'us': ['us.tickers', 'us_10ema.tickers'],
-    'kr': ['kospi.tickers', 'kosdaq.tickers', 'kospi_10ema.tickers', 'kosdaq_10ema.tickers'],
+    'us': ['us.tickers', 'us_10ema.tickers', 'us_sector_extra.tickers'],
+    'kr': ['kospi.tickers', 'kosdaq.tickers', 'kospi_10ema.tickers', 'kosdaq_10ema.tickers',
+           'kospi_sector.tickers', 'kosdaq_sector.tickers'],
 }
 
 
