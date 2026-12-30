@@ -1,7 +1,7 @@
 {
  "market": "kr",
  "taxonomyVersion": "kr-v2",
- "updatedAt": "2026-12-31T01:18:20+09:00",
+ "updatedAt": "2026-12-31T01:32:04+09:00",
  "records": {
   "000120": {
    "companyName": "CJ대한통운",
@@ -15589,26 +15589,49 @@
    "history": []
   },
   "420610": {
-   "companyName": "미확인 (종목코드 420610의 정식 회사명을 확인하지 못함)",
-   "primaryTheme": "UNCLASSIFIED",
-   "suggestedTheme": "UNCLASSIFIED",
+   "companyName": "인텔리빅스",
+   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "suggestedTheme": null,
    "secondaryThemes": [],
-   "detail": "사업 미확인",
-   "businessSummary": "회사명과 사업 내용을 확인하지 못했다. 2026-10-30 상장된 신규 종목으로 보이나, 확인된 사업 정보가 없다.",
-   "confidence": "low",
-   "why": "검색과 stockhub.kr 페이지에서 회사명·사업·세그먼트 매출을 찾지 못했다. 페이지에는 상장일(2026.10.30)과 시세만 있다. 근거 없이 테마를 고르면 안 되므로 UNCLASSIFIED로 둔다. DART 사업보고서 또는 KRX KIND에서 회사명을 확인해야 한다.",
+   "detail": "AI 영상 안전관제",
+   "businessSummary": "영상분석 AI를 기반으로 공공·산업·교통 안전관제 플랫폼(GenAMS)과 AI 카메라, 순찰로봇을 공급한다.",
+   "confidence": "medium",
+   "why": "[주간 점검 2026-12-31] 영상분석 AI로 공공·산업 안전관제 플랫폼(GenAMS)을 공급하는 AI 소프트웨어 회사. 2026-10-30 상장이라 주가 동행은 아직 재지 못했다.",
    "evidenceUrls": [
+    "https://byline.network/2026/02/3-379/",
+    "https://m.ddaily.co.kr/page/view/2026101613414919940",
+    "https://kr.investing.com/news/stock-market-news/article-2150266",
     "https://stockhub.kr/en/stock/420610"
    ],
-   "gateReasons": [
-    "신뢰도 low"
-   ],
-   "method": "llm:claude-haiku-5-5+websearch",
+   "gateReasons": [],
+   "method": "theme-v2",
    "taxonomyVersion": "kr-v2",
-   "reviewedAt": "2026-11-13T17:34:47+09:00",
+   "reviewedAt": "2026-12-31T01:32:04+09:00",
    "overrideByUser": false,
    "overrideReason": "",
-   "history": []
+   "history": [
+    {
+     "companyName": "미확인 (종목코드 420610의 정식 회사명을 확인하지 못함)",
+     "primaryTheme": "UNCLASSIFIED",
+     "suggestedTheme": "UNCLASSIFIED",
+     "secondaryThemes": [],
+     "detail": "사업 미확인",
+     "businessSummary": "회사명과 사업 내용을 확인하지 못했다. 2026-10-30 상장된 신규 종목으로 보이나, 확인된 사업 정보가 없다.",
+     "confidence": "low",
+     "why": "검색과 stockhub.kr 페이지에서 회사명·사업·세그먼트 매출을 찾지 못했다. 페이지에는 상장일(2026.10.30)과 시세만 있다. 근거 없이 테마를 고르면 안 되므로 UNCLASSIFIED로 둔다. DART 사업보고서 또는 KRX KIND에서 회사명을 확인해야 한다.",
+     "evidenceUrls": [
+      "https://stockhub.kr/en/stock/420610"
+     ],
+     "gateReasons": [
+      "신뢰도 low"
+     ],
+     "method": "llm:claude-haiku-5-5+websearch",
+     "taxonomyVersion": "kr-v2",
+     "reviewedAt": "2026-11-13T17:34:47+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    }
+   ]
   },
   "425040": {
    "companyName": "티이엠씨",
@@ -15969,25 +15992,52 @@
   },
   "443670": {
    "companyName": "에스피소프트",
-   "primaryTheme": "SOFTWARE_AI_PLATFORM",
+   "primaryTheme": "CYBERSECURITY",
    "suggestedTheme": null,
-   "secondaryThemes": [],
-   "detail": "클라우드 IT 솔루션",
+   "secondaryThemes": [
+    "SOFTWARE_AI_PLATFORM"
+   ],
+   "detail": "MS 보안·클라우드 솔루션",
    "businessSummary": "MS 소프트웨어 라이선스(SPLA 등) 유통과 클라우드 가상 데스크탑(DaaS), 멀티미디어 콘텐츠 관리 솔루션을 제공하는 클라우드 기반 IT 솔루션 회사다. 2026년 2분기 기준 MS소프트웨어 48%, 유호스트 33%, 솔루션 15%, DaaS 3%의 매출 구성이다.",
    "confidence": "medium",
-   "why": "사업 구성이 MS 소프트웨어 유통과 클라우드 기반 IT 서비스·DaaS·솔루션에 집중되어 있어 소프트웨어·IT 서비스 테마로 분류했다. 부문 비중은 Butler 자료에만 있는 2차 출처 수치이고 DART 사업보고서 원문은 이번 검색에서 열지 못해 확인하지 못했다.",
+   "why": "[주간 점검 2026-12-31] 시세 사이트의 보안주(정보) 테마에 속하고 2026년 12월 보안주 강세일에 함께 급등했다. MS 보안 솔루션 판매와 딥페이크 탐지 앱을 갖고 있다. 최근 120거래일 상관: 보안 0.31, AI·소프트웨어 0.03.",
    "evidenceUrls": [
+    "https://www.widedaily.com/news/articleView.html?idxno=305549",
+    "https://www.widedaily.com/news/articleView.html?idxno=305589",
+    "https://www.finance-scope.com/article/view/scp202604230014",
     "https://www.butler.works/ko/companies/01381391",
     "https://file.alphasquare.co.kr/media/pdfs/company-report/IBK20241119에스피소프트.pdf",
     "https://www.morningstar.com.au/investments/security/XKRX/443670/summary"
    ],
    "gateReasons": [],
-   "method": "llm:claude-haiku-5-5+websearch",
+   "method": "theme-v2",
    "taxonomyVersion": "kr-v2",
-   "reviewedAt": "2026-11-08T16:03:49+09:00",
+   "reviewedAt": "2026-12-31T01:32:04+09:00",
    "overrideByUser": false,
    "overrideReason": "",
-   "history": []
+   "history": [
+    {
+     "companyName": "에스피소프트",
+     "primaryTheme": "SOFTWARE_AI_PLATFORM",
+     "suggestedTheme": null,
+     "secondaryThemes": [],
+     "detail": "클라우드 IT 솔루션",
+     "businessSummary": "MS 소프트웨어 라이선스(SPLA 등) 유통과 클라우드 가상 데스크탑(DaaS), 멀티미디어 콘텐츠 관리 솔루션을 제공하는 클라우드 기반 IT 솔루션 회사다. 2026년 2분기 기준 MS소프트웨어 48%, 유호스트 33%, 솔루션 15%, DaaS 3%의 매출 구성이다.",
+     "confidence": "medium",
+     "why": "사업 구성이 MS 소프트웨어 유통과 클라우드 기반 IT 서비스·DaaS·솔루션에 집중되어 있어 소프트웨어·IT 서비스 테마로 분류했다. 부문 비중은 Butler 자료에만 있는 2차 출처 수치이고 DART 사업보고서 원문은 이번 검색에서 열지 못해 확인하지 못했다.",
+     "evidenceUrls": [
+      "https://www.butler.works/ko/companies/01381391",
+      "https://file.alphasquare.co.kr/media/pdfs/company-report/IBK20241119에스피소프트.pdf",
+      "https://www.morningstar.com.au/investments/security/XKRX/443670/summary"
+     ],
+     "gateReasons": [],
+     "method": "llm:claude-haiku-5-5+websearch",
+     "taxonomyVersion": "kr-v2",
+     "reviewedAt": "2026-11-08T16:03:49+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    }
+   ]
   },
   "448900": {
    "companyName": "한국피아이엠",

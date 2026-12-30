@@ -26,7 +26,7 @@
     {"code": "DIGITAL_ASSETS", "label": "비트코인·디지털자산", "main": true, "desc": "암호화폐 거래소·채굴·트레저리, 블록체인 금융"},
     {"code": "FINTECH", "label": "핀테크", "main": true, "desc": "온라인 증권·대출·결제·디지털 보험"},
     {"code": "RARE_EARTH_CRITICAL", "label": "희토류·전략광물", "main": true, "desc": "희토류·영구자석, 텅스텐, 리튬 등 전략 광물"},
-    {"code": "GENOMICS_DIAGNOSTICS", "label": "유전체·정밀진단", "main": true, "desc": "유전체 분석 장비, 암 조기진단·액체생검, 분자진단"},
+    {"code": "GENOMICS_DIAGNOSTICS", "label": "유전체·정밀진단", "main": true, "desc": "유전체 분석 장비, 암 조기진단·액체생검, 분자진단, 이들과 함께 움직이는 AI 생명과학 플랫폼"},
     {"code": "ADDITIVE_MANUFACTURING", "label": "3D프린팅·첨단제조", "main": true, "desc": "금속 3D 프린팅 등 첨단 제조 장비·서비스"},
     {"code": "BIOTECH_HEALTHCARE", "label": "바이오·신약", "main": false, "desc": "신약 개발, 제약"},
     {"code": "MEDICAL_DEVICE", "label": "의료기기·헬스케어", "main": false, "desc": "의료기기, 디지털 헬스케어, 병원·건강보험"},

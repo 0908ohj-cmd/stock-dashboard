@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v2",
- "updatedAt": "2026-12-31T01:18:20+09:00",
+ "updatedAt": "2026-12-31T01:32:04+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -11445,28 +11445,55 @@
   },
   "SDGR": {
    "companyName": "Schrödinger, Inc.",
-   "primaryTheme": "SOFTWARE_AI_DATA",
+   "primaryTheme": "GENOMICS_DIAGNOSTICS",
    "suggestedTheme": null,
    "secondaryThemes": [
+    "SOFTWARE_AI_DATA",
     "BIOTECH_HEALTHCARE"
    ],
    "detail": "약물설계 AI 소프트웨어",
    "businessSummary": "물리 기반 계산 플랫폼(분자 시뮬레이션·AI)을 제약·바이오 기업에 소프트웨어로 라이선스하는 것이 주력이며, 2025년 매출 2억 9,950만 달러 중 소프트웨어 매출이 약 1억 9,950만 달러(약 78%)다. 일부 자체 신약 파이프라인과 협업 신약개발도 병행한다.",
    "confidence": "medium",
-   "why": "2025년 매출 2억 5,590만 달러 중 소프트웨어 1억 9,950만 달러(약 78%), 신약개발 5,640만 달러(약 22%)로 소프트웨어 라이선스가 매출의 대부분이다. 다만 고객과 목적이 신약개발이므로 헬스케어 성격이 강해 보조 태그로 BIOTECH_HEALTHCARE를 둔다.",
+   "why": "[주간 점검 2026-12-31] AI 신약개발·생명과학 플랫폼 종목(TEM·TWST·TXG·RXRX)과 함께 움직인다(2026년 10월 AI 신약개발주 동반 급등). 최근 120거래일 상관: 유전체·정밀진단 0.36, 소프트웨어·AI 0.05.",
    "evidenceUrls": [
+    "https://www.tikr.com/blog/absci-soars-12-schrodinger-up-11-recursion-up-9-as-ai-drug-discovery-stocks-rally",
     "https://marketchameleon.com/articles/b/2026/02/26/sdgr-accelerates-hosted-software-transition-acv-growth",
     "https://www.quantisnow.com/insight/schrdinger-reports-fourth-quarter-and-full-year-2025-financial-results-6412729",
     "https://komo.ai/directory/schrodinger",
     "https://finance.yahoo.com/news/schr-dinger-inc-sdgr-transition-075700952.html"
    ],
    "gateReasons": [],
-   "method": "llm:claude-haiku-5-5+websearch",
+   "method": "theme-v2",
    "taxonomyVersion": "us-v2",
-   "reviewedAt": "2026-11-08T15:50:41+09:00",
+   "reviewedAt": "2026-12-31T01:32:04+09:00",
    "overrideByUser": false,
    "overrideReason": "",
-   "history": []
+   "history": [
+    {
+     "companyName": "Schrödinger, Inc.",
+     "primaryTheme": "SOFTWARE_AI_DATA",
+     "suggestedTheme": null,
+     "secondaryThemes": [
+      "BIOTECH_HEALTHCARE"
+     ],
+     "detail": "약물설계 AI 소프트웨어",
+     "businessSummary": "물리 기반 계산 플랫폼(분자 시뮬레이션·AI)을 제약·바이오 기업에 소프트웨어로 라이선스하는 것이 주력이며, 2025년 매출 2억 9,950만 달러 중 소프트웨어 매출이 약 1억 9,950만 달러(약 78%)다. 일부 자체 신약 파이프라인과 협업 신약개발도 병행한다.",
+     "confidence": "medium",
+     "why": "2025년 매출 2억 5,590만 달러 중 소프트웨어 1억 9,950만 달러(약 78%), 신약개발 5,640만 달러(약 22%)로 소프트웨어 라이선스가 매출의 대부분이다. 다만 고객과 목적이 신약개발이므로 헬스케어 성격이 강해 보조 태그로 BIOTECH_HEALTHCARE를 둔다.",
+     "evidenceUrls": [
+      "https://marketchameleon.com/articles/b/2026/02/26/sdgr-accelerates-hosted-software-transition-acv-growth",
+      "https://www.quantisnow.com/insight/schrdinger-reports-fourth-quarter-and-full-year-2025-financial-results-6412729",
+      "https://komo.ai/directory/schrodinger",
+      "https://finance.yahoo.com/news/schr-dinger-inc-sdgr-transition-075700952.html"
+     ],
+     "gateReasons": [],
+     "method": "llm:claude-haiku-5-5+websearch",
+     "taxonomyVersion": "us-v2",
+     "reviewedAt": "2026-11-08T15:50:41+09:00",
+     "overrideByUser": false,
+     "overrideReason": ""
+    }
+   ]
   },
   "SEDG": {
    "companyName": "SolarEdge Technologies, Inc.",
