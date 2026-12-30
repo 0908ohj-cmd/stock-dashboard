@@ -13,6 +13,7 @@ import requests
 import streamlit as st
 
 from ui import rs_range, tv_export
+from ui.sort_table import CHECK, NAME, NONE, NUM, RANK, TEXT, ordered, sort_table
 
 from data import classification as cls
 from data import classification_sync as cls_sync
@@ -402,6 +403,21 @@ def _bar_cell(v: float, scale: float = 100, color: str = '#16a34a', text: str | 
             f'<div class="hb-bar"><i style="width:{w:.0f}%;background:{color}"></i></div>')
 
 
+def _td_v(v, inner: str) -> str:
+    """필터 값이 화면 글자와 다른 칸 (섹터 · 테마 칸은 섹터 이름으로만 거른다)."""
+    return f'<td data-v="{_esc(v)}">{inner}</td>'
+
+
+def _td_check(on) -> str:
+    return f'<td data-s="{int(bool(on))}" data-v="{"✓ 있음" if on else "없음"}">{"✓" if on else ""}</td>'
+
+
+def _td_trend(history: list | None, key: str = 'pctAbove10', extra: str = '') -> str:
+    """2주전→1주전→기준일 칸 — 정렬은 기준일 값으로."""
+    pts = [h[key] for h in (history or []) if h.get(key) is not None]
+    return f'<td data-s="{pts[-1] if pts else ""}">{_trend_txt(history, key)}{extra}</td>'
+
+
 def _colgroup(widths: list) -> str:
     return '<colgroup>' + ''.join(f'<col style="width:{w}%">' for w in widths) + '</colgroup>'
 
@@ -457,6 +473,7 @@ def _strong_of(m: Market, res: dict) -> tuple:
 
 
 _STRONG_BADGE = {'strong': 'sl-A', 'turning': 'sl-A', 'resting': 'sl-C', 'weak': 'sl-C'}
+_STRONG_ORDER = {'strong': 3, 'turning': 2, 'resting': 1, 'weak': 0}     # 상태 칸 정렬 값
 _STRONG_TOP = 15
 _STRONG_STOCKS_TOP = 30
 
@@ -493,13 +510,14 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
         body.append(
             f'<tr><td class="rk">{i}</td><td><div class="sl-name">{_esc(labels.get(s["theme"], s["theme"]))}</div>'
             f'<div class="two">{s["n"]}종목</div></td>'
-            f'<td><span class="sl-badge {_STRONG_BADGE[s["state"]]}">{strong_sectors.STATES[s["state"]]}</span></td>'
+            f'<td data-s="{_STRONG_ORDER[s["state"]]}"><span class="sl-badge {_STRONG_BADGE[s["state"]]}">'
+            f'{strong_sectors.STATES[s["state"]]}</span></td>'
             + ''.join(f'<td class="hb-num">{_signed(s[k], "%")}</td>' for k in ('w1', 'm1', 'm3'))
             + f'<td>{up}</td>'
             f'<td>{ab}</td>'
             f'<td class="hb-num">{tv}</td><td style="font-size:.84rem">{who}</td></tr>')
     scope = '' if m.key == 'US' else '코스피와 코스닥 종목을 합쳐 계산합니다 (두 탭에 같은 표가 나옵니다). '
-    st.markdown(
+    sort_table(
         '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
         + _colgroup([5, 14, 10, 8, 8, 8, 10, 10, 8, 19])
         + '<thead><tr><th>순위</th><th>섹터</th><th>상태</th><th>1주</th><th>1개월</th><th>3개월</th>'
@@ -507,7 +525,9 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
         + ''.join(body) + '</tbody></table>'
         + _note(scope + '등락률은 섹터 종목의 <b>중앙값</b>이라 한 종목만 급등해서는 올라오지 않습니다. 순위는 1주와 1개월을 반반 봅니다.',
                 '거래대금은 최근 5일 평균 ÷ 그 전 60일 평균입니다.')
-        + '</div>' + _strong_legend(), unsafe_allow_html=True)
+        + '</div>',
+        [RANK, TEXT, ordered('강한 순', '약한 순'), NUM, NUM, NUM, NUM, NUM, NUM, NONE], key=f'{m.key}_tbl_strong')
+    st.markdown(_strong_legend(), unsafe_allow_html=True)
 
 
 def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
@@ -524,11 +544,11 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         adr = '—' if r['adr'] is None else f'{r["adr"]:.1f}%'
         body.append(
             f'<tr><td class="rk">{i}</td><td>{_stock_title(t, _stock_name(t, names, records))}</td>'
-            f'<td>{_esc(labels.get(r["theme"], r["theme"]))} <span class="two" style="display:inline">'
+            f'<td data-v="{_esc(labels.get(r["theme"], r["theme"]))}">{_esc(labels.get(r["theme"], r["theme"]))} <span class="two" style="display:inline">'
             f'{r["sectorRank"]}위</span><div class="two">{_esc(detail)}</div></td>'
             + ''.join(f'<td class="hb-num">{_signed(r[k], "%")}</td>' for k in ('w1', 'm1', 'm3', 'offHigh', 'gap10'))
             + f'<td class="hb-num">{adr}</td><td class="hb-num">{tv}</td></tr>')
-    st.markdown(
+    sort_table(
         '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
         + _colgroup([5, 16, 23, 8, 8, 8, 9, 9, 7, 7])
         + '<thead><tr><th>순위</th><th>종목</th><th>섹터 · 테마</th><th>1주</th><th>1개월</th><th>3개월</th>'
@@ -537,10 +557,11 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         + _note(f"지금 강한 섹터 {strong_sectors.TOP_SECTORS}위 안의 '강함' 섹터에서, 1주·1개월 모두 오른 종목만 "
                 f'강한 순으로 최대 {_STRONG_STOCKS_TOP}개 보여줍니다. 순위는 섹터와 같이 1주와 1개월을 반반 봅니다.',
                 '이미 오른 종목 목록이며 <b>매수 신호가 아닙니다</b>. 10EMA 이격이 클수록 10EMA에서 멀리 올라와 있는 종목입니다.')
-        + '</div>', unsafe_allow_html=True)
+        + '</div>',
+        [RANK, NAME, TEXT] + [NUM] * 7, key=f'{m.key}_tbl_strong_stocks')
 
 
-def _hot_block(res: dict, labels: dict, names: dict, records: dict):
+def _hot_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
     """🔥 급부상 섹터 — 지금 🔥 + 최근 약 6주 안에 🔥였던 섹터 (이력)."""
     hot = res.get('hot') or {}
     if not hot:
@@ -558,21 +579,26 @@ def _hot_block(res: dict, labels: dict, names: dict, records: dict):
                  else '<span class="sl-badge sl-C">꺼짐 · 6주보다 전에 시작</span>')
         if h.get('latePass'):
             state += f'<div class="two">늦은 통과 ({h["alignedPassDate"]:%m/%d})</div>'
+        # 정렬: 지금 🔥 먼저, 그다음 최근에 시작한 순 / 필터: 지금·꺼짐 둘로만
+        order = 10000 if h['now'] else -h['daysAgo'] if h['last'] is not None else -9999
+        started = f'{max(h["fires"]):%Y%m%d}' if h['fires'] else '0'
         fires = ', '.join(f'{d:%m/%d}' for d in h['fires']) or '6주보다 전'
         who = ', '.join(_esc(_stock_name(t, names, records)) for t in h['tickers'][:6])
         peak = '<span class="two" style="display:inline"> · 최고 %.0f%%</span>' % (100 * h['peakShare'])
         rows.append(f'<tr><td><div class="sl-name">{_esc(labels.get(th, th))}</div><div class="two">{h["n"]}종목</div></td>'
-                    f'<td>{state}</td><td class="hb-num" style="white-space:normal">{fires}</td>'
+                    f'<td data-s="{order}" data-v="{"지금 🔥" if h["now"] else "꺼짐"}">{state}</td>'
+                    f'<td data-s="{started}" class="hb-num" style="white-space:normal">{fires}</td>'
                     f'<td>{pct_bar(h.get("alignedShare", 0), "#2563eb")}</td>'
                     f'<td>{pct_bar(h["share"], "#f97316", peak)}</td>'
                     f'<td style="font-size:.84rem">{who or "—"}</td></tr>')
-    st.markdown('<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:820px">'
+    sort_table('<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:820px">'
                 + _colgroup([15, 17, 10, 13, 15, 30]) +
                 '<thead><tr><th>섹터</th><th>상태</th><th>🔥 시작일</th>'
                 '<th>정배열 종목 비율 (오늘)</th><th>현재 렐볼 양봉 비율</th><th>최근 5일 렐볼 양봉 종목</th></tr></thead><tbody>'
-                + ''.join(rows) + '</tbody></table></div>'
-                # 섹터 표와 설명 표 사이 한가운데 구분선 — 같은 st.markdown 안이라 위아래 여백을 정확히 맞출 수 있다
-                + '<div class="sl-sep"></div>' + _hot_legend(), unsafe_allow_html=True)
+               + ''.join(rows) + '</tbody></table></div>',
+               [TEXT, ordered('지금 🔥 먼저', '꺼진 것 먼저'), ordered('최근 시작 먼저', '오래된 것 먼저', filter=False), NUM, NUM, NONE],
+               key=f'{m.key}_tbl_hot')
+    st.markdown('<div class="sl-sep" style="margin-top:0"></div>' + _hot_legend(), unsafe_allow_html=True)
 
 
 def _hot_legend() -> str:
@@ -637,16 +663,16 @@ def _rotation_stocks(m: Market, res: dict, labels: dict, names: dict, records: d
         dots = '●' * r['ema10DaysOfLast5'] + '○' * (5 - r['ema10DaysOfLast5'])
         body.append(
             f'<tr><td class="rk">{rank}</td><td>{title}</td>'
-            f'<td>{_esc(labels.get(r["primaryTheme"], ""))}{star}'
+            f'<td data-v="{_esc(labels.get(r["primaryTheme"], ""))}">{_esc(labels.get(r["primaryTheme"], ""))}{star}'
             f'<div class="two">{_esc((records.get(t) or {}).get("detail", ""))}</div></td>'
             f'<td class="hb-num">{_signed(r["offHigh"], "%")}</td>'
-            f'<td><span class="{"sl-pos" if r["aboveEma10"] else "sl-neg"}">{dots}</span></td>'
-            f'<td>{"✓" if r["aligned"] else ""}</td>'
+            f'<td data-s="{r["ema10DaysOfLast5"]}"><span class="{"sl-pos" if r["aboveEma10"] else "sl-neg"}">{dots}</span></td>'
+            f'{_td_check(r["aligned"])}'
             f'<td class="hb-num">{_signed(r["rotRs5"], "", 2)}</td>'
-            f'<td>{"✓" if r["hasBullishRvol15InLast5"] else ""}</td>'
+            f'{_td_check(r["hasBullishRvol15InLast5"])}'
             f'<td>{_bar_cell(r["ppScore"])}</td></tr>')
     if rows:
-        st.markdown(
+        sort_table(
             '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:900px">' + _colgroup([5, 17, 21, 9, 10, 7, 9, 9, 13])
             + '<thead><tr><th>순위</th><th>종목</th><th>섹터 · 테마</th>'
             '<th>52주 고점 대비</th><th>10EMA 최근 5일</th><th>정배열</th><th>1주 RS/ADR</th>'
@@ -656,7 +682,7 @@ def _rotation_stocks(m: Market, res: dict, labels: dict, names: dict, records: d
                     '— 10EMA PP 기준봉이나 셋업이 나올 때까지 관찰하세요.',
                     f'섹터 종목 부족 · 단독 렐볼은 같은 섹터 종목이 {nl.MIN_SECTOR_N}개 미만이라 섹터 🔥 판정에서는 빠지지만, '
                     '최근 5일 안에 종목 자체에 렐볼 양봉이 나와 함께 보여주는 종목입니다.') + '</div>',
-            unsafe_allow_html=True)
+            [RANK, NAME, TEXT, NUM, NUM, CHECK, NUM, CHECK, NUM], key=f'{m.key}_tbl_hot_stocks')
     _pp_score_table()
 
 
@@ -865,19 +891,20 @@ def _lead_sectors(m: Market, res: dict, labels: dict, names: dict):
             f'<div class="two">{s["n"]}종목</div></td><td>{_bar_cell(s["score"])}</td>'
             + ''.join(f'<td class="hb-num">{_rs_val(c, s, True)}</td>' for c in cols)
             + f'<td class="hb-num">{_signed(s["medianOffHigh"], "%")}</td>'
-            f'<td>{_trend_txt(trend.get(s["theme"], {}).get("history"))}'
-            + (f'<div style="margin-top:4px">{_IMPROVING_SHORT}</div>' if trend.get(s['theme'], {}).get('improving') else '') + '</td>'
-            f'<td>{_trend_txt(trend.get(s["theme"], {}).get("history"), "pctAbove21")}</td>'
-            f'<td style="font-size:.84rem">{", ".join(_esc(_stock_name(r["ticker"], names, records)) for r in s["top"])}</td></tr>'
+            + _td_trend(trend.get(s['theme'], {}).get('history'), extra=(
+                f'<div style="margin-top:4px">{_IMPROVING_SHORT}</div>' if trend.get(s['theme'], {}).get('improving') else ''))
+            + _td_trend(trend.get(s['theme'], {}).get('history'), 'pctAbove21')
+            + f'<td style="font-size:.84rem">{", ".join(_esc(_stock_name(r["ticker"], names, records)) for r in s["top"])}</td></tr>'
             for i, s in enumerate(rest))
         thin_note = (_note('표본 부족(3종목 미만)으로 순위 제외: '
                            + ', '.join(f"{_esc(labels[s['theme']])}({s['n']})" for s in thin)) if thin else '')
-        st.markdown(
+        sort_table(
             f'<div class="sl-wrap{" has-note" if thin_note else ""}"><table class="sl-t fx" style="min-width:980px">'
             + _colgroup([5, 13, 10] + [9] * len(cols) + [9, 13, 13, 19])
             + '<thead><tr><th>순위</th><th>섹터</th><th>점수</th>'
             + ''.join(f'<th>{_th_two(c[0])}</th>' for c in cols) + '<th>' + _th_two('52주 고점 대비 (중앙값)') + '</th><th>' + _th_two('10EMA 위 종목 비율 (2주전→1주전→기준일)') + '</th><th>' + _th_two('21EMA 위 종목 비율 (2주전→1주전→기준일)') + '</th><th>대표주</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table>' + thin_note + '</div>', unsafe_allow_html=True)
+            f'<tbody>{rows}</tbody></table>' + thin_note + '</div>',
+            [RANK, TEXT, NUM] + [NUM] * len(cols) + [NUM, NUM, NUM, NONE], key=f'{m.key}_tbl_lead')
 
 
 # 증권·벤처캐피탈은 kr-v2(2026-12-30)에서 옛 '금융'이 나뉜 것 — 금융을 기본으로 숨기던 규칙을 그대로 잇는다
@@ -977,13 +1004,14 @@ def _lead_stocks(m: Market, res: dict, labels: dict, names: dict, peak: str = ''
         body.append(
             f'<tr><td class="rk" style="opacity:1">'
             f'{_rank_cell(rank, (prev_rank or {}).get(t), prev_rank is not None)}</td><td>{title}</td>'
-            f'<td>{_esc(labels.get(r["primaryTheme"], ""))}{star}<div class="two">{_esc(detail)}</div></td>'
+            + _td_v(labels.get(r['primaryTheme'], ''),
+                    f'{_esc(labels.get(r["primaryTheme"], ""))}{star}<div class="two">{_esc(detail)}</div>')
             + ''.join(f'<td class="hb-num">{_rs_val(c, r, False)}</td>' for c in cols)
             + f'<td class="hb-num">{_signed(r.get("offHigh"), "%")}</td><td class="hb-num">{_sma200_cell(r)}</td>'
-            f'<td>{lead_txt}</td>'
-            + f'<td>{"✓" if r.get("hasBullishRvol15InLast5") else ""}</td>'
-            f'<td>{_bar_cell(r["nextScore"])}</td></tr>')
-    st.markdown(
+            f'<td data-s="{"" if lead is None else lead}">{lead_txt}</td>'
+            + _td_check(r.get('hasBullishRvol15InLast5'))
+            + f'<td>{_bar_cell(r["nextScore"])}</td></tr>')
+    sort_table(
         '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
         + _colgroup([5, 15, 18] + [9] * len(cols) + [8, 8, 8, 8, 12])
         + '<thead><tr><th>순위</th><th>종목</th><th>섹터 · 테마</th>'
@@ -991,7 +1019,8 @@ def _lead_stocks(m: Market, res: dict, labels: dict, names: dict, peak: str = ''
         '<th>양봉 렐볼 (최근 5일)</th><th>점수</th></tr></thead><tbody>' + ''.join(body) + '</tbody></table>'
         + _note(f'<span style="color:#16a34a">{_STAR}</span>은 상위 3개 섹터 소속이며, 해당 순위는 매수 신호가 아닙니다. '
                 '— 찐반등 확인 후 5분봉 렐볼 기준봉에서 진입하세요.') + '</div>',
-        unsafe_allow_html=True)
+        [RANK, NAME, TEXT] + [NUM] * len(cols) + [NUM, NUM, ordered('먼저 바닥 찍은 순', '늦게 찍은 순', filter=False), CHECK, NUM],
+        key=f'{m.key}_tbl_lead_stocks')
     _score_table(rebound)
 
 
@@ -1281,7 +1310,7 @@ def render_sector_leadership_tab(market_key: str = 'US'):
                    '**50·200일선 아래, 편입 후 3 ADR 이상 하락, ADR 6% 미만, 자기 렐볼 없음.**',
                    icon='⚠️')
         with st.expander('**🔥 급부상 섹터**', expanded=False):
-            _hot_block(res, labels, names, records)
+            _hot_block(m, res, labels, names, records)
         with st.expander('**🔥 급부상 종목**', expanded=False):
             _rotation_stocks(m, res, labels, names, records)
     with st.container(border=True):
