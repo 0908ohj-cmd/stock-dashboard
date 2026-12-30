@@ -312,7 +312,7 @@ div.sl-wrap table.sl-t{margin:0 !important}
 .sl-t td.rk{opacity:.5;font-variant-numeric:tabular-nums}
 .sl-t .two{font-size:.74rem;opacity:.55;font-weight:400;margin-top:2px}
 /* 회색 설명 띠 안에 들어가는 작은 표 */
-div.sl-wrap .sl-foot table.sl-mini{width:auto;min-width:300px;margin:10px 0 8px 1.2em !important;font-size:.82rem}
+div.sl-wrap .sl-foot table.sl-mini{width:auto;min-width:300px;margin:4px 0 8px 1.2em !important;font-size:.82rem}
 .sl-foot table.sl-mini th,.sl-foot table.sl-mini td{padding:5px 14px}
 .hb-num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hb-bar{position:relative;height:4px;width:100%;max-width:110px;margin-top:6px;border-radius:2px;
@@ -519,15 +519,18 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
             + f'<td>{up}</td>'
             f'<td>{ab}</td>'
             f'<td class="hb-num">{tv}</td><td style="font-size:.84rem">{who}</td></tr>')
-    scope = '' if m.key == 'US' else '코스피와 코스닥 종목을 합쳐 계산합니다 (두 탭에 같은 표가 나옵니다). '
+    scope = '' if m.key == 'US' else '<b>집계 대상</b> : 코스피·코스닥 통합 (두 탭 동일)'
     sort_table(
         '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
         + _colgroup([5, 14, 10, 8, 8, 8, 10, 10, 8, 19])
         + '<thead><tr><th>순위</th><th>섹터</th><th>상태</th><th>1주</th><th>1개월</th><th>3개월</th>'
         '<th>1주 상승 종목</th><th>21EMA 위 종목</th><th>거래대금</th><th>강한 종목 (1주 등락률)</th></tr></thead><tbody>'
         + ''.join(body) + '</tbody></table>'
-        + _note(scope + '등락률은 섹터 종목의 <b>중앙값</b>이라 한 종목만 급등해서는 올라오지 않습니다. 순위는 1주와 1개월을 반반 봅니다.',
-                '거래대금은 최근 5일 평균 ÷ 그 전 60일 평균입니다.', extra=_strong_legend())
+        + _note(scope,
+                '<b>순위 기준</b> : 1주 · 1개월 등락률 순위를 50%씩 반영',
+                '<b>등락률</b> : 섹터 내 종목의 중앙값 (개별 종목 급등락의 영향 최소화)',
+                '<b>거래대금</b> : 최근 5일 평균 ÷ 직전 60일 평균 (1배 초과 시 평소보다 거래 증가)',
+                '<b>상태 구분</b> : 1주 · 1개월 등락 방향 기준', extra=_strong_legend())
         + '</div>',
         [RANK, TEXT, ordered('강한 순', '약한 순'), NUM, NUM, NUM, NUM, NUM, NUM, NONE], key=f'{m.key}_tbl_strong')
 
