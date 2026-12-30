@@ -68,17 +68,12 @@ def test_데이터가_없으면_빈_목록():
     assert ss.strong_sectors({}, {}, IDX[-1]) == []
 
 
-def test_강한_종목은_강한_섹터에서_오른_종목만_강한_순으로():
-    bars, th = _bars(A=(10, 20, 3), B=(-3, 5, 3), C=(-5, -8, 3))
-    bars['A1'], bars['A2'], bars['B0'] = _df(15, 30), _df(-2, 20), _df(50, 50)
+def test_강한_종목은_모든_종목을_강한_순으로_돌려준다():
+    bars, th = _bars(A=(10, 20, 3), B=(-3, 5, 3))
+    bars['A1'], bars['X'] = _df(15, 30), _df(50, 50)       # X는 분류 기록이 없는 종목
     sec = ss.strong_sectors(bars, th, IDX[-1])
     out = ss.strong_stocks(bars, th, IDX[-1], sec)
-    assert [r['ticker'] for r in out] == ['A1', 'A0']      # A2는 1주 하락, B0은 '쉬는 중' 섹터
-    assert out[0]['sectorRank'] == 1 and abs(out[0]['offHigh']) < 1e-6 and out[0]['gap10'] > 0
-
-
-def test_강한_종목은_순위_밖_섹터를_뺀다():
-    bars, th = _bars(A=(10, 20, 3), B=(5, 8, 3))
-    sec = ss.strong_sectors(bars, th, IDX[-1])
-    assert {r['theme'] for r in ss.strong_stocks(bars, th, IDX[-1], sec, top_sectors=1)} == {'A'}
+    assert [r['ticker'] for r in out][:2] == ['X', 'A1'] and len(out) == len(bars)
+    assert out[0]['theme'] == 'UNCLASSIFIED' and out[0]['sectorRank'] is None
+    assert out[1]['sectorRank'] == 1 and abs(out[1]['offHigh']) < 1e-6 and out[1]['gap10'] > 0
     assert ss.strong_stocks({}, {}, IDX[-1], []) == []
