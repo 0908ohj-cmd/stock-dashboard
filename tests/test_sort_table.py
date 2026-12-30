@@ -24,3 +24,9 @@ def test_추이_칸은_기준일_값으로_정렬한다():
 
 def test_필터_값의_따옴표와_꺾쇠는_이스케이프한다():
     assert sl._td_v('"<b>', 'x') == '<td data-v="&quot;&lt;b&gt;">x</td>'
+
+
+def test_등락률_순위는_높은_순이고_같은_값은_같은_순위다():
+    rows = [{'w1': 5, 'm1': 1, 'm3': None}, {'w1': 9, 'm1': 1, 'm3': -2}, {'w1': -1, 'm1': 0, 'm3': 3}]
+    assert sl._ranks(rows) == {'w1': [2, 1, 3], 'm1': [1, 1, 3], 'm3': [None, 2, 1]}
+    assert '2위' in sl._td_ret(5, 2) and '위' not in sl._td_ret(None, None)

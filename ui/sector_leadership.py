@@ -481,6 +481,26 @@ _STRONG_TOP = 15
 _STRONG_STOCKS_TOP = 30
 
 
+_RET_KEYS = ('w1', 'm1', 'm3')
+
+
+def _ranks(rows: list, keys: tuple = _RET_KEYS) -> dict:
+    """{열: [행마다 그 열에서 높은 순 순위]} — 같은 값은 같은 순위, 값이 없으면 None. 화면 정렬과 무관하게 고정."""
+    out = {}
+    for k in keys:
+        vals = [r[k] for r in rows if r[k] is not None]
+        out[k] = [None if r[k] is None else 1 + sum(v > r[k] for v in vals) for r in rows]
+    return out
+
+
+def _td_ret(v, rank: int | None) -> str:
+    """등락률 + 그 열에서의 순위(작은 글씨, 1~3위는 파란색으로 강조)."""
+    if rank is None:
+        return f'<td class="hb-num">{_signed(v, "%")}</td>'
+    top = ' style="opacity:1;color:#2563eb;font-weight:700"' if rank <= 3 else ''
+    return f'<td class="hb-num">{_signed(v, "%")}<div class="two"{top}>{rank}위</div></td>'
+
+
 def _strong_legend() -> str:
     """💪 지금 강한 섹터 표의 회색 설명 띠 안에 넣는 상태 설명(HTML) — 1주·1개월 등락 방향별 상태. 판정은 strong_sectors.state_of 그대로."""
     def way(v):
@@ -502,6 +522,7 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
         st.caption('순위를 낼 섹터가 없습니다 (3종목 이상, 기준일 시세가 있는 종목만 셉니다).')
         return
     show_all = st.toggle(f'전체 {len(rows)}개 섹터 보기', key=f'{m.key}_strong_all') if len(rows) > _STRONG_TOP else True
+    ranks = _ranks(rows)       # 15개만 보여줄 때도 전체 섹터 중 순위
     body = []
     for i, s in enumerate(rows if show_all else rows[:_STRONG_TOP], 1):
         # 미장은 티커로 — 회사 정식명은 길어서 표가 늘어진다. round(...) + 0.0은 '-0%' 방지
@@ -515,7 +536,7 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
             f'<div class="two">{s["n"]}종목</div></td>'
             f'<td data-s="{_STRONG_ORDER[s["state"]]}"><span class="sl-badge {_STRONG_BADGE[s["state"]]}">'
             f'{strong_sectors.STATES[s["state"]]}</span></td>'
-            + ''.join(f'<td class="hb-num">{_signed(s[k], "%")}</td>' for k in ('w1', 'm1', 'm3'))
+            + ''.join(_td_ret(s[k], ranks[k][i - 1]) for k in _RET_KEYS)
             + f'<td>{up}</td>'
             f'<td>{ab}</td>'
             f'<td class="hb-num">{tv}</td><td style="font-size:.84rem">{who}</td></tr>')
@@ -529,6 +550,7 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
         + _note(scope,
                 '<b>순위 기준</b> : 1주 · 1개월 등락률 순위를 50%씩 반영',
                 '<b>등락률</b> : 섹터 내 종목의 중앙값 (개별 종목 급등락의 영향 최소화)',
+                f'<b>등락률 아래 순위</b> : 전체 {len(rows)}개 섹터 중 해당 기간 상승률 순위',
                 '<b>거래대금</b> : 최근 5일 평균 ÷ 직전 60일 평균 (1배 초과 시 평소보다 거래 증가)',
                 '<b>상태 구분</b> : 1주 · 1개월 등락 방향 기준', extra=_strong_legend())
         + '</div>',
@@ -541,8 +563,10 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
     if not rows:
         st.caption(f"상위 {strong_sectors.TOP_SECTORS}개 섹터 중 '강함' 상태인 섹터에서 1주·1개월 모두 오른 종목이 없습니다.")
         return
+    rows = rows[:_STRONG_STOCKS_TOP]
+    ranks = _ranks(rows)
     body = []
-    for i, r in enumerate(rows[:_STRONG_STOCKS_TOP], 1):
+    for i, r in enumerate(rows, 1):
         t = r['ticker']
         detail = (records.get(t) or {}).get('detail', '')
         tv = '—' if r['tvRatio'] is None else f'{r["tvRatio"]:.1f}배'
@@ -551,7 +575,8 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
             f'<tr><td class="rk">{i}</td><td>{_stock_title(t, _stock_name(t, names, records))}</td>'
             f'<td data-v="{_esc(labels.get(r["theme"], r["theme"]))}">{_esc(labels.get(r["theme"], r["theme"]))} <span class="two" style="display:inline">'
             f'{r["sectorRank"]}위</span><div class="two">{_esc(detail)}</div></td>'
-            + ''.join(f'<td class="hb-num">{_signed(r[k], "%")}</td>' for k in ('w1', 'm1', 'm3', 'offHigh', 'gap10'))
+            + ''.join(_td_ret(r[k], ranks[k][i - 1]) for k in _RET_KEYS)
+            + ''.join(f'<td class="hb-num">{_signed(r[k], "%")}</td>' for k in ('offHigh', 'gap10'))
             + f'<td class="hb-num">{adr}</td><td class="hb-num">{tv}</td></tr>')
     sort_table(
         '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
@@ -561,6 +586,7 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         + ''.join(body) + '</tbody></table>'
         + _note(f"지금 강한 섹터 {strong_sectors.TOP_SECTORS}위 안의 '강함' 섹터에서, 1주·1개월 모두 오른 종목만 "
                 f'강한 순으로 최대 {_STRONG_STOCKS_TOP}개 보여줍니다. 순위는 섹터와 같이 1주와 1개월을 반반 봅니다.',
+                f'등락률 아래 순위는 이 표의 {len(rows)}개 종목 중 해당 기간 상승률 순위입니다.',
                 '이미 오른 종목 목록이며 <b>매수 신호가 아닙니다</b>. 10EMA 이격이 클수록 10EMA에서 멀리 올라와 있는 종목입니다.')
         + '</div>',
         [RANK, NAME, TEXT] + [NUM] * 7, key=f'{m.key}_tbl_strong_stocks')
