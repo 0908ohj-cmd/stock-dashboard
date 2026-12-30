@@ -11,7 +11,7 @@ from data import leaderboard_store
 from data import classification as cls
 from strategy.pivot_candle import find_pivot_candle, classify_case, pp_prefilter, setup_sort_key
 from ui import tv_export
-from ui.sector_leadership import hot_history, hot_badge
+from ui.sector_leadership import SHOW_HOT, hot_badge, hot_history
 from ui.watchlist import _snapshot_ts      # 스냅샷 fetched_at — 추세추종 탭과 같은 캐시 키 출처
 
 # 정렬: 케이스1 → 케이스2 → 이탈류 → 없음
@@ -352,11 +352,14 @@ def render_10ema_tab(market: str, label: str):
     crown = leaderboard_store.get_tickers(_LB_MARKET.get(market, 'us'))
     # 🔥 돈 몰린 섹터(지금 또는 최근 6주) 소속이면 배지 — 🔥 판정은 주도섹터 탭과 같은 계산(hot_history),
     # 종목의 테마는 분류 기록에서 직접 찾는다 (주도섹터 유니버스 밖 종목에도 붙게, #42 M12)
-    try:
-        hot, hot_labels = hot_history(market)
-        theme_of = cls.primary_map(market, [r['Ticker'] for r in display_rows])
-    except Exception:
-        hot, theme_of, hot_labels = {}, {}, {}
+    # 2026-12-31 사용자 결정으로 열을 숨김 — sector_leadership.SHOW_HOT
+    hot, theme_of, hot_labels = {}, {}, {}
+    if SHOW_HOT:
+        try:
+            hot, hot_labels = hot_history(market)
+            theme_of = cls.primary_map(market, [r['Ticker'] for r in display_rows])
+        except Exception:
+            hot, theme_of, hot_labels = {}, {}, {}
 
     def _hot(t):
         th = theme_of.get(t)
@@ -366,7 +369,7 @@ def render_10ema_tab(market: str, label: str):
         # 배지는 별도 컬럼 — 티커 문자열에 섞으면 정렬·필터가 그 접두사까지 보게 된다
         '👑': '👑' if r['Ticker'] in crown else '',
         '티커 | 종목명':  f"{r['Ticker']} | {r['종목명']}",
-        '🔥 섹터':        _hot(r['Ticker']),
+        **({'🔥 섹터': _hot(r['Ticker'])} if SHOW_HOT else {}),
         '상태':           STATE_BADGE.get(r['상태'], r['상태']),
         '섹터':           r['섹터'],
         '테마':           r['테마'],
@@ -393,8 +396,9 @@ def render_10ema_tab(market: str, label: str):
                         resizable=False, suppressSizeToFit=True, pinned='left', flex=0,
                         width=44, minWidth=40, maxWidth=52)
     gb.configure_column('티커 | 종목명', filter='agTextColumnFilter', pinned='left', minWidth=170, flex=2)
-    gb.configure_column('🔥 섹터', filter='agTextColumnFilter', minWidth=130, flex=1,
-                        headerTooltip='지금 또는 최근 6주 안에 🔥 급부상했던 섹터 소속 — 괄호는 🔥 시작일. 주도섹터 탭 🔥 급부상 섹터와 같은 계산')
+    if SHOW_HOT:
+        gb.configure_column('🔥 섹터', filter='agTextColumnFilter', minWidth=130, flex=1,
+                            headerTooltip='지금 또는 최근 6주 안에 🔥 급부상했던 섹터 소속 — 괄호는 🔥 시작일. 주도섹터 탭 🔥 급부상 섹터와 같은 계산')
     gb.configure_column('상태',  filter='agSetColumnFilter', minWidth=120, flex=1)
     gb.configure_column('섹터', filter='agSetColumnFilter', minWidth=110, flex=1)
     gb.configure_column('테마', filter='agSetColumnFilter', minWidth=110, flex=1)

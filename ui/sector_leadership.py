@@ -178,6 +178,8 @@ def _compute(market_key: str, asof: str, data_key: tuple, peak: str = '', jjin: 
     }
 
 
+# 🔥 급부상(주도섹터 탭 상자 + 10EMA 탭 '🔥 섹터' 열) — 2026-12-31 사용자 결정으로 숨김. True면 두 곳 모두 되살아난다
+SHOW_HOT = False
 SCORE_VERSION = 2026_12_31_2 # next_leaders·strong_sectors 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
 
 
@@ -448,13 +450,13 @@ def _adr_min(market_key: str) -> float:
 
 
 def _strong_markets(market_key: str) -> tuple:
-    """💪 지금 강한 섹터에 넣을 시장 — 국장은 테마가 두 시장에 걸쳐 있어(태양광은 거의 코스피, 보안은 거의 코스닥) 합쳐 본다."""
+    """💪 현재 주도섹터에 넣을 시장 — 국장은 테마가 두 시장에 걸쳐 있어(태양광은 거의 코스피, 보안은 거의 코스닥) 합쳐 본다."""
     return ('US',) if market_key == 'US' else ('KR_KOSPI', 'KR_KOSDAQ')
 
 
 @st.cache_data(ttl=1800, show_spinner=False)
 def _strong(market_key: str, asof: str, data_keys: tuple) -> tuple:
-    """💪 지금 강한 (섹터 목록, 종목 목록) — 스냅샷만 읽는다. data_keys: 넣은 시장들의 _data_key(캐시 무효화용)."""
+    """💪 현재 주도 (섹터 목록, 종목 목록) — 스냅샷만 읽는다. data_keys: 넣은 시장들의 _data_key(캐시 무효화용)."""
     bars = {}
     for mk in _strong_markets(market_key):
         m, data = MARKETS[mk], store.load_snapshot(mk).get('data', {})
@@ -504,7 +506,7 @@ def _td_ret(v, rank: int | None) -> str:
 
 
 def _strong_legend() -> str:
-    """💪 지금 강한 섹터 표의 회색 설명 띠 안에 넣는 상태 설명(HTML) — 1주·1개월 등락 방향별 상태. 판정은 strong_sectors.state_of 그대로."""
+    """💪 현재 주도섹터 표의 회색 설명 띠 안에 넣는 상태 설명(HTML) — 1주·1개월 등락 방향별 상태. 판정은 strong_sectors.state_of 그대로."""
     def way(v):
         return f'<span class="{"sl-pos" if v > 0 else "sl-neg"}">{"상승" if v > 0 else "하락"}</span>'
 
@@ -518,7 +520,7 @@ def _strong_legend() -> str:
 
 
 def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
-    """💪 지금 강한 섹터 표 — 1주·1개월 등락률 중앙값 순."""
+    """💪 현재 주도섹터 표 — 1주·1개월 등락률 중앙값 순."""
     rows, _ = _strong_of(m, res)
     if not rows:
         st.caption('순위를 낼 섹터가 없습니다 (3종목 이상, 기준일 시세가 있는 종목만 셉니다).')
@@ -560,7 +562,7 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
 
 
 def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
-    """💪 지금 강한 종목 표 — 등록 종목 전체를 1주·1개월 등락률이 높은 순으로."""
+    """💪 현재 주도주 표 — 등록 종목 전체를 1주·1개월 등락률이 높은 순으로."""
     _, rows = _strong_of(m, res)
     if not rows:
         st.caption('순위를 낼 종목이 없습니다 (기준일 시세가 있는 종목만 셉니다).')
@@ -589,7 +591,7 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         + ''.join(body) + '</tbody></table>'
         + _note(f'<b>집계 대상</b> : {_STOCK_SCOPE[m.key]} 등록 종목 전체 (ADR {_adr_min(m.key):.0f}% 미만 제외)',
                 '<b>순위 기준</b> : 1주 · 1개월 등락률 순위를 50%씩 반영',
-                '<b>섹터 옆 순위</b> : 지금 강한 섹터 표의 섹터 순위' + ('' if m.key == 'US' else ' (코스피·코스닥 통합)'),
+                '<b>섹터 옆 순위</b> : 현재 주도섹터 표의 섹터 순위' + ('' if m.key == 'US' else ' (코스피·코스닥 통합)'),
                 f'<b>등락률 아래 순위</b> : 전체 {len(rows)}개 종목 중 해당 기간 상승률 순위',
                 '<b>10EMA 이격</b> : 현재가가 10EMA에서 떨어진 정도 (클수록 단기 과열)',
                 '<b>유의 사항</b> : 최근 등락률 기준 순위로, 매수 신호가 아님')
@@ -813,12 +815,12 @@ def _phase_banner(m: Market, res: dict):
         body = (f"<b>⚫ 정상 (찐반등 미확인){manual}</b> — {since}찐반등 없이 회복했습니다.<br>"
                 "추세추종 매수 근거(찐반등)가 없는 구간이라, 차기 주도주는 "
                 f"<b>기산점 {_md(ph['peakDate'])}부터 '버틴 힘'</b> 기준으로 계산합니다. "
-                "갑자기 돈이 몰리는 섹터는 아래 <b>'🔥 급부상 섹터'</b>에서 봅니다.")
+                "지금 오르고 있는 섹터는 아래 <b>'💪 현재 주도섹터'</b>에서 봅니다.")
     else:
         last = (f" — 마지막 찐반등 {ph['jjinDate']:%m/%d} 이후 {idx} <b>{ph['indexSinceJjin']:+.1f}%</b>"
                 if ph.get('jjinDate') is not None and ph.get('indexSinceJjin') is not None else '')
         body = (f"<b>🟢 상승 추세</b>{last}.<br>차기 주도섹터·주도주는 다음 조정(21EMA 이탈) 전까지 마지막 기산점·찐반등 기준을 "
-                "그대로 이어 갑니다. 갑자기 돈이 몰리는 섹터는 아래 <b>'🔥 급부상 섹터'</b>에서 봅니다.")
+                "그대로 이어 갑니다. 지금 오르고 있는 섹터는 아래 <b>'💪 현재 주도섹터'</b>에서 봅니다.")
     late = ' late' if ph['mode'] == 'rebound' and _rebound_ball(ph['label']) == '🔵' else ''
     kind = 'unconfirmed' if _unconfirmed(ph) else ph['mode']
     st.markdown(_CARD_CSS + f'<div class="nl-phase {kind}{late}">{body}</div>', unsafe_allow_html=True)
@@ -1316,8 +1318,8 @@ def render_sector_leadership_tab(market_key: str = 'US'):
             _market_strip(m, res)
         if res['phase'] is not None:
             _phase_banner(m, res)
-    # 화면 배치는 국면과 상관없이 고정 — 지수 현황 → 차기 주도섹터 → 차기 주도주 → 🔥 급부상 섹터 → 🔥 급부상 종목 → 자세히 보기.
-    # 두 묶음 — 차기 주도(추세추종용) · 급부상(10EMA PP용). 묶음 머리에 사용 방법, 안에 섹터·종목 칸
+    # 화면 배치는 국면과 상관없이 고정 — 지수 현황 → 차기 주도섹터 → 차기 주도주 → (숨김: 🔥 급부상) → 💪 현재 주도섹터 → 💪 현재 주도주 → 자세히 보기.
+    # 두 묶음 — 차기 주도(추세추종용) · 현재 주도. 묶음 머리에 사용 방법, 안에 섹터·종목 칸
     tv_export.register_lead(m.key, [])      # 국면 없음·조기 return 때 직전 목록이 남지 않게 먼저 비운다
     if res['phase'] is not None:
         with st.container(border=True):
@@ -1333,31 +1335,40 @@ def render_sector_leadership_tab(market_key: str = 'US'):
             with st.expander('**🎯 차기 주도주**', expanded=False):
                 _lead_stocks(m, res, labels, names, peak, jjin)
     records = cls.load_store(m.key)
+    if SHOW_HOT:
+        with st.container(border=True):
+            st.markdown('#### 🔥 급부상 <span style="font-size:.8rem;opacity:.6;font-weight:500">— 10EMA PP용</span>',
+                        unsafe_allow_html=True)
+            st.info('**사용 방법**  \n'
+                    '돈이 몰린 섹터를 알아두고, 그 섹터 종목에서 **6주 안에 10EMA PP 기준봉이나 셋업**이 나오길 기다립니다.',
+                    icon='💡')
+            st.warning('**주의**  \n'
+                       '1\\) 급부상 섹터·종목에 없어도 **10EMA 탭에 PP 셋업이 뜰 수 있습니다** — '
+                       '🔥는 **우선순위를 높이는 참고**일 뿐 필수 조건이 아닙니다.  \n'
+                       '2\\) 급부상 섹터여도 **종목 자체가 조건 밖이면 급부상 종목에 나오지 않습니다** — '
+                       '**50·200일선 아래, 편입 후 3 ADR 이상 하락, ADR 6% 미만, 자기 렐볼 없음.**',
+                       icon='⚠️')
+            with st.expander('**🔥 급부상 섹터**', expanded=False):
+                _hot_block(m, res, labels, names, records)
+            with st.expander('**🔥 급부상 종목**', expanded=False):
+                _rotation_stocks(m, res, labels, names, records)
     with st.container(border=True):
-        st.markdown('#### 🔥 급부상 <span style="font-size:.8rem;opacity:.6;font-weight:500">— 10EMA PP용</span>',
+        st.markdown('#### 💪 현재 주도 <span style="font-size:.8rem;opacity:.6;font-weight:500">— 지금 오르고 있는 섹터·종목</span>',
                     unsafe_allow_html=True)
         st.info('**사용 방법**  \n'
-                '돈이 몰린 섹터를 알아두고, 그 섹터 종목에서 **6주 안에 10EMA PP 기준봉이나 셋업**이 나오길 기다립니다.',
+                "**① 섹터 고르기** — 상태가 **강함**이고 **1주·1개월 순위가 모두 높은** 섹터를 찾습니다. 지금 시장의 돈이 도는 테마입니다.  \n"
+                "**② 종목 추리기** — 현재 주도주에서 **전체 보기**를 켜고 '섹터 · 테마' 열의 **▼ 필터**로 그 섹터만 모아 본 뒤, "
+                '차트가 좋은 종목을 관심 목록에 둡니다.  \n'
+                '**③ 매수 기다리기** — 여기서 바로 사지 않습니다. **추세추종 탭(찐반등)·10EMA 탭(PP)의 진입 규칙**이 나올 때 손절을 정하고 들어갑니다.  \n'
+                '**순위로 흐름 읽기** — 1주 순위가 1개월 순위보다 높으면 최근 힘이 붙는 중, 1개월은 높은데 1주가 낮으면 쉬어 가는 중입니다.',
                 icon='💡')
         st.warning('**주의**  \n'
-                   '1\\) 급부상 섹터·종목에 없어도 **10EMA 탭에 PP 셋업이 뜰 수 있습니다** — '
-                   '🔥는 **우선순위를 높이는 참고**일 뿐 필수 조건이 아닙니다.  \n'
-                   '2\\) 급부상 섹터여도 **종목 자체가 조건 밖이면 급부상 종목에 나오지 않습니다** — '
-                   '**50·200일선 아래, 편입 후 3 ADR 이상 하락, ADR 6% 미만, 자기 렐볼 없음.**',
-                   icon='⚠️')
-        with st.expander('**🔥 급부상 섹터**', expanded=False):
-            _hot_block(m, res, labels, names, records)
-        with st.expander('**🔥 급부상 종목**', expanded=False):
-            _rotation_stocks(m, res, labels, names, records)
-    with st.container(border=True):
-        st.markdown('#### 💪 지금 강한 섹터·종목 <span style="font-size:.8rem;opacity:.6;font-weight:500">— 급부상과 비교용</span>',
-                    unsafe_allow_html=True)
-        st.info('**급부상과 다른 점**  \n'
-                '급부상은 **거래량이 터진 종목이 많은** 섹터, 여기는 **실제로 주가가 오른** 섹터입니다. '
-                '지금 상태를 보여주는 표이고, 앞으로 더 오른다는 뜻은 아닙니다.', icon='💡')
-        with st.expander('**💪 지금 강한 섹터**', expanded=False):
+                   '1\\) **이미 오른** 섹터·종목의 순위입니다. 앞으로 더 오른다는 뜻이 아니며 매수 신호가 아닙니다.  \n'
+                   '2\\) **10EMA 이격이 큰 종목은 추격하지 않고** 눌림을 기다립니다.  \n'
+                   '3\\) 3~4종목뿐인 섹터는 한두 종목만 움직여도 순위가 크게 바뀝니다.', icon='⚠️')
+        with st.expander('**💪 현재 주도섹터**', expanded=False):
             _strong_block(m, res, labels, names, records)
-        with st.expander('**💪 지금 강한 종목**', expanded=False):
+        with st.expander('**💪 현재 주도주**', expanded=False):
             _strong_stocks_block(m, res, labels, names, records)
 
     # 2026-11-11 정리 — A/B 판정·순환매 점수 순위·섹터 지도·전체 순위·계산 방법은 화면에서 뺐다
