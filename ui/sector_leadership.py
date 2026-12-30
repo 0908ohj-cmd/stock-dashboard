@@ -178,7 +178,7 @@ def _compute(market_key: str, asof: str, data_key: tuple, peak: str = '', jjin: 
     }
 
 
-SCORE_VERSION = 2026_12_31_1 # next_leaders·strong_sectors 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
+SCORE_VERSION = 2026_12_31_2 # next_leaders·strong_sectors 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
 
 
 def hot_history(market_key: str) -> tuple[dict, dict]:
@@ -468,7 +468,9 @@ def _strong(market_key: str, asof: str, data_keys: tuple) -> tuple:
             bars[t] = df
     themes = cls.primary_map(market_key, list(bars))
     sectors = strong_sectors.strong_sectors(bars, themes, asof)
-    return sectors, strong_sectors.strong_stocks(bars, themes, asof, sectors)
+    # 섹터는 두 시장 통합, 종목은 이 탭 시장 것만 — 순위도 같은 시장 종목끼리 (2026-12-31 사용자 결정)
+    own = {t for t, _ in _universe(MARKETS[market_key])}
+    return sectors, strong_sectors.strong_stocks({t: d for t, d in bars.items() if t in own}, themes, asof, sectors)
 
 
 def _strong_of(m: Market, res: dict) -> tuple:
@@ -477,6 +479,7 @@ def _strong_of(m: Market, res: dict) -> tuple:
 
 _STRONG_BADGE = {'strong': 'sl-A', 'turning': 'sl-A', 'resting': 'sl-C', 'weak': 'sl-C'}
 _STRONG_ORDER = {'strong': 3, 'turning': 2, 'resting': 1, 'weak': 0}     # 상태 칸 정렬 값
+_STOCK_SCOPE = {'KR_KOSPI': '코스피', 'KR_KOSDAQ': '코스닥', 'US': '나스닥 탭'}
 _STRONG_TOP = 20          # 섹터·종목 표 모두 기본 20개, 토글로 전체
 
 
@@ -584,9 +587,9 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         + '<thead><tr><th>순위</th><th>종목</th><th>섹터 · 테마</th><th>1주</th><th>1개월</th><th>3개월</th>'
         '<th>52주 고점 대비</th><th>10EMA 이격</th><th>ADR</th><th>거래대금</th></tr></thead><tbody>'
         + ''.join(body) + '</tbody></table>'
-        + _note('<b>집계 대상</b> : 등록 종목 전체' + (' (ADR 4% 미만 제외)' if m.key == 'US' else ' (코스피·코스닥 통합, ADR 2% 미만 제외)'),
+        + _note(f'<b>집계 대상</b> : {_STOCK_SCOPE[m.key]} 등록 종목 전체 (ADR {_adr_min(m.key):.0f}% 미만 제외)',
                 '<b>순위 기준</b> : 1주 · 1개월 등락률 순위를 50%씩 반영',
-                '<b>섹터 옆 순위</b> : 지금 강한 섹터 표의 섹터 순위',
+                '<b>섹터 옆 순위</b> : 지금 강한 섹터 표의 섹터 순위' + ('' if m.key == 'US' else ' (코스피·코스닥 통합)'),
                 f'<b>등락률 아래 순위</b> : 전체 {len(rows)}개 종목 중 해당 기간 상승률 순위',
                 '<b>10EMA 이격</b> : 현재가가 10EMA에서 떨어진 정도 (클수록 단기 과열)',
                 '<b>유의 사항</b> : 최근 등락률 기준 순위로, 매수 신호가 아님')
