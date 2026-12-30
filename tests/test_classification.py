@@ -10,7 +10,7 @@ def tmp_store(tmp_path, monkeypatch):
 
 
 def raw(**kw):
-    base = {'companyName': 'nLIGHT', 'primaryTheme': 'DEFENSE_DIRECTED_ENERGY',
+    base = {'companyName': 'nLIGHT', 'primaryTheme': 'DEFENSE_UNMANNED',
             'secondaryThemes': ['OPTICAL_INTERCONNECT'], 'confidence': 'high',
             'why': '방산 매출 67%', 'evidenceUrls': ['https://www.sec.gov/x'], 'detail': '방산 레이저'}
     base.update(kw)
@@ -19,7 +19,7 @@ def raw(**kw):
 
 def test_근거와_신뢰도가_있으면_승인():
     r = cls.normalize('US', raw(), 'test')
-    assert r['primaryTheme'] == 'DEFENSE_DIRECTED_ENERGY'
+    assert r['primaryTheme'] == 'DEFENSE_UNMANNED'
     assert r['secondaryThemes'] == ['OPTICAL_INTERCONNECT']
     assert r['gateReasons'] == []
 
@@ -37,7 +37,7 @@ def test_근거없거나_신뢰도낮거나_목록밖이면_미분류(kw, reason
 
 def test_미분류여도_제안값은_남긴다():
     r = cls.normalize('US', raw(confidence='low'), 'test')
-    assert r['suggestedTheme'] == 'DEFENSE_DIRECTED_ENERGY'
+    assert r['suggestedTheme'] == 'DEFENSE_UNMANNED'
 
 
 def test_사용자_확정은_자동분류가_덮어쓰지_않는다():
@@ -54,16 +54,16 @@ def test_변경_이력을_남긴다():
     cls.apply_auto('US', 'X', cls.normalize('US', raw(), 'a'), records)
     cls.apply_auto('US', 'X', cls.normalize('US', raw(primaryTheme='SEMI_EQUIPMENT'), 'b'), records)
     assert records['X']['primaryTheme'] == 'SEMI_EQUIPMENT'
-    assert records['X']['history'][0]['primaryTheme'] == 'DEFENSE_DIRECTED_ENERGY'
+    assert records['X']['history'][0]['primaryTheme'] == 'DEFENSE_UNMANNED'
 
 
 def test_저장후_다시읽기와_신규종목_탐지():
     records = {}
     cls.apply_auto('US', 'A', cls.normalize('US', raw(), 't'), records)
     cls.save_store('US', records)
-    assert cls.load_store('US')['A']['primaryTheme'] == 'DEFENSE_DIRECTED_ENERGY'
+    assert cls.load_store('US')['A']['primaryTheme'] == 'DEFENSE_UNMANNED'
     assert cls.missing_tickers('US', ['A', 'NEW']) == ['NEW']
-    assert cls.primary_map('US', ['A', 'NEW']) == {'A': 'DEFENSE_DIRECTED_ENERGY', 'NEW': cls.UNCLASSIFIED}
+    assert cls.primary_map('US', ['A', 'NEW']) == {'A': 'DEFENSE_UNMANNED', 'NEW': cls.UNCLASSIFIED}
 
 
 def test_KR_시장은_kr_테마목록을_쓴다():
@@ -146,12 +146,12 @@ def test_병합은_입력을_바꾸지_않는다():
 
 def test_검토폼_기본값은_현재_주력테마():
     rec = cls.normalize('US', raw(), 't')
-    assert cls.review_default(rec) == 'DEFENSE_DIRECTED_ENERGY'
+    assert cls.review_default(rec) == 'DEFENSE_UNMANNED'
 
 
 def test_검토폼_기본값은_미분류면_제안값():
     rec = cls.normalize('US', raw(confidence='low'), 't')
-    assert cls.review_default(rec) == 'DEFENSE_DIRECTED_ENERGY'
+    assert cls.review_default(rec) == 'DEFENSE_UNMANNED'
 
 
 @pytest.mark.parametrize('rec', [
@@ -190,7 +190,7 @@ def test_주력테마를_정정하면_이전_자동분류_detail을_버리고_�
 def test_주력테마를_그대로_확정하면_detail을_유지한다():
     records = {}
     cls.apply_auto('US', 'LASR', cls.normalize('US', raw(detail='방산 고출력 레이저'), 't'), records)
-    cls.set_override('US', 'LASR', 'DEFENSE_DIRECTED_ENERGY', [], '직접 확인', records)
+    cls.set_override('US', 'LASR', 'DEFENSE_UNMANNED', [], '직접 확인', records)
     cls.save_store('US', records)
 
     assert cls.display_label('US', 'LASR') == '방산 고출력 레이저'
@@ -203,7 +203,7 @@ def test_미분류_기록의_제안값을_그대로_확정하면_detail을_유�
     cls.apply_auto('US', 'LASR', cls.normalize('US', raw(confidence='low', detail='방산 고출력 레이저'), 't'),
                    records)
     assert records['LASR']['primaryTheme'] == cls.UNCLASSIFIED
-    cls.set_override('US', 'LASR', 'DEFENSE_DIRECTED_ENERGY', [], '직접 확인', records)
+    cls.set_override('US', 'LASR', 'DEFENSE_UNMANNED', [], '직접 확인', records)
     cls.save_store('US', records)
 
     assert cls.display_label('US', 'LASR') == '방산 고출력 레이저'

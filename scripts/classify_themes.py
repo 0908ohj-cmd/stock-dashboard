@@ -65,15 +65,19 @@ def _name_hints(market: str) -> dict:
 
 
 _US_NOTES = """- 같은 티커가 다른 회사에 재사용·변경된 경우가 있다. 반드시 현재 그 티커로 거래되는 회사명을 확인하라.
-- 레이저 기업은 방산 고출력 레이저(DEFENSE_DIRECTED_ENERGY)와 데이터센터 광통신(OPTICAL_INTERCONNECT)을 매출 기준으로 구분하라.
+- 레이저 기업은 방산 고출력 레이저(DEFENSE_UNMANNED)와 데이터센터 광통신(OPTICAL_INTERCONNECT)을 구분하라.
 - eVTOL·전기항공기는 ELECTRIC_AVIATION이지 로봇이 아니다. 금속 3D 프린팅은 ADDITIVE_MANUFACTURING이다.
 - AI 서버·랙 공급사는 AI_DC_HARDWARE이고, GPU 클라우드를 직접 운영·임대하는 회사만 AI_NEOCLOUD다.
-- 비트코인 채굴과 AI/HPC를 함께 하는 회사는 최근 매출·계약 비중이 큰 쪽을 주력으로, 다른 쪽을 보조 태그로 둔다.
+- 비트코인 채굴과 AI/HPC를 함께 하는 회사는 최근 주가를 움직이는 쪽을 주력으로, 다른 쪽을 보조 태그로 둔다.
+- 메모리·HDD·SSD는 SEMI_MEMORY_STORAGE, 그 밖의 칩은 SEMI_CHIPS_MEMORY다.
 - 전기차 완성차는 CONSUMER_OTHER를 주력으로 하고 자율주행은 보조 태그로만 둘 수 있다."""
 
 _KR_NOTES = """- 6자리 숫자는 한국거래소 종목코드다. 반드시 회사명을 확인하라.
-- 지주회사는 핵심 자회사 사업이 매출 대부분이면 그 테마, 아니면 HOLDING_OTHER.
-- 반도체는 칩 제조(SEMI_MEMORY), 장비(SEMI_EQUIPMENT), 소재·소모품(SEMI_MATERIALS_PARTS), 기판(SEMI_SUBSTRATE_PCB)을 구분하라."""
+- 지주회사는 시장이 핵심 자회사 테마로 보면 그 테마, 아니면 HOLDING_OTHER.
+- 반도체는 메모리(SEMI_MEMORY), 설계·파운드리(SEMI_FABLESS), 후공정 위탁(SEMI_OSAT), 장비(SEMI_EQUIPMENT), 소재·소모품(SEMI_MATERIALS_PARTS), 기판(SEMI_SUBSTRATE_PCB)을 구분하라.
+- 정보보안은 CYBERSECURITY, 양자암호·양자내성암호로 움직이면 QUANTUM_SECURITY다. 일반 IT 서비스와 구분하라.
+- 위성·발사체·스페이스X 공급사는 통신장비나 소재가 아니라 SPACE_AEROSPACE다.
+- 유전체 분석·암 조기진단은 신약(BIO_PHARMA)과 구분해 GENOMICS_DIAGNOSTICS다."""
 
 
 def build_prompt(market: str, ticker: str, hint: str | None) -> str:
@@ -86,10 +90,13 @@ def build_prompt(market: str, ticker: str, hint: str | None) -> str:
     else:
         who = f'한국 상장 종목(종목코드 "{ticker}"' + (f', 종목명 {hint}' if hint else '') + ')'
         notes = _KR_NOTES
-    return f"""당신은 기업 사업 분류 담당자다. {who}의 실제 주력 사업을 웹 검색으로 확인하고 아래 고정 테마 목록 안에서만 분류하라.
+    return f"""당신은 기업 사업 분류 담당자다. {who}가 시장에서 어떤 테마주로 거래되는지 웹 검색으로 확인하고 아래 고정 테마 목록 안에서만 분류하라.
 
-근거 우선순위: (a) 회사 공식 사이트·IR·최근 사업보고서(10-K, DART) > (b) 매출 세그먼트·주요 고객 > (c) 공식 산업분류(GICS 등) > (d) 기사·시장 인식.
-주가가 비슷하게 움직인다는 이유나 테마 기사만으로 분류하지 마라. 확인이 안 되면 primaryTheme을 UNCLASSIFIED로 두고 confidence를 low로 하라.
+분류 기준: 투자자가 이 종목을 묶어 부르고 주가가 함께 움직이는 테마를 primaryTheme으로 고른다. 매출 1위 사업과 다를 수 있다
+(예: 매출 대부분이 금 유통 자회사여도 보안주로 움직이면 보안, 위성통신 단말기 회사는 통신이 아니라 우주항공).
+단, 회사가 그 테마에 해당하는 제품·자회사·지분을 실제로 갖고 있어야 한다. 한 번의 급등 기사나 소문만으로 고르지 마라.
+여러 테마가 겹치면 최근 6개월 기사에서 주가가 움직인 이유로 가장 자주 나온 테마를 고르고 나머지는 secondaryThemes에 둔다.
+뚜렷한 테마가 없으면 주력 사업에 맞는 테마를 고른다. 근거는 회사 공식 사이트·사업보고서와 증권 기사를 함께 본다. 확인이 안 되면 primaryTheme을 UNCLASSIFIED로 두고 confidence를 low로 하라.
 evidenceUrls에는 이번에 실제로 열어 보거나 검색 결과에서 확인한 URL만 넣어라. 지어낸 URL은 금지다.
 
 주의:
@@ -99,7 +106,7 @@ evidenceUrls에는 이번에 실제로 열어 보거나 검색 결과에서 확�
 {lines}
 
 출력은 아래 JSON 한 개만. 다른 텍스트 금지.
-{{"companyName": "회사 정식명", "businessSummary": "주력 사업 1~2문장 한국어", "detail": "시장에서 부르는 2~4단어 한국어 테마", "primaryTheme": "CODE", "secondaryThemes": ["CODE"], "confidence": "high|medium|low", "why": "주력 테마를 고른 근거 1~2문장 (매출 비중·제품 등)", "evidenceUrls": ["https://..."]}}"""
+{{"companyName": "회사 정식명", "businessSummary": "주력 사업 1~2문장 한국어", "detail": "시장에서 부르는 2~4단어 한국어 테마", "primaryTheme": "CODE", "secondaryThemes": ["CODE"], "confidence": "high|medium|low", "why": "이 테마로 움직인다고 본 근거 1~2문장 (해당 제품·자회사와 최근 시장 인식)", "evidenceUrls": ["https://..."]}}"""
 
 
 def _claude_bin() -> str | None:

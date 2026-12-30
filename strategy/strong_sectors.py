@@ -1,0 +1,79 @@
+"""💪 지금 강한 섹터 — 테마별 '실제로 오른 정도' 순위.
+
+🔥 급부상(next_leaders.hot_sectors)은 거래량 터진 양봉 종목 비율만 보고 등락률은 보지 않는다.
+여기서는 테마 종목들의 1주·1개월 등락률 중앙값으로 순위를 매긴다 (2026-12-30 사용자 요청 — 급부상과 나란히
+두고 비교). 지금 상태를 보여주는 표이지 앞으로 오를 섹터를 맞힌다는 검증은 없다.
+Streamlit 무의존.
+"""
+import numpy as np
+import pandas as pd
+
+MIN_N = 3               # 이보다 적은 테마는 순위에서 뺀다 (next_leaders.MIN_SECTOR_N과 같은 뜻)
+W1, M1, M3 = 5, 21, 63  # 1주·1개월·3개월 (거래일)
+TV_SHORT, TV_BASE = 5, 60
+_SKIP = {None, '', 'UNCLASSIFIED', 'HOLDING_OTHER', 'CONSUMER_OTHER'}   # 묶음에 뜻이 없는 테마
+
+STATES = {
+    'strong': '강함',          # 1주·1개월 모두 상승
+    'turning': '막 오르는 중',  # 1주 상승, 1개월은 아직 하락
+    'resting': '쉬는 중',       # 1개월 상승, 1주는 하락
+    'weak': '약함',
+}
+
+
+def state_of(w1: float, m1: float) -> str:
+    if w1 > 0:
+        return 'strong' if m1 > 0 else 'turning'
+    return 'resting' if m1 > 0 else 'weak'
+
+
+def stock_row(ticker: str, df: pd.DataFrame, asof) -> dict | None:
+    """종목 한 개의 재료. 기준일 봉이 없거나(수집 지연·거래정지) 1개월 이력이 없으면 None."""
+    asof = pd.Timestamp(asof)
+    d = df[df.index <= asof]
+    d = d[d['Close'] > 0]
+    if len(d) <= M1 or d.index[-1] != asof:
+        return None
+    c = d['Close'].astype(float)
+    ret = lambda n: float(c.iloc[-1] / c.iloc[-1 - n] - 1) * 100 if len(c) > n else None
+    tv = c * d['Volume'].astype(float)
+    base = tv.iloc[-(TV_SHORT + TV_BASE):-TV_SHORT]
+    return {
+        'ticker': ticker, 'w1': ret(W1), 'm1': ret(M1), 'm3': ret(M3),
+        'above21': bool(c.iloc[-1] > c.ewm(span=21, adjust=False).mean().iloc[-1]),
+        'tvNow': float(tv.iloc[-TV_SHORT:].mean()),
+        'tvBase': float(base.mean()) if len(base) >= TV_BASE // 2 else None,
+    }
+
+
+def strong_sectors(bars: dict, theme_of: dict, asof, min_n: int = MIN_N) -> list:
+    """테마 순위(강한 순). 점수 = 1주·1개월 등락률 중앙값의 테마 간 백분위 평균 (0~100)."""
+    by: dict = {}
+    for t, df in bars.items():
+        th = theme_of.get(t)
+        if th in _SKIP:
+            continue
+        r = stock_row(t, df, asof)
+        if r:
+            by.setdefault(th, []).append(r)
+    med = lambda rs, k: (lambda v: float(np.median(v)) if v else None)([r[k] for r in rs if r[k] is not None])
+    out = []
+    for th, rs in by.items():
+        if len(rs) < min_n:
+            continue
+        pairs = [(r['tvNow'], r['tvBase']) for r in rs if r['tvBase']]
+        w1, m1 = med(rs, 'w1'), med(rs, 'm1')
+        out.append({
+            'theme': th, 'n': len(rs), 'w1': w1, 'm1': m1, 'm3': med(rs, 'm3'),
+            'upShare': sum(r['w1'] > 0 for r in rs) / len(rs),
+            'above21': sum(r['above21'] for r in rs) / len(rs),
+            'tvRatio': sum(a for a, _ in pairs) / sum(b for _, b in pairs) if pairs else None,
+            'state': state_of(w1, m1),
+            'top': sorted(rs, key=lambda r: -(r['w1'] + r['m1']))[:5],
+        })
+    if not out:
+        return []
+    pct = lambda k: pd.Series([s[k] for s in out]).rank(pct=True) * 100
+    for s, a, b in zip(out, pct('w1'), pct('m1')):
+        s['score'] = float(a + b) / 2
+    return sorted(out, key=lambda s: (-s['score'], -s['w1']))

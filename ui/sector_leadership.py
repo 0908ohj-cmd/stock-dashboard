@@ -21,6 +21,7 @@ from data.fetcher import is_index_symbol
 from strategy import next_leaders as nl
 from strategy import sector_strength as ss
 from strategy import sector_view as sv
+from strategy import strong_sectors
 from strategy.market_status import CONFIRM_WINDOW, LAST_DAY
 from strategy.rs_correction import _index_peak_date, clean_manual_rs_range, resolve_rs_range
 
@@ -98,7 +99,7 @@ def _mtime(path: pathlib.Path) -> int:
 def _data_key(m: Market) -> tuple:
     """스냅샷·분류·유니버스 파일 mtime — 바뀌면 다시 계산한다."""
     paths = [store._snapshot_path(m.key), store._snapshot_path(m.bench_snapshot),
-             cls._store_path(m.key), _US_UNIVERSE] + [_SAVED / f for f in m.ticker_files]
+             cls._store_path(m.key), cls.TAXONOMY_DIR / f'{cls.market_key(m.key)}.json', _US_UNIVERSE] + [_SAVED / f for f in m.ticker_files]
     # 점수 공식이 바뀌면 SCORE_VERSION을 올린다 — st.cache_data는 다른 모듈(next_leaders) 코드 변경을
     # 감지하지 못해, 옛 캐시(새 필드 없는 결과)를 새 화면 코드가 읽다 KeyError가 났다(2026-11-10 gap200).
     return (SCORE_VERSION,) + tuple(_mtime(p) for p in paths)
@@ -112,7 +113,7 @@ def _compute(market_key: str, asof: str, data_key: tuple, peak: str = '', jjin: 
     bars = {t: store._records_to_df(data[t]) for t in tickers if t in data}
     # 저변동(ADR 낮은) 종목은 아예 제외 — 추세추종 탭과 같은 기준(KR 2%, US 4%, 기준일 직전 20일).
     # 방어주가 RS/ADR(작은 ADR로 나눠 커짐)로 '덜 빠짐' 상위를 차지하는 것을 막는다.
-    adr_min = 4.0 if m.key == 'US' else 2.0
+    adr_min = _adr_min(m.key)
     low_adr, low_adr_val = [], {}
     for t in list(bars):
         d = bars[t][bars[t].index <= pd.Timestamp(asof)].tail(20)
@@ -176,7 +177,7 @@ def _compute(market_key: str, asof: str, data_key: tuple, peak: str = '', jjin: 
     }
 
 
-SCORE_VERSION = 2026_12_17_1 # next_leaders 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
+SCORE_VERSION = 2026_12_30_1 # next_leaders 점수·필드가 바뀌면 올릴 것 (캐시 무효화)
 
 
 def hot_history(market_key: str) -> tuple[dict, dict]:
@@ -422,6 +423,73 @@ def _note(*lines: str) -> str:
     return f'<div class="sl-foot">{body}</div>' if body else ''
 
 
+def _adr_min(market_key: str) -> float:
+    """저변동 종목 제외 기준(ADR%) — 추세추종 탭과 같은 값."""
+    return 4.0 if market_key == 'US' else 2.0
+
+
+def _strong_markets(market_key: str) -> tuple:
+    """💪 지금 강한 섹터에 넣을 시장 — 국장은 테마가 두 시장에 걸쳐 있어(태양광은 거의 코스피, 보안은 거의 코스닥) 합쳐 본다."""
+    return ('US',) if market_key == 'US' else ('KR_KOSPI', 'KR_KOSDAQ')
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _strong(market_key: str, asof: str, data_keys: tuple) -> list:
+    """💪 지금 강한 섹터 — 스냅샷만 읽는다. data_keys: 넣은 시장들의 _data_key(캐시 무효화용)."""
+    bars = {}
+    for mk in _strong_markets(market_key):
+        m, data = MARKETS[mk], store.load_snapshot(mk).get('data', {})
+        for t, _ in _universe(m):
+            if t not in data or t in bars:
+                continue
+            df = store._records_to_df(data[t])
+            d = df[df.index <= pd.Timestamp(asof)].tail(20)
+            if len(d) >= 10 and float(((d['High'] - d['Low']) / d['Close']).mean() * 100) < _adr_min(mk):
+                continue
+            bars[t] = df
+    return strong_sectors.strong_sectors(bars, cls.primary_map(market_key, list(bars)), asof)
+
+
+_STRONG_BADGE = {'strong': 'sl-A', 'turning': 'sl-A', 'resting': 'sl-C', 'weak': 'sl-C'}
+_STRONG_TOP = 15
+
+
+def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
+    """💪 지금 강한 섹터 표 — 1주·1개월 등락률 중앙값 순."""
+    rows = _strong(m.key, res['asof'], tuple(_data_key(MARKETS[k]) for k in _strong_markets(m.key)))
+    if not rows:
+        st.caption('순위를 낼 섹터가 없습니다 (3종목 이상, 기준일 시세가 있는 종목만 셉니다).')
+        return
+    show_all = st.toggle(f'전체 {len(rows)}개 섹터 보기', key=f'{m.key}_strong_all') if len(rows) > _STRONG_TOP else True
+    body = []
+    for i, s in enumerate(rows if show_all else rows[:_STRONG_TOP], 1):
+        # 미장은 티커로 — 회사 정식명은 길어서 표가 늘어진다. round(...) + 0.0은 '-0%' 방지
+        nm = (lambda t: t) if m.key == 'US' else (lambda t: _stock_name(t, names, records))
+        who = ', '.join(f'{_esc(nm(r["ticker"]))} {_signed(round(r["w1"]) + 0.0, "%", 0)}' for r in s['top'])
+        tv = '—' if s['tvRatio'] is None else f'{s["tvRatio"]:.1f}배'
+        up, ab = (_bar_cell(s[k], 1, color, f'{100 * s[k]:.0f}%')
+                  for k, color in (('upShare', '#16a34a'), ('above21', '#2563eb')))
+        body.append(
+            f'<tr><td class="rk">{i}</td><td><div class="sl-name">{_esc(labels.get(s["theme"], s["theme"]))}</div>'
+            f'<div class="two">{s["n"]}종목</div></td>'
+            f'<td><span class="sl-badge {_STRONG_BADGE[s["state"]]}">{strong_sectors.STATES[s["state"]]}</span></td>'
+            + ''.join(f'<td class="hb-num">{_signed(s[k], "%")}</td>' for k in ('w1', 'm1', 'm3'))
+            + f'<td>{up}</td>'
+            f'<td>{ab}</td>'
+            f'<td class="hb-num">{tv}</td><td style="font-size:.84rem">{who}</td></tr>')
+    scope = '' if m.key == 'US' else '코스피와 코스닥 종목을 합쳐 계산합니다 (두 탭에 같은 표가 나옵니다). '
+    st.markdown(
+        '<div class="sl-wrap has-note"><table class="sl-t fx" style="min-width:980px">'
+        + _colgroup([5, 14, 10, 8, 8, 8, 10, 10, 8, 19])
+        + '<thead><tr><th>순위</th><th>섹터</th><th>상태</th><th>1주</th><th>1개월</th><th>3개월</th>'
+        '<th>1주 상승 종목</th><th>21EMA 위 종목</th><th>거래대금</th><th>강한 종목 (1주 등락률)</th></tr></thead><tbody>'
+        + ''.join(body) + '</tbody></table>'
+        + _note(scope + '등락률은 섹터 종목의 <b>중앙값</b>이라 한 종목만 급등해서는 올라오지 않습니다. 순위는 1주와 1개월을 반반 봅니다.',
+                '거래대금은 최근 5일 평균 ÷ 그 전 60일 평균입니다.',
+                '<b>막 오르는 중</b> = 1주는 올랐고 1개월은 아직 하락, <b>쉬는 중</b> = 1개월은 올랐고 1주는 하락.')
+        + '</div>', unsafe_allow_html=True)
+
+
 def _hot_block(res: dict, labels: dict, names: dict, records: dict):
     """🔥 급부상 섹터 — 지금 🔥 + 최근 약 6주 안에 🔥였던 섹터 (이력)."""
     hot = res.get('hot') or {}
@@ -589,7 +657,7 @@ _CARD_CSS = """<style>
 .nl-score-bar{display:inline-block;vertical-align:middle;height:6px;border-radius:3px;background:#16a34a;margin-left:6px}
 </style>"""
 
-_DEFENSIVE = {'FINANCE', 'HOLDING_OTHER', 'COSMETICS_CONSUMER', 'TELECOM_NETWORK', 'CONSUMER_OTHER'}
+_DEFENSIVE = {'FINANCE', 'HOLDING_OTHER', 'COSMETICS_CONSUMER', 'CONSUMER_OTHER'}
 _STAR = '★'
 
 
@@ -762,7 +830,9 @@ def _lead_sectors(m: Market, res: dict, labels: dict, names: dict):
             f'<tbody>{rows}</tbody></table>' + thin_note + '</div>', unsafe_allow_html=True)
 
 
-_THEME_TOGGLES = {'KR_KOSPI': ('BIO_PHARMA', 'FINANCE'), 'KR_KOSDAQ': ('BIO_PHARMA', 'FINANCE')}
+# 증권·벤처캐피탈은 kr-v2(2026-12-30)에서 옛 '금융'이 나뉜 것 — 금융을 기본으로 숨기던 규칙을 그대로 잇는다
+_KR_TOGGLES = ('BIO_PHARMA', 'FINANCE', 'SECURITIES', 'VENTURE_CAPITAL')
+_THEME_TOGGLES = {'KR_KOSPI': _KR_TOGGLES, 'KR_KOSDAQ': _KR_TOGGLES}
 
 
 def _theme_toggles(m: Market, bar, labels: dict, present: set, key_prefix: str, non_main: bool = True) -> set:
@@ -1164,6 +1234,14 @@ def render_sector_leadership_tab(market_key: str = 'US'):
             _hot_block(res, labels, names, records)
         with st.expander('**🔥 급부상 종목**', expanded=False):
             _rotation_stocks(m, res, labels, names, records)
+    with st.container(border=True):
+        st.markdown('#### 💪 지금 강한 섹터 <span style="font-size:.8rem;opacity:.6;font-weight:500">— 급부상과 비교용</span>',
+                    unsafe_allow_html=True)
+        st.info('**급부상과 다른 점**  \n'
+                '급부상은 **거래량이 터진 종목이 많은** 섹터, 여기는 **실제로 주가가 오른** 섹터입니다. '
+                '지금 상태를 보여주는 표이고, 앞으로 더 오른다는 뜻은 아닙니다.', icon='💡')
+        with st.expander('**💪 지금 강한 섹터**', expanded=False):
+            _strong_block(m, res, labels, names, records)
 
     # 2026-11-11 정리 — A/B 판정·순환매 점수 순위·섹터 지도·전체 순위·계산 방법은 화면에서 뺐다
     # (차기 주도·급부상으로 대체되거나 겹침). 그 렌더 함수와 그것만 쓰던 _compute 필드는 #46에서 지웠다.
