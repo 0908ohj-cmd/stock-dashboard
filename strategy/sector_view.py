@@ -36,7 +36,7 @@ def theme_toggle_codes(fixed, themes: list, non_main: bool = True) -> list:
     return list(dict.fromkeys(side))
 
 
-# 주도섹터 WL(TradingView 내보내기)에 담는 🎯 차기 주도주 수 — 화면 표(상위 20)와 같은 수
+# 주도섹터 WL(TradingView 내보내기)에 담는 🧭 차기 주도주 수 — 화면 표(상위 20)와 같은 수
 # (2026-11-29 30개로 시작 → 2026-11-30 사용자 요청으로 화면과 맞춰 20개)
 LEAD_EXPORT_TOP_N = 20
 
@@ -55,7 +55,7 @@ def lead_row_kept(row: dict, *, only_top: bool, only_trend: bool, in_trend: set,
 
 def lead_export_tickers(picks: list, *, in_trend: set, hidden: set, only_top: bool, top_sectors: set,
                         top_n: int = LEAD_EXPORT_TOP_N) -> list:
-    """주도섹터 WL로 내보낼 🎯 차기 주도주 — '추세추종 탭 종목만'은 화면 토글과 무관하게 늘 켠 상태로,
+    """주도섹터 WL로 내보낼 🧭 차기 주도주 — '추세추종 탭 종목만'은 화면 토글과 무관하게 늘 켠 상태로,
     나머지 토글(상위 3개 섹터·테마)은 화면 그대로 따르고, 점수(nextScore) 순 상위 top_n개 티커."""
     rows = [r for r in picks if lead_row_kept(r, only_top=only_top, only_trend=True, in_trend=in_trend,
                                               hidden=hidden, top_sectors=top_sectors)]

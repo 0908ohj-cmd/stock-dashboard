@@ -424,7 +424,7 @@ def render_watchlist_tab(tickers: list, market: str, label: str):
 
         # ③ 핵심 후보
         st.caption('매수 후보')
-        st.markdown('매수 후보는 **🧭 주도섹터 탭 → 🎯 차기 주도주**에서 봅니다. 하락국면·상승국면 RS/ADR, '
+        st.markdown('매수 후보는 **🧭 주도섹터 탭 → 🧭 차기 주도주**에서 봅니다. 하락국면·상승국면 RS/ADR, '
                     '52주 고점 근접 등 5년 검증으로 정한 배점표가 그 표 아래에 있습니다.')
 
         st.divider()
@@ -791,7 +791,7 @@ function(valueA, valueB) {
                     st.markdown(f"**{r['Ticker']}** {r['종목명']} · **{r['주도주점수']:.0f}점** ({r['주도주순위']}위)")
                     st.caption(f"🏷 {r['섹터']} | {r['테마']} | ADR {r['ADR']:.1f}% | 52주 고점 {r['고점대비%']:.0f}%")
         else:
-            st.info(f"매수 후보는 **{_SECTOR_TAB.get(market, '주도섹터')}** 탭의 **🎯 차기 주도주**를 참고하세요. "
+            st.info(f"매수 후보는 **{_SECTOR_TAB.get(market, '주도섹터')}** 탭의 **🧭 차기 주도주**를 참고하세요. "
                     "'추세추종 탭 종목만'을 켜면 이 와치리스트 종목만 볼 수 있어요. "
                     "위 표의 **주도주 점수·순위**도 같은 계산입니다.")
 

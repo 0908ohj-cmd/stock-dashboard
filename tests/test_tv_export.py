@@ -20,9 +20,9 @@ _REG = {
     'ema10_US':        ('10EMA 나스닥', ['NVDA'], 'US'),
     'hot_US':          ('🔥 나스닥 급부상', ['PLTR'], 'US'),
     'trend_US':        ('🇺🇸 나스닥 추세추종', ['AAPL'], 'US'),
-    'lead_KR_KOSDAQ':  ('🎯 코스닥 차기 주도주', ['053800'], 'KR_KOSDAQ'),
+    'lead_KR_KOSDAQ':  ('🧭 코스닥 차기 주도주', ['053800'], 'KR_KOSDAQ'),
     'trend_KR_KOSPI':  ('🇰🇷 코스피 추세추종', ['005930'], 'KR_KOSPI'),
-    'lead_KR_KOSPI':   ('🎯 코스피 차기 주도주', ['000660'], 'KR_KOSPI'),
+    'lead_KR_KOSPI':   ('🧭 코스피 차기 주도주', ['000660'], 'KR_KOSPI'),
 }
 
 
@@ -98,10 +98,10 @@ def test_section_of_only_invalid_tickers_produces_no_section():
 
 
 # ── dated_title ───────────────────────────────────────────
-# 주도섹터 탭 섹션(🎯 차기 주도주·🔥 급부상)은 기준일 결과다 — 파일명은 내려받은 시각이라
+# 주도섹터 탭 섹션(🧭 차기 주도주·🔥 급부상)은 기준일 결과다 — 파일명은 내려받은 시각이라
 # 제목에 기준일이 없으면 오늘 날짜 파일에 어제 기준 목록이 실려도 알 수 없다 (#42 M10)
 def test_dated_title_appends_month_and_day_of_asof():
-    assert dated_title('🎯 코스피 차기 주도주', '2026-11-12') == '🎯 코스피 차기 주도주 11/12'
+    assert dated_title('🧭 코스피 차기 주도주', '2026-11-12') == '🧭 코스피 차기 주도주 11/12'
 
 
 def test_dated_title_zero_pads_month_and_day():
@@ -110,14 +110,14 @@ def test_dated_title_zero_pads_month_and_day():
 
 def test_dated_title_without_asof_keeps_title():
     # 렌더 첫머리의 '먼저 비우기' 등록은 기준일을 모른다 — 제목만 그대로
-    assert dated_title('🎯 코스피 차기 주도주', None) == '🎯 코스피 차기 주도주'
-    assert dated_title('🎯 코스피 차기 주도주', '') == '🎯 코스피 차기 주도주'
+    assert dated_title('🧭 코스피 차기 주도주', None) == '🧭 코스피 차기 주도주'
+    assert dated_title('🧭 코스피 차기 주도주', '') == '🧭 코스피 차기 주도주'
 
 
 def test_dated_section_line_keeps_date_inside_header():
     # 날짜에 콤마가 섞이면 TradingView가 심볼로 읽는다 — 헤더 한 칸 안에 들어가야 한다
-    line = build_section(dated_title('🎯 코스피 차기 주도주', '2026-11-12'), ['005930'], 'KR_KOSPI')
-    assert line == '###🎯 코스피 차기 주도주 11/12,KRX:005930'
+    line = build_section(dated_title('🧭 코스피 차기 주도주', '2026-11-12'), ['005930'], 'KR_KOSPI')
+    assert line == '###🧭 코스피 차기 주도주 11/12,KRX:005930'
 
 
 # ── build_export ──────────────────────────────────────────
@@ -169,10 +169,10 @@ def test_empty_registry_yields_nothing():
 
 
 def test_sector_group_has_only_lead_in_fixed_order():
-    # 2026-11-29: 주도섹터 WL은 🎯 차기 주도주만 — 🔥 급부상은 화면에만 남고 내보내지 않는다
+    # 2026-11-29: 주도섹터 WL은 🧭 차기 주도주만 — 🔥 급부상은 화면에만 남고 내보내지 않는다
     assert EXPORT_GROUPS[GROUP_SECTOR] == ('lead_',)
     titles = [t for t, _, _ in order_sections(_REG, GROUP_SECTOR)]
-    assert titles == ['🎯 코스피 차기 주도주', '🎯 코스닥 차기 주도주']
+    assert titles == ['🧭 코스피 차기 주도주', '🧭 코스닥 차기 주도주']
 
 
 def test_trend_group_has_only_trend_sections_in_market_order():
