@@ -311,6 +311,9 @@ div.sl-wrap table.sl-t{margin:0 !important}
 .sl-t.fx td{white-space:normal;line-height:1.45}
 .sl-t td.rk{opacity:.5;font-variant-numeric:tabular-nums}
 .sl-t .two{font-size:.74rem;opacity:.55;font-weight:400;margin-top:2px}
+/* 회색 설명 띠 안에 들어가는 작은 표 */
+div.sl-wrap .sl-foot table.sl-mini{width:auto;min-width:300px;margin:10px 0 8px 1.2em !important;font-size:.82rem}
+.sl-foot table.sl-mini th,.sl-foot table.sl-mini td{padding:5px 14px}
 .hb-num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hb-bar{position:relative;height:4px;width:100%;max-width:110px;margin-top:6px;border-radius:2px;
   background:rgba(128,128,128,.16);overflow:hidden}
@@ -432,11 +435,11 @@ def _stock_title(t: str, nm: str, new: bool = False) -> str:
             else f'<div class="sl-name">{_esc(t)}{tag}</div>')
 
 
-def _note(*lines: str) -> str:
+def _note(*lines: str, extra: str = '') -> str:
     """표 바로 아래 설명(HTML) — 표와 같은 st.markdown에 이어 붙여 간격 없이 붙인다. 줄마다 ↳.
     표 쪽 <div class="sl-wrap">는 'sl-wrap has-note'로 써야 아래 여백이 줄어 붙어 보인다."""
     body = ''.join(f'<div><span class="arr">└</span><span class="txt">{ln}</span></div>' for ln in lines if ln)
-    return f'<div class="sl-foot">{body}</div>' if body else ''
+    return f'<div class="sl-foot">{body}{extra}</div>' if body else ''
 
 
 def _adr_min(market_key: str) -> float:
@@ -479,7 +482,7 @@ _STRONG_STOCKS_TOP = 30
 
 
 def _strong_legend() -> str:
-    """💪 지금 강한 섹터 표 아래 상태 설명(HTML) — 1주·1개월 등락 방향별 상태. 판정은 strong_sectors.state_of 그대로."""
+    """💪 지금 강한 섹터 표의 회색 설명 띠 안에 넣는 상태 설명(HTML) — 1주·1개월 등락 방향별 상태. 판정은 strong_sectors.state_of 그대로."""
     def way(v):
         return f'<span class="{"sl-pos" if v > 0 else "sl-neg"}">{"상승" if v > 0 else "하락"}</span>'
 
@@ -488,8 +491,8 @@ def _strong_legend() -> str:
         k = strong_sectors.state_of(w1, m1)
         body += (f'<tr><td><span class="sl-badge {_STRONG_BADGE[k]}">{strong_sectors.STATES[k]}</span></td>'
                  f'<td>{way(w1)}</td><td>{way(m1)}</td></tr>')
-    return ('<div class="sl-wrap" style="max-width:420px;margin-top:14px"><table class="sl-t"><thead><tr>'
-            f'<th>상태</th><th>1주</th><th>1개월</th></tr></thead><tbody>{body}</tbody></table></div>')
+    return ('<table class="sl-t sl-mini"><thead><tr>'
+            f'<th>상태</th><th>1주</th><th>1개월</th></tr></thead><tbody>{body}</tbody></table>')
 
 
 def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
@@ -524,10 +527,9 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
         '<th>1주 상승 종목</th><th>21EMA 위 종목</th><th>거래대금</th><th>강한 종목 (1주 등락률)</th></tr></thead><tbody>'
         + ''.join(body) + '</tbody></table>'
         + _note(scope + '등락률은 섹터 종목의 <b>중앙값</b>이라 한 종목만 급등해서는 올라오지 않습니다. 순위는 1주와 1개월을 반반 봅니다.',
-                '거래대금은 최근 5일 평균 ÷ 그 전 60일 평균입니다.')
+                '거래대금은 최근 5일 평균 ÷ 그 전 60일 평균입니다.', extra=_strong_legend())
         + '</div>',
         [RANK, TEXT, ordered('강한 순', '약한 순'), NUM, NUM, NUM, NUM, NUM, NUM, NONE], key=f'{m.key}_tbl_strong')
-    st.markdown(_strong_legend(), unsafe_allow_html=True)
 
 
 def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, records: dict):
