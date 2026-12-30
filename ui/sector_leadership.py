@@ -520,7 +520,7 @@ def _strong_block(m: Market, res: dict, labels: dict, names: dict, records: dict
     if not rows:
         st.caption('순위를 낼 섹터가 없습니다 (3종목 이상, 기준일 시세가 있는 종목만 셉니다).')
         return
-    show_all = st.toggle(f'전체 {len(rows)}개 섹터 보기', key=f'{m.key}_strong_all') if len(rows) > _STRONG_TOP else True
+    show_all = st.toggle(f'전체 섹터 보기({len(rows)}개)', key=f'{m.key}_strong_all') if len(rows) > _STRONG_TOP else True
     ranks = _ranks(rows)       # 15개만 보여줄 때도 전체 섹터 중 순위
     body = []
     for i, s in enumerate(rows if show_all else rows[:_STRONG_TOP], 1):
@@ -573,7 +573,7 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
     only_trend = bar.toggle('추세추종 탭 종목만', key=f'{m.key}_strong_only_trend', width='content')
     picked = [(j, r) for j, r in enumerate(rows)
               if (not only_top or r['theme'] in top3) and (not only_trend or r['ticker'] in in_trend)]
-    show_all = (bar.toggle(f'전체 {len(picked)}개 종목 보기', key=f'{m.key}_strong_stocks_all', width='content')
+    show_all = (bar.toggle(f'전체 종목 보기({len(picked)}개)', key=f'{m.key}_strong_stocks_all', width='content')
                 if len(picked) > _STRONG_TOP else True)
     if not picked:
         st.caption('조건에 맞는 종목이 없습니다.')
