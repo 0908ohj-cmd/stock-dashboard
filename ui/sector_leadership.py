@@ -478,7 +478,7 @@ def _strong_of(m: Market, res: dict) -> tuple:
 _STRONG_BADGE = {'strong': 'sl-A', 'turning': 'sl-A', 'resting': 'sl-C', 'weak': 'sl-C'}
 _STRONG_ORDER = {'strong': 3, 'turning': 2, 'resting': 1, 'weak': 0}     # 상태 칸 정렬 값
 _STRONG_TOP = 15
-_STRONG_STOCKS_TOP = 30
+_STRONG_STOCKS_TOP = 20
 
 
 _RET_KEYS = ('w1', 'm1', 'm3')
@@ -563,10 +563,11 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
     if not rows:
         st.caption(f"상위 {strong_sectors.TOP_SECTORS}개 섹터 중 '강함' 상태인 섹터에서 1주·1개월 모두 오른 종목이 없습니다.")
         return
-    rows = rows[:_STRONG_STOCKS_TOP]
-    ranks = _ranks(rows)
+    show_all = (st.toggle(f'전체 {len(rows)}개 종목 보기', key=f'{m.key}_strong_stocks_all')
+                if len(rows) > _STRONG_STOCKS_TOP else True)
+    ranks = _ranks(rows)       # 20개만 보여줄 때도 전체 종목 중 순위
     body = []
-    for i, r in enumerate(rows, 1):
+    for i, r in enumerate(rows if show_all else rows[:_STRONG_STOCKS_TOP], 1):
         t = r['ticker']
         detail = (records.get(t) or {}).get('detail', '')
         tv = '—' if r['tvRatio'] is None else f'{r["tvRatio"]:.1f}배'
@@ -584,10 +585,11 @@ def _strong_stocks_block(m: Market, res: dict, labels: dict, names: dict, record
         + '<thead><tr><th>순위</th><th>종목</th><th>섹터 · 테마</th><th>1주</th><th>1개월</th><th>3개월</th>'
         '<th>52주 고점 대비</th><th>10EMA 이격</th><th>ADR</th><th>거래대금</th></tr></thead><tbody>'
         + ''.join(body) + '</tbody></table>'
-        + _note(f"지금 강한 섹터 {strong_sectors.TOP_SECTORS}위 안의 '강함' 섹터에서, 1주·1개월 모두 오른 종목만 "
-                f'강한 순으로 최대 {_STRONG_STOCKS_TOP}개 보여줍니다. 순위는 섹터와 같이 1주와 1개월을 반반 봅니다.',
-                f'등락률 아래 순위는 이 표의 {len(rows)}개 종목 중 해당 기간 상승률 순위입니다.',
-                '이미 오른 종목 목록이며 <b>매수 신호가 아닙니다</b>. 10EMA 이격이 클수록 10EMA에서 멀리 올라와 있는 종목입니다.')
+        + _note(f"<b>대상</b> : 지금 강한 섹터 {strong_sectors.TOP_SECTORS}위 이내 '강함' 섹터에서 1주 · 1개월 모두 상승한 종목",
+                '<b>순위 기준</b> : 1주 · 1개월 등락률 순위를 50%씩 반영',
+                f'<b>등락률 아래 순위</b> : 대상 {len(rows)}개 종목 중 해당 기간 상승률 순위',
+                '<b>10EMA 이격</b> : 현재가가 10EMA에서 떨어진 정도 (클수록 단기 과열)',
+                '<b>유의 사항</b> : 이미 상승한 종목 목록으로, 매수 신호가 아님')
         + '</div>',
         [RANK, NAME, TEXT] + [NUM] * 7, key=f'{m.key}_tbl_strong_stocks')
 
