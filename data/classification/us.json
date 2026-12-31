@@ -1,7 +1,7 @@
 {
  "market": "us",
  "taxonomyVersion": "us-v2",
- "updatedAt": "2026-12-31T01:32:04+09:00",
+ "updatedAt": "2027-01-01T08:14:36+09:00",
  "records": {
   "AAOI": {
    "companyName": "Applied Optoelectronics, Inc.",
@@ -6840,6 +6840,29 @@
     }
    ]
   },
+  "JEM": {
+   "companyName": "707 Cayman Holdings Limited",
+   "primaryTheme": "CONSUMER_OTHER",
+   "suggestedTheme": null,
+   "secondaryThemes": [],
+   "detail": "의류 공급·소형 투기주",
+   "businessSummary": "홍콩 기반 의류 B2B 공급사로, 데님·애슬레저·니트·레더·아우터웨어 등 의류와 반려동물 의류를 중견 브랜드사에 공급하며 공급망 관리 서비스도 제공한다.",
+   "confidence": "medium",
+   "why": "사업 실체는 의류 B2B 공급사로 확인되지만, 최근 급등은 초소량 거래의 투기적 매수와 AI·블록체인 공급망 플랫폼 검토, MOU 등 확정되지 않은 재료에 따른 것으로 보인다. 해당 테마의 제품·자회사를 실제로 보유했다는 근거가 없어 테마 분류 대신 주력 사업에 맞춰 소비·기타로 둔다.",
+   "evidenceUrls": [
+    "https://stockanalysis.com/stocks/jem/company",
+    "https://stockanalysis.com/stocks/JEM",
+    "https://www.tradingview.com/symbols/NASDAQ-JEM/",
+    "https://finviz.com/news/385106/707-cayman-holdings-shares-surge-47-on-speculative-trading-momentum"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2027-01-01T08:14:36+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
   "JOBY": {
    "companyName": "Joby Aviation, Inc.",
    "primaryTheme": "ELECTRIC_AVIATION",
@@ -9249,6 +9272,30 @@
    "method": "llm:claude-haiku-5-5+websearch",
    "taxonomyVersion": "us-v2",
    "reviewedAt": "2026-11-08T15:52:13+09:00",
+   "overrideByUser": false,
+   "overrideReason": "",
+   "history": []
+  },
+  "OMSW": {
+   "companyName": "Ohmyswift Limited",
+   "primaryTheme": "ADTECH_MEDIA",
+   "suggestedTheme": null,
+   "secondaryThemes": [
+    "SOFTWARE_AI_DATA"
+   ],
+   "detail": "디지털 마케팅·광고 기술",
+   "businessSummary": "구 Ohmyhome Limited로, 2026년 부동산 사업을 매각한 뒤 데이터·기술 기반 디지털 마케팅(전략, 콘텐츠, 온라인 광고 집행, 캠페인 최적화)에 집중하는 싱가포르 기반 회사다. 2026년 12월 8일부터 나스닥 티커가 OMH에서 OMSW로 바뀌었다.",
+   "confidence": "medium",
+   "why": "주력 사업이 온라인 광고 집행과 캠페인 최적화이므로 광고기술로 분류했다. 다만 최근 주가 움직임은 2026년 12월 대규모 희석성 유상증자 기사에 따른 것이고, 광고기술 테마로 함께 움직였다는 근거는 찾지 못했다. 시세 데이터도 사이트마다 크게 달라 신뢰하기 어렵다.",
+   "evidenceUrls": [
+    "https://www.prnewswire.com/news-releases/ohmyswift-limited-completes-name-change-and-redomiciliation-to-the-british-virgin-islands-and-announces-upcoming-nasdaq-ticker-symbol-change-to-omsw-302956500.html",
+    "https://www.sec.gov/Archives/edgar/data/1944902/000121390026131671/ea0316243-424b5_ohmyswift.htm",
+    "https://stockanalysis.com/stocks/omsw/company/"
+   ],
+   "gateReasons": [],
+   "method": "llm:claude-haiku-5-5+websearch",
+   "taxonomyVersion": "us-v2",
+   "reviewedAt": "2027-01-01T08:14:32+09:00",
    "overrideByUser": false,
    "overrideReason": "",
    "history": []
