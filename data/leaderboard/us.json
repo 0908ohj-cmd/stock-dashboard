@@ -1,7 +1,7 @@
 {
   "market": "US",
-  "synced_at": "2027-01-01T07:03:14",
-  "source_updated_at": "2027-01-01T07:03:01",
+  "synced_at": "2027-01-02T07:01:02",
+  "source_updated_at": "2027-01-02T07:00:49",
   "count": 20,
   "items": [
     {
@@ -21,7 +21,7 @@
       "perf_6m": 124.4,
       "perf_12m": 157.3,
       "dist_from_52w_high": -0.3,
-      "avg_dollar_vol": 496733117,
+      "avg_dollar_vol": 496827688,
       "theme": "AI 사이버보안",
       "sector": "소프트웨어"
     },
@@ -42,7 +42,7 @@
       "perf_6m": 273.4,
       "perf_12m": 143.8,
       "dist_from_52w_high": -2.6,
-      "avg_dollar_vol": 389356411,
+      "avg_dollar_vol": 389366829,
       "theme": "클라우드 보안 플랫폼",
       "sector": "소프트웨어"
     },
@@ -63,7 +63,7 @@
       "perf_6m": 76.1,
       "perf_12m": 184.8,
       "dist_from_52w_high": -2.0,
-      "avg_dollar_vol": 1010981396,
+      "avg_dollar_vol": 1011027352,
       "theme": "AI 에이전트 신원보안",
       "sector": "소프트웨어"
     },
@@ -84,7 +84,7 @@
       "perf_6m": 100.8,
       "perf_12m": 115.7,
       "dist_from_52w_high": 0.0,
-      "avg_dollar_vol": 631897534,
+      "avg_dollar_vol": 632272118,
       "theme": "AI 에이전트 보안",
       "sector": "IT 서비스"
     },
@@ -105,7 +105,7 @@
       "perf_6m": 60.2,
       "perf_12m": 159.6,
       "dist_from_52w_high": -0.7,
-      "avg_dollar_vol": 214947611,
+      "avg_dollar_vol": 214948929,
       "theme": "AI 노출 관리",
       "sector": "소프트웨어"
     },
@@ -126,7 +126,7 @@
       "perf_6m": 47.7,
       "perf_12m": 175.2,
       "dist_from_52w_high": -1.7,
-      "avg_dollar_vol": 3730455121,
+      "avg_dollar_vol": 3730620939,
       "theme": "프런티어 AI 방어",
       "sector": "소프트웨어"
     },
@@ -148,7 +148,7 @@
       "perf_6m": 55.7,
       "perf_12m": 183.1,
       "dist_from_52w_high": -1.6,
-      "avg_dollar_vol": 209557861,
+      "avg_dollar_vol": 209558437,
       "theme": "AI 기반 근골격 진료",
       "sector": "소프트웨어"
     },
@@ -169,7 +169,7 @@
       "perf_6m": 104.4,
       "perf_12m": 32.4,
       "dist_from_52w_high": -1.1,
-      "avg_dollar_vol": 853656981,
+      "avg_dollar_vol": 853669084,
       "theme": "AI 에이전트 보안",
       "sector": "소프트웨어"
     },
@@ -191,7 +191,7 @@
       "perf_6m": 28.8,
       "perf_12m": 135.8,
       "dist_from_52w_high": -7.5,
-      "avg_dollar_vol": 622498042,
+      "avg_dollar_vol": 622512144,
       "theme": "엣지 AI",
       "sector": "반도체"
     },
@@ -212,7 +212,7 @@
       "perf_6m": 92.9,
       "perf_12m": 41.5,
       "dist_from_52w_high": -0.1,
-      "avg_dollar_vol": 171150086,
+      "avg_dollar_vol": 171164396,
       "theme": "AI 에이전트 신원 보안",
       "sector": "소프트웨어"
     },
@@ -233,7 +233,7 @@
       "perf_6m": 78.6,
       "perf_12m": 33.0,
       "dist_from_52w_high": -1.2,
-      "avg_dollar_vol": 233771860,
+      "avg_dollar_vol": 233772292,
       "theme": "연방정부 AI 계약",
       "sector": "기타 사업서비스"
     },
@@ -254,7 +254,7 @@
       "perf_6m": 69.4,
       "perf_12m": 86.5,
       "dist_from_52w_high": -2.2,
-      "avg_dollar_vol": 207241567,
+      "avg_dollar_vol": 207241964,
       "theme": "AI 취약점 탐지",
       "sector": "소프트웨어"
     },
@@ -275,7 +275,7 @@
       "perf_6m": 69.3,
       "perf_12m": 105.6,
       "dist_from_52w_high": -1.6,
-      "avg_dollar_vol": 1843078228,
+      "avg_dollar_vol": 1843141396,
       "theme": "AI 애플리케이션 방어",
       "sector": "IT 서비스"
     },
@@ -296,7 +296,7 @@
       "perf_6m": 42.0,
       "perf_12m": -3.8,
       "dist_from_52w_high": -9.8,
-      "avg_dollar_vol": 834593242,
+      "avg_dollar_vol": 834598273,
       "theme": "메타버스 게임 플랫폼",
       "sector": "소프트웨어"
     },
@@ -318,7 +318,7 @@
       "perf_6m": 87.1,
       "perf_12m": 100.6,
       "dist_from_52w_high": -13.3,
-      "avg_dollar_vol": 443080710,
+      "avg_dollar_vol": 443102079,
       "theme": "AI 데이터센터 저장소",
       "sector": "컴퓨터 주변기기"
     },
@@ -339,7 +339,7 @@
       "perf_6m": 58.3,
       "perf_12m": 110.8,
       "dist_from_52w_high": -9.3,
-      "avg_dollar_vol": 445021933,
+      "avg_dollar_vol": 445026910,
       "theme": "AI 스마트홈 가전",
       "sector": "가전"
     },
@@ -361,7 +361,7 @@
       "perf_6m": 100.3,
       "perf_12m": 45.2,
       "dist_from_52w_high": -4.1,
-      "avg_dollar_vol": 229145521,
+      "avg_dollar_vol": 229148308,
       "theme": "라이프스타일 브랜드 턴어라운드",
       "sector": "의류·신발 유통"
     },
@@ -382,7 +382,7 @@
       "perf_6m": 39.0,
       "perf_12m": 126.7,
       "dist_from_52w_high": -3.3,
-      "avg_dollar_vol": 2855571167,
+      "avg_dollar_vol": 2855671543,
       "theme": "AI 보안 위협 차단",
       "sector": "소프트웨어"
     },
@@ -404,7 +404,7 @@
       "perf_6m": 67.0,
       "perf_12m": 53.2,
       "dist_from_52w_high": -7.1,
-      "avg_dollar_vol": 121863201,
+      "avg_dollar_vol": 121863625,
       "theme": "클라우드 협업 AI",
       "sector": "IT 서비스"
     },
@@ -426,7 +426,7 @@
       "perf_6m": 25.6,
       "perf_12m": 85.3,
       "dist_from_52w_high": -5.3,
-      "avg_dollar_vol": 103911944,
+      "avg_dollar_vol": 103918968,
       "theme": "AI 여행 경비 관리",
       "sector": "소프트웨어"
     }
