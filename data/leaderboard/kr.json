@@ -1,7 +1,7 @@
 {
   "market": "KR",
-  "synced_at": "2026-12-31T16:31:03",
-  "source_updated_at": "2026-12-31T16:30:38.541159",
+  "synced_at": "2027-01-01T16:32:20",
+  "source_updated_at": "2027-01-01T16:31:51.558915",
   "count": 18,
   "items": [
     {
@@ -190,7 +190,7 @@
       "perf_12m": 191.5,
       "dist_from_52w_high": -17.9,
       "avg_dollar_vol": 35473819895,
-      "theme": "방산·우주 반도체",
+      "theme": "방산 GaN 전력증폭기",
       "sector": "반도체"
     },
     {
@@ -337,7 +337,7 @@
       "perf_12m": 130.7,
       "dist_from_52w_high": -20.5,
       "avg_dollar_vol": 35542757952,
-      "theme": "메모리 후공정",
+      "theme": "HBM 후공정 외주",
       "sector": "반도체"
     },
     {
